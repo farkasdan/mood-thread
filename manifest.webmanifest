@@ -1,7 +1,7 @@
 {
-  "name": "Mood Thread",
-  "short_name": "Mood Thread",
-  "description": "Swipe to how you feel, let go, and watch your day's mood curve grow.",
+  "name": "Howdy",
+  "short_name": "Howdy",
+  "description": "Howdy asks how you are. Swipe your mood, energy and what caused it, and see your day told back.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

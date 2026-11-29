@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Mood Thread</title>
-<meta name="description" content="Swipe to how you feel, let go, and watch your day's mood curve grow.">
+<title>Howdy</title>
+<meta name="description" content="Howdy asks how you are. Swipe your mood, energy and what caused it, and see your day told back.">
 <meta name="theme-color" content="#507A0A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mood Thread">
+<meta name="apple-mobile-web-app-title" content="Howdy">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -67,7 +67,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 .chart .lbl.on{fill-opacity:1;font-weight:500}
 /* the curve itself is heat-mapped: red at the bottom, green at the top. A thin white edge keeps it readable on any mood colour. */
 .chart .line{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.chart .lineb{fill:none;stroke:rgb(var(--fg));stroke-opacity:.9;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.chart .cbg{stroke:rgba(255,255,255,.3);stroke-width:1}
+.chart .eline{fill:none;stroke:rgb(var(--fg));stroke-width:2.4;stroke-linecap:round;stroke-dasharray:.1 6}
+.chart .ebolt{fill:rgb(var(--fg))}
+.enote{margin:4px 0 0;text-align:center;font-weight:300;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.pinbtn[aria-pressed="true"]{background:rgb(var(--fg));color:var(--g1);border-color:transparent}
+.chart .lineb{fill:none;stroke:rgb(var(--fg));stroke-opacity:.95;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 .chart .nowl{stroke:rgb(var(--fg));stroke-opacity:.3;stroke-width:1}
 .chart .none{font-family:var(--font-display);font-size:12px;font-weight:300;letter-spacing:.08em;fill:rgb(var(--fg));fill-opacity:.6}
 .pt{cursor:pointer;outline:none}
@@ -163,7 +168,20 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 .hs-line i.mid{height:13px}
 .hs-line b{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:rgb(var(--fg));box-shadow:0 0 0 3px rgba(var(--fg),.25)}
 .app.noticed .hscale{opacity:0}
-.hint{position:absolute;left:0;right:30px;bottom:6px;margin:0;text-align:center;font-weight:300;font-size:11px;letter-spacing:.16em;text-transform:uppercase;transition:opacity .3s;pointer-events:none}
+.hint{position:absolute;left:0;right:30px;bottom:2px;margin:0;display:grid;place-items:center;transition:opacity .3s;pointer-events:none}
+.hint svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.hint .hd{fill:currentColor;stroke:none;animation:hintV 2.6s ease-in-out infinite}
+.hint .hv path:first-child{animation:hintC 2.6s ease-in-out infinite}
+.hint .hv path:last-child{animation:hintC 2.6s ease-in-out 1.3s infinite}
+.hint .hh{display:none}
+.app.fine .hint .hh{display:block}
+.app.fine .hint .hd{animation:hintX 4.4s ease-in-out infinite}
+.app.fine .hint path{animation:none;opacity:.7}
+@keyframes hintV{0%,50%,100%{transform:none}25%{transform:translateY(-8px)}75%{transform:translateY(8px)}}
+@keyframes hintC{0%,60%,100%{opacity:.35}25%{opacity:1}}
+@keyframes hintX{0%,25%,50%,75%,100%{transform:none}12%{transform:translateX(-8px)}37%{transform:translateX(8px)}62%{transform:translateY(-8px)}87%{transform:translateY(8px)}}
+.app.fine .hscale{bottom:50px}
+.app.energy .vscale{opacity:0}
 
 /* bottom: appears once the swipe stops */
 .actions{display:grid;justify-items:center;gap:10px;transition:opacity .32s ease,transform .32s cubic-bezier(.3,.7,.2,1)}
@@ -206,6 +224,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 
 /* after "Feeling noticed": the blob steps back and the affirmation takes the stage */
 #face{transition:width .5s cubic-bezier(.3,.7,.2,1),height .5s cubic-bezier(.3,.7,.2,1)}
+#batt{width:min(220px,54vw,29vh);height:min(220px,54vw,29vh);overflow:visible;display:none;color:#fff}
+#batt .bf ellipse{fill:var(--g1)}
+#batt .bf path{fill:none;stroke:var(--g1);stroke-width:5;stroke-linecap:round}
+.app.energy #batt{display:block}
+.app.energy #face{display:none}
+.app.energy .backb{display:block}
+.app.dashOpen .backb{display:none!important}
 .word{transition:font-size .4s}
 .app.noticed #face{width:min(112px,16vh);height:min(112px,16vh)}
 .app.noticed .word{font-size:22px;opacity:.95;margin-top:0}
@@ -278,7 +303,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 .wkwraps .ck{width:31px;height:31px}
 .wkwraps u{text-decoration:none;font-size:9.5px;letter-spacing:.1em;opacity:.85}
 .wkwraps em{font-style:normal;opacity:.8}
-.splash small{display:block;margin-top:18px;font-family:var(--font-display);font-weight:300;font-size:17px;line-height:1.45;letter-spacing:.01em;font-variation-settings:normal;max-width:300px;margin-inline:auto;text-wrap:balance;animation:upIn .7s ease .9s backwards}
+.splash small{display:block;margin-top:14px;font-family:var(--font-display);font-weight:300;font-size:17px;line-height:1.45;letter-spacing:.01em;font-variation-settings:normal;max-width:300px;margin-inline:auto;text-wrap:balance;animation:upIn .7s ease 1.8s backwards}
 .sh.wrapsh{padding:0;overflow:hidden}
 .wr{perspective:1100px}
 .wr-card.flip{animation:wrFlip .75s cubic-bezier(.3,1.2,.4,1)}
@@ -356,7 +381,21 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 /* the greeting: a splash when the app opens, then it steps aside */
 .splash{position:absolute;inset:0;z-index:36;display:grid;place-items:center;cursor:pointer;transition:opacity .5s ease;
   background:radial-gradient(120% 56% at 50% 46%,rgba(255,255,255,.22),transparent 64%),linear-gradient(172deg,var(--g1),var(--g2))}
-.splash p{margin:0;padding:0 20px;font-family:var(--font-mood);font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 0;font-size:clamp(42px,13.5vw,60px);line-height:1.05;text-align:center;animation:splIn .9s cubic-bezier(.3,1.4,.5,1) backwards}
+.lg{display:grid;justify-items:center;gap:6px;padding:0 20px;text-align:center}
+.lgm{width:min(150px,38vw);height:min(150px,38vw);overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+.lgb{transform-origin:0 40px;animation:lgPop .9s cubic-bezier(.3,1.5,.5,1) backwards,lgBob 2.6s ease-in-out 1s infinite}
+.lge{fill:var(--g1);transform-box:fill-box;transform-origin:center;animation:lgBlink .5s ease 1s backwards}
+.lge.wk{animation:lgWink .9s ease 1.5s backwards}
+.lgs{fill:none;stroke:var(--g1);stroke-width:6.5;stroke-linecap:round;stroke-dasharray:1;animation:ndDraw .5s ease .55s backwards}
+.lgw{margin:8px 0 0;font-family:var(--font-mood);font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 0;font-size:clamp(50px,15vw,66px);line-height:1;letter-spacing:-.01em}
+.lgw span{display:inline-block;animation:lgLetter .55s cubic-bezier(.3,1.6,.5,1) backwards}
+.lgw span:nth-child(1){animation-delay:.75s}.lgw span:nth-child(2){animation-delay:.83s}.lgw span:nth-child(3){animation-delay:.91s}.lgw span:nth-child(4){animation-delay:.99s}.lgw span:nth-child(5){animation-delay:1.07s}
+.lgq{margin:4px 0 0;font-weight:300;font-size:16px;letter-spacing:.04em;opacity:.92;animation:upIn .6s ease 1.5s backwards}
+@keyframes lgPop{0%{opacity:0;transform:scale(.2) rotate(-14deg)}60%{opacity:1;transform:scale(1.1,.92) rotate(3deg)}80%{transform:scale(.96,1.05)}}
+@keyframes lgBob{50%{transform:translateY(-4px) rotate(-2deg)}}
+@keyframes lgBlink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
+@keyframes lgWink{0%,100%{transform:scaleY(1)}35%,65%{transform:scaleY(.12)}}
+@keyframes lgLetter{from{opacity:0;transform:translateY(22px) scale(.6) rotate(-8deg)}}
 @keyframes splIn{from{opacity:0;transform:translateY(18px) scale(.9)}}
 .splash.bye{opacity:0;pointer-events:none}
 /* time and place, shown once the log is done */
@@ -564,6 +603,112 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 @media (max-width:359px){.tg button{letter-spacing:.08em;padding:6px 3px 4px;margin:0 1px;font-size:11px}.daylabel{letter-spacing:.08em;font-size:11.5px;padding-inline:2px}.pinbtn{width:28px;height:28px}.tools{gap:4px}.chev{width:18px}.cw{display:none}.tb{font-size:13.5px;padding:9px 12px 9px 10px;gap:8px}.tb svg{width:20px;height:20px}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.wd{display:none}}
 .actions{padding-inline:4px;padding-bottom:6px}
+/* ---- what caused it: swipe to pick ---- */
+.czrow:focus,.czrow:focus-visible{outline:none!important}
+.czwrap{flex:1;display:flex;flex-direction:column;justify-content:safe center;gap:16px;min-height:0;padding-bottom:20px}
+.czrow{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * max(18px, env(safe-area-inset-left, 0px)));padding:26px calc(50% - 75px + 18px);outline:none;overscroll-behavior-x:contain}
+.czrow::-webkit-scrollbar{display:none}
+.cz{flex:none;width:150px;scroll-snap-align:center;border:0;background:none;color:inherit;display:grid;justify-items:center;gap:6px;padding:0;cursor:pointer;opacity:.45;transform:scale(.62);transition:transform .25s cubic-bezier(.3,1.3,.5,1),opacity .25s}
+.cz.on{opacity:1;transform:scale(1)}
+.czc{position:relative;width:132px;height:132px;border-radius:50%;background:rgba(var(--fg),.16);display:grid;place-items:center}
+.czi{width:70px;height:70px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.czi .f{fill:currentColor;stroke:none}
+.cz.on .czi,.czhead .czi{animation:czBob 1.8s ease-in-out infinite}
+@keyframes czBob{50%{transform:translateY(-4px) rotate(-3deg) scale(1.05)}}
+.czring{position:absolute;inset:-7px;width:calc(100% + 14px);height:calc(100% + 14px);transform:rotate(-90deg);fill:none;stroke:rgb(var(--fg));stroke-width:3.5;stroke-linecap:round}
+.czring circle{stroke-dasharray:1;stroke-dashoffset:1}
+.arm .czring circle{animation:czFill .9s linear forwards}
+@keyframes czFill{to{stroke-dashoffset:0}}
+.cz b{font-family:var(--font-mood);font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 0;font-size:30px;text-transform:uppercase;letter-spacing:.015em;margin-top:8px}
+.cz small{font-weight:300;font-size:13px;opacity:.9;max-width:190px;white-space:nowrap}
+.czhint{display:grid;place-items:center;opacity:.8}
+.czhint svg{width:64px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.czhint circle{fill:currentColor;stroke:none;animation:czSwipe 2.6s ease-in-out infinite}
+@keyframes czSwipe{0%,50%,100%{transform:none}25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+.czhead{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:300;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.czhead .czi{width:30px;height:30px;stroke-width:4}
+.tm{display:grid;gap:18px;justify-items:center;padding:0 6px}
+.tmic{display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:330px;justify-items:center;align-items:end;height:128px}
+.tmi{position:relative;border:0;background:rgba(var(--fg),.14);color:inherit;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;cursor:pointer;opacity:.5;transition:all .25s cubic-bezier(.3,1.3,.5,1)}
+.tmi .czi{width:34px;height:34px;stroke-width:4}
+.tmi.on{width:118px;height:118px;opacity:1}
+.tmi.on .czi{width:64px;height:64px;stroke-width:3.4;animation:czBob 1.8s ease-in-out infinite}
+.tm input[type=range]{-webkit-appearance:none;appearance:none;width:100%;max-width:290px;height:44px;background:none;margin:0;cursor:pointer}
+.tm input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:rgba(var(--fg),.4)}
+.tm input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:rgba(var(--fg),.4)}
+.tm input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#fff;margin-top:-14px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.tm input[type=range]::-moz-range-thumb{width:34px;height:34px;border:0;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.tml{margin:0;font-family:var(--font-mood);font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 0;font-size:25px;text-align:center;min-height:2.3em;text-wrap:balance;max-width:300px}
+.starters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.starters button,.nudges button{border:1px solid rgba(var(--fg),.5);background:rgba(var(--fg),.14);color:inherit;border-radius:999px;padding:9px 14px;font:inherit;font-weight:300;font-size:14.5px;cursor:pointer}
+.nudges{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.nudges button{flex:none;font-size:13px;padding:6px 12px;border-style:dashed}
+.czform{display:grid;gap:8px}
+.czform textarea{width:100%;border:0;border-radius:22px;padding:15px 18px;background:rgba(var(--fg),.22);color:rgb(var(--fg));font:inherit;font-size:16px;font-weight:300;line-height:1.45;resize:none}
+.czform textarea::placeholder{color:rgba(var(--fg),.75)}
+.czform textarea:focus{outline:2px solid rgb(var(--fg))}
+.czdone{align-self:center}
+/* ---- highlights and low points: the collection ---- */
+.mkseg{display:inline-flex;background:rgba(var(--fg),.16);border-radius:999px;padding:3px;gap:2px}
+.mkseg button{border:0;background:none;color:inherit;border-radius:999px;padding:8px 14px;font:inherit;font-weight:400;font-size:13.5px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.mkseg svg{width:16px;height:16px;fill:currentColor}
+.mkseg button[aria-pressed="true"]{background:#fff;color:var(--g1);font-weight:600}
+.mkpat{background:rgba(var(--fg),.14);border:1px solid rgba(var(--fg),.25);border-radius:24px;padding:18px;display:grid;gap:14px}
+.mkpat p{margin:0;font-weight:300;font-size:17px;line-height:1.5;text-wrap:pretty}
+.mkpat p b{font-weight:600}
+.mkbars{display:grid;gap:7px}
+.mkbar{display:grid;grid-template-columns:22px 88px 1fr 18px;align-items:center;gap:8px;font-weight:300;font-size:13px}
+.mkbar .czi{width:20px;height:20px;stroke-width:4.5}
+.mkbar i{display:block;height:8px;border-radius:4px;background:#fff;width:calc(var(--w) * 100%);min-width:2px;opacity:.9;transform-origin:left;animation:mkGrow .7s cubic-bezier(.3,.8,.3,1) backwards}
+@keyframes mkGrow{from{transform:scaleX(0)}}
+.mkbar.nil{opacity:.5}
+.mkchips{display:flex;flex-wrap:wrap;gap:6px}
+.mkchips span{border:1px solid rgba(var(--fg),.4);border-radius:999px;padding:4px 10px;font-weight:300;font-size:12.5px}
+.mklist{display:grid;gap:8px}
+.mkit{display:grid;grid-template-columns:54px minmax(0,1fr);gap:2px 10px;align-items:center;text-align:left;border:0;border-radius:20px;padding:10px 14px 10px 8px;background:rgba(var(--fg),.12);color:inherit;font:inherit;cursor:pointer}
+.mkit > svg{grid-row:1/4;width:54px;height:54px;overflow:visible;color:#fff}
+.mkit b{font-weight:600;font-size:16px;text-transform:capitalize}
+.mkit small{font-weight:300;font-size:12.5px;opacity:.9}
+.mkit q{font-weight:300;font-size:14px;font-style:italic;quotes:"“" "”";overflow-wrap:anywhere}
+.mkit em{font-style:normal;display:inline-flex;align-items:center;gap:5px;font-weight:400;font-size:12.5px}
+.mkit em .czi{width:15px;height:15px;stroke-width:5}
+.mkempty{text-align:center;font-weight:300;font-size:16px;line-height:1.5;opacity:.92;padding:20px 10px}
+.tg button{padding:6px 4px 4px}
+.wr-tseg{fill:none;stroke:#fff;stroke-width:13;stroke-linecap:round;opacity:.3;animation:wrPt .5s ease 1.9s backwards}
+.wr-turns{display:grid;gap:8px;width:100%;max-width:340px;text-align:left}
+.wr-turn{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;background:rgba(var(--fg),.14);border-radius:18px;padding:10px 14px 10px 10px}
+.wr-turn > b{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--g1);display:grid;place-items:center;font-size:19px;font-weight:700}
+.wr-turn div{display:grid;gap:1px;min-width:0}
+.wr-turn strong{font-weight:600;font-size:15.5px;text-transform:capitalize}
+.wr-turn span{font-weight:300;font-size:12.5px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.wr-turn .czi{width:14px;height:14px;stroke-width:5;margin-left:2px}
+.wr-turn q{font-weight:300;font-size:13.5px;font-style:italic;quotes:"“" "”";overflow-wrap:anywhere}
+.wr-wic{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.wr-wic .f{fill:#fff;stroke:none}
+.wr-curve text.wr-lane{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;fill-opacity:.75}
+.wr-curve text.wr-lane.on{fill-opacity:1;font-weight:600}
+.wr-meter{display:flex;gap:3px;width:100%;max-width:300px;height:12px}
+.wr-meter i{display:block;flex:var(--w) 1 0;min-width:4px;border-radius:6px;background:rgba(var(--fg),.35);transform-origin:left;animation:mkGrow .8s cubic-bezier(.3,.8,.3,1) .5s backwards}
+.wr-meter i.on{background:#fff}
+.wr-mlab{margin:-8px 0 0;display:flex;justify-content:space-between;width:100%;max-width:300px;font-weight:300;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.wr-mlab b{font-weight:600}
+.wr-fc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;max-width:340px}
+.wr-fc > div{display:grid;justify-items:center;align-content:start;gap:4px;background:rgba(var(--fg),.14);border-radius:20px;padding:12px 2px 12px;animation:upIn .5s ease backwards;animation-delay:var(--d)}
+.wr-fc > div.nil{opacity:.5}
+.wr-fc u{text-decoration:none;font-weight:300;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase}
+.wr-fc b{font-weight:600;font-size:13px}
+.wr-fc em{font-style:normal;font-size:30px;font-weight:300;line-height:48px}
+.wr-wx{width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.wr-wx .sun{transform-origin:24px 24px;animation:wxSpin 14s linear infinite}
+.wr-wx .rain{animation:wxRain 1s linear infinite}
+.wr-wx .zap{animation:wxZap 1.6s steps(1) infinite}
+@keyframes wxSpin{to{transform:rotate(360deg)}}
+@keyframes wxRain{from{transform:translateY(-3px);opacity:1}to{transform:translateY(4px);opacity:0}}
+@keyframes wxZap{0%,55%{opacity:1}60%,70%{opacity:.2}75%{opacity:1}}
+.wr-en{width:9px;height:20px;border:1.5px solid #fff;border-radius:3px;display:flex;align-items:flex-end;padding:1px;margin-top:2px}
+.wr-en i{display:block;width:100%;height:calc(var(--h) * 100%);min-height:1px;background:#fff;border-radius:1px}
+.wr-bigic{width:92px;height:92px;border-radius:50%;background:rgba(var(--fg),.16);display:grid;place-items:center}
+.wr-bigic .czi{width:50px;height:50px;animation:czBob 1.8s ease-in-out infinite}
 @font-face {
   font-family: 'Figtree';
   font-style: normal;
@@ -745,10 +890,13 @@ input,textarea{-webkit-user-select:text;user-select:text}
       </div>
       <div class="tools">
         <div class="tg" id="scopeTg" role="group" aria-label="Range"><button type="button" data-scope="day" aria-pressed="true">day</button><button type="button" data-scope="week" aria-pressed="false">week</button></div>
+        <button type="button" class="pinbtn" id="enBtn" aria-pressed="false" aria-label="Show the energy curve with the mood curve"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M9.5 1 3 9.2h4.2L6.3 15 13 6.6H8.6z"/></svg></button>
+        <button type="button" class="pinbtn" id="mkBtn" aria-label="Your highlights and low points"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px"><path fill="currentColor" fill-rule="evenodd" d="M2.6 8.2 7.2 11.8 12 4.6l4.8 7.2 4.6-3.6-1.7 9.3H4.3zM4.6 19h14.8v2H4.6z"/></svg></button>
         <button type="button" class="pinbtn" id="pinBtn" aria-label="Places: where you felt what"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.5a4.6 4.6 0 0 0-4.6 4.6C3.4 9.6 8 14.5 8 14.5s4.6-4.9 4.6-8.4A4.6 4.6 0 0 0 8 1.5zm0 6.3a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z"/></svg></button>
       </div>
     </div>
     <div class="chart" id="chart"></div>
+    <p class="enote" id="enNote" hidden></p>
     <button type="button" class="exnote" id="exNote" hidden>example feelings · tap to clear</button>
     <div class="under"><div class="checks" id="checks" role="img"></div><div class="wkwraps" id="wkWraps" hidden></div><button type="button" class="wrapbtn" id="wrapBtn" hidden></button></div>
     </div></div>
@@ -761,6 +909,15 @@ input,textarea{-webkit-user-select:text;user-select:text}
     <button type="button" class="mkb r" id="crownBtn" aria-pressed="false" aria-label="Mark this as the highlight of the day"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2.6 8.2 7.2 11.8 12 4.6l4.8 7.2 4.6-3.6-1.7 9.3H4.3zM4.6 19h14.8v2H4.6z"/></svg><span>highlight</span></button>
     <button type="button" class="mkb" id="skullBtn" aria-pressed="false" aria-label="Mark this as the low point of the day"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.5C7.3 2.5 3.5 6 3.5 10.6c0 2.6 1.2 4.7 3 6.1v2.8c0 .8.7 1.5 1.5 1.5h8c.8 0 1.5-.7 1.5-1.5v-2.8c1.8-1.4 3-3.5 3-6.1C20.5 6 16.7 2.5 12 2.5zM8.8 9a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2zM15.2 9a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2zM12 14l-1.3 2.3h2.6zM9.6 18.4v2.6h1v-2.6zM13.4 18.4v2.6h1v-2.6z"/></svg><span>low point</span></button>
     <div class="facewrap">
+      <svg id="batt" viewBox="-100 -100 200 200" aria-hidden="true">
+        <defs><clipPath id="bClip"><rect x="-40" y="-58" width="80" height="128" rx="16"/></clipPath></defs>
+        <g id="bAll"><rect x="-17" y="-81" width="34" height="18" rx="7" fill="currentColor" fill-opacity=".92"/>
+          <rect x="-47" y="-65" width="94" height="142" rx="23" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="5"/>
+          <g clip-path="url(#bClip)"><path id="bLiq" fill="currentColor" fill-opacity=".66"/><circle id="bB1" r="3.6" fill="currentColor"/><circle id="bB2" r="2.6" fill="currentColor"/><circle id="bB3" r="3" fill="currentColor"/></g>
+          <g class="bf"><ellipse id="bEL" cx="-15" cy="2" rx="5.2"/><ellipse id="bER" cx="15" cy="2" rx="5.2"/><path id="bM"/></g></g>
+        <g fill="currentColor" font-family="Outfit,sans-serif"><path id="bK1" d="M4 -24l-13 19h9l-6 17 17 -23h-9z"/><path id="bK2" d="M4 -24l-13 19h9l-6 17 17 -23h-9z"/>
+          <path id="bS1" d="M0 -9Q0 0 9 0Q0 0 0 9Q0 0 -9 0Q0 0 0 -9Z"/><path id="bS2" d="M0 -9Q0 0 9 0Q0 0 0 9Q0 0 -9 0Q0 0 0 -9Z"/><text id="bZ1" font-size="24" font-weight="700">z</text><text id="bZ2" font-size="16" font-weight="700">z</text></g>
+      </svg>
       <svg id="face" viewBox="-100 -100 200 200" aria-hidden="true">
         <path id="fBody" class="fb"/><path id="fBody2" class="fb fb2"/>
         <circle id="fCL" class="bl" cx="-45" cy="14" r="11"/><circle id="fCR" class="bl" cx="45" cy="14" r="11"/>
@@ -798,7 +955,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
     <div class="wscale" id="wscale" aria-hidden="true"><div class="vs-line"><i></i><i></i><i class="mid"></i><i></i><i></i><b id="wMark"></b></div></div>
     <span class="wlab" id="wU" aria-hidden="true"></span><span class="wlab" id="wD" aria-hidden="true"></span>
     <div class="hscale" id="hscale" aria-hidden="true"><span id="hL"></span><div class="hs-line" id="hsLine"></div><span id="hR"></span></div>
-    <p class="hint" id="hint">swipe up or down, then let go</p>
+    <div class="hint" id="hint" aria-hidden="true"><svg viewBox="-22 -22 44 44"><g class="hv"><path d="M-6 -12 0 -18 6 -12"/><path d="M-6 12 0 18 6 12"/></g><g class="hh"><path d="M-12 -6-18 0-12 6"/><path d="M12 -6 18 0 12 6"/></g><circle class="hd" r="3.4"/></svg></div>
   </main>
 
   <footer class="actions" id="actions">
@@ -806,13 +963,17 @@ input,textarea{-webkit-user-select:text;user-select:text}
       <div class="tune" id="tune">
         <button type="button" class="tb helpt" id="helpBtn" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="f" d="M6 1.5h4V6h4.5v4H10v4.5H6V10H1.5V6H6z"/></svg><span>Help me get back to center</span></button>
         <button type="button" class="tb" id="palBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M14.8 10.4l5-2.9M14.8 13.6l5 2.9M12 15.2V21M9.2 13.6l-5 2.9M9.2 10.4l-5-2.9"/><path class="f" d="M12 8.8V3a9 9 0 0 1 7.8 4.5l-5 2.9A3.2 3.2 0 0 0 12 8.8z"/></svg><span>Tap on the exact feeling?</span></button>
-        <button type="button" class="tb" id="noteBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z"/></svg><span>Add what caused this feeling?</span></button>
+        <button type="button" class="tb" id="noteBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z"/></svg><span>What caused this feeling?</span></button>
         <button type="button" class="okb" id="okBtn" aria-label="Done. Finish this check-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg></button>
       </div>
     </div>
   </footer>
   <button type="button" class="notif" id="notif" aria-live="polite"></button>
-  <div class="splash" id="splash"><p>Howdy Dani?</p></div>
+  <div class="splash" id="splash"><div class="lg">
+    <svg class="lgm" viewBox="-60 -60 120 120" role="img" aria-label="Howdy"><g class="lgb"><path d="M0 -46C28 -47 47 -28 46 -1C45 26 28 44 2 44C-8 44 -17 42 -25 37L-44 47L-37 26C-44 18 -47 8 -46 -3C-45 -29 -26 -45 0 -46Z" fill="#fff"/>
+      <ellipse class="lge" cx="-15" cy="-9" rx="5.2" ry="6.8"/><ellipse class="lge wk" cx="15" cy="-9" rx="5.2" ry="6.8"/><path class="lgs" pathLength="1" d="M-18 9Q0 28 18 9"/></g></svg>
+    <p class="lgw" aria-hidden="true"><span>h</span><span>o</span><span>w</span><span>d</span><span>y</span></p>
+    <p class="lgq">Dani, how are you?</p></div></div>
   <div class="noted" id="noted" hidden aria-live="assertive"><canvas id="ndFx" aria-hidden="true"></canvas><div class="ndc"><div class="ndmk" id="ndMark"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" pathLength="1"/><path d="M25.5 41.5 36 52l19-22" pathLength="1"/></svg></div><p class="nt" id="ndWord" aria-label="Noted!"></p><svg class="ndline" viewBox="0 0 230 14" aria-hidden="true"><path d="M4 9C46 2 92 13 138 6s64 3 88-2" pathLength="1"/></svg><p class="nm">Great, You just became aware. That’s the practice itself! See you at the next emotion.</p><div class="ndchecks" id="ndChecks"></div></div></div>
 </div>
 <div class="sheet" id="sheet" hidden></div>
@@ -972,6 +1133,7 @@ const AFFIRM = [
 const noteLine = n => (n || '').split('\n').filter(Boolean).join(' · ');
 
 const hexRgb = h => { const n = parseInt(h.slice(1),16); return [n>>16&255, n>>8&255, n&255]; };
+const mixRGB = (a, b, t) => { const A = toRGB(a), B = toRGB(b); return `rgb(${A.map((x, i) => Math.round(x + (B[i] - x)*t)).join(',')})`; };
 const mix = (a,b,t) => { const A = hexRgb(a), B = hexRgb(b); return `rgb(${A.map((x,i) => Math.round(x+(B[i]-x)*t)).join(',')})`; };
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sm = x => { x = Math.max(0, Math.min(1, x)); return x*x*(3-2*x); };
@@ -1079,10 +1241,13 @@ const WK_END = [
   if(!store.exMk){ const byDay = {}; store.logs.forEach(l => { if(l.ex) (byDay[dk(l.t)] = byDay[dk(l.t)] || []).push(l); });
     Object.values(byDay).forEach(ls => { if(ls.length > 2 && !ls.some(l => l.mark)){ ls.reduce((a,l) => l.v > a.v ? l : a).mark = 'crown'; const lo = ls.reduce((a,l) => l.v < a.v ? l : a); if(!lo.mark) lo.mark = 'skull'; } }); store.exMk = 1; } }
 store.logs.forEach(l => { if(l.mark && !canMark(l, l.mark)) delete l.mark; });
+{ const EXC = [['people',/friend|family|colleague|dinner|lunch|games|quiet afternoon|note/i],['energy',/slept|run|hike|breakfast|bike/i],['time',/deadline|ran over|missed|scaries|inbox/i],['knowledge',/deep work|workshop|review|shipped|fixed|movie/i]];
+  store.logs.forEach(l => { if(l.ex && l.note && !l.cause){ const c = EXC.find(x => x[1].test(l.note)); if(c) l.cause = c[0]; } }); }
+store.logs.forEach(l => { if(l.ex && l.en == null){ const m = dm(l.t), body = /run|hike|bike|breakfast|rested/i.test((l.note || '') + l.word) ? 1 : /slept badly|sleepy|drained|tired/i.test((l.note || '') + l.word + l.core) ? -1.5 : 0; l.en = Math.max(0, Math.min(4, Math.round(1.1 + l.v*.33 + body + (m < 240 ? .4 : m > 900 ? -.7 : 0)))); } });
 store.places.forEach(p => { if(p.ex && p.lat == null && EX_GEO[p.id]){ p.lat = EX_GEO[p.id][0]; p.lng = EX_GEO[p.id][1]; } });
 
 /* the feeling being captured right now */
-const D = {v:300, h:0, w:0, touched:false, core:'', word:'', note:'', place:'', geo:null, geoTried:false};
+const D = {v:300, h:0, w:0, e:2, touched:false, core:'', word:'', note:'', place:'', geo:null, geoTried:false};
 (function(){ const last = store.logs.filter(l => !l.ex).sort((a,b) => b.t - a.t)[0]; if(last && realPlace(last.place)) D.place = last.place; })();
 const ui = {day:TODAY(), scope:'day', drag:false, mapScope:'day', noticed:null, adjust:null, spotEdit:null};
 const app = $('app');
@@ -1201,17 +1366,31 @@ function drawFace(ts){
   const calm = 1 - 0.8*cl(F('still'));
   svg.style.transform = `scale(${(1 - .13*cl(F('shrink'))).toFixed(3)}) translate(${(F('shake')*1.7*Math.sin(ts/38)).toFixed(1)}px, ${(calm*Math.sin(ts/900)*(3 + 3*posi) + w(0)*1.8*Math.abs(Math.sin(ts/260)) - cl(F('bounce'))*7*Math.abs(Math.sin(ts/230))).toFixed(1)}px) rotate(${(calm*Math.sin(ts/1300)*3*posi + w(4)*2.5*Math.sin(ts/800) - 4*F('chin')).toFixed(2)}deg)`;
 }
-function faceLoop(ts){ if($('sheet').hidden && !document.hidden) drawFace(ts); requestAnimationFrame(faceLoop); }
+/* energy: a battery that fills as you swipe up. Flat, it slumps and dozes; full, it fizzes. */
+const EN = ['drained','low','steady','charged','buzzing'];
+function drawBatt(ts){
+  const e = Math.max(0, Math.min(4, D.e)), f = .06 + e/4*.88, top = 69 - f*126, amp = 1.6 + e*1.1, cl = x => Math.max(0, Math.min(1, x)), set = (id, k, v) => $(id).setAttribute(k, v), op = (id, v) => $(id).style.opacity = cl(v).toFixed(2);
+  let d = `M-41 72L-41 ${top.toFixed(1)}`; for(let x = -41; x <= 41; x += 6.8) d += `L${x.toFixed(1)} ${(top + amp*Math.sin(x/11 + ts/260) + amp*.5*Math.sin(x/6 - ts/170)).toFixed(1)}`; set('bLiq', 'd', d + 'L41 72Z');
+  [['bB1',-20,0],['bB2',6,.4],['bB3',24,.75]].forEach(([id, x, o]) => { const p = (ts/(2700 - e*400) + o) % 1; set(id, 'cx', (x + 3*Math.sin(ts/300 + o*9)).toFixed(1)); set(id, 'cy', (68 - p*(66 - top)).toFixed(1)); op(id, e < .5 ? 0 : .95*Math.sin(Math.PI*p)); });
+  const low = cl(1 - e/1.2), hi = cl((e - 2.7)/1.3), blink = (ts % 3600) > 3480 ? .15 : 1, ry = Math.max(.9, (1.1 + 1.55*e)*blink*(1 - .5*low*(.5 + .5*Math.sin(ts/1300))));
+  set('bEL', 'ry', ry.toFixed(2)); set('bER', 'ry', ry.toFixed(2)); set('bM', 'd', `M-11 20Q0 ${(15.5 + 3.4*e).toFixed(1)} 11 20`);
+  for(const [id, o, x, y] of [['bZ1',0,56,-44],['bZ2',.45,70,-62]]){ const p = (ts/2600 + o) % 1; set(id, 'transform', `translate(${(x + 12*p).toFixed(1)} ${(y - 22*p).toFixed(1)})`); op(id, low*Math.sin(Math.PI*p)); }
+  for(const [id, x, y, ph] of [['bK1',-76,-22,0],['bK2',78,22,2.1]]){ set(id, 'transform', `translate(${x} ${y}) scale(${(1 + .14*Math.sin(ts/110 + ph)).toFixed(2)})`); op(id, hi*(Math.sin(ts/150 + ph) > -.35 ? 1 : .2)); }
+  for(const [id, x, y, ph] of [['bS1',-70,40,0],['bS2',72,-48,1.6]]){ const k = .5 + .5*Math.sin(ts/280 + ph); set(id, 'transform', `translate(${x} ${y}) scale(${(.5 + .7*k).toFixed(2)}) rotate(${(ts/20 + ph*40).toFixed(0)})`); op(id, cl((e - 1.8)/1.2)*k); }
+  op('bAll', 1 - low*.3*(.5 + .5*Math.sin(ts/420)));
+  $('batt').style.transform = `translate(${(hi*1.3*Math.sin(ts/40)).toFixed(1)}px, ${(Math.sin(ts/900)*3 - hi*6*Math.abs(Math.sin(ts/210)) + low*5).toFixed(1)}px) rotate(${(-8*low + hi*1.5*Math.sin(ts/260)).toFixed(2)}deg)`;
+}
+function faceLoop(ts){ if($('sheet').hidden && !document.hidden){ if(ui.en) drawBatt(ts); else drawFace(ts); } requestAnimationFrame(faceLoop); }
 
 /* ---------- landing: paint the current mood ---------- */
 let Gc = null;   /* where a feeling captured now would land on the curve */
 function paint(){
   const lv = lvOf(D.v), [g1,g2] = colorsAt(D.v);
-  { const f = fineColors([g1, g2], D.h, D.w); app.style.setProperty('--g1', f[0]); app.style.setProperty('--g2', f[1]); }
+  { let f = fineColors([g1, g2], D.h, D.w); if(ui.en) f = f.map(c => shade(c, (D.e - 2)/2*.85)); app.style.setProperty('--g1', f[0]); app.style.setProperty('--g2', f[1]); }
   const ink = inkAt(D.v); for(const k of ['fg','inv','bo','ftf']) app.style.setProperty('--' + k, ink[k]);
   $('mark').style.top = ((600 - D.v)/600*100).toFixed(2) + '%';
-  const core = coreAt(lv, D.h), wd = wordAt(lv, D.h, D.w), nm = (wd || core || LV[lv].name).toLowerCase(); if($('word').textContent !== nm) $('word').textContent = nm;
-  if(!ui.noticed){ const sub = (core ? LV[lv].name + (wd ? ' › ' + core : '') : '').toLowerCase(); if($('detail').textContent !== sub) $('detail').textContent = sub; }
+  const core = coreAt(lv, D.h), wd = wordAt(lv, D.h, D.w), nm = ui.en ? EN[Math.max(0, Math.min(4, Math.round(D.e)))] : (wd || core || LV[lv].name).toLowerCase(); if($('word').textContent !== nm) $('word').textContent = nm;
+  if(!ui.noticed){ const sub = ui.en ? 'your energy' : (core ? LV[lv].name + (wd ? ' › ' + core : '') : '').toLowerCase(); if($('detail').textContent !== sub) $('detail').textContent = sub; }
   /* the up/down scale of the fine-tuning pad: the core feeling in the middle, two exact words above and two below */
   { app.classList.toggle('cored', !!core); $('wMark').style.top = ((2 - Math.max(-2, Math.min(2, D.w)))/4*100).toFixed(1) + '%';
     const wr = Math.round(D.w), wn = k => !core || k < -2 || k > 2 ? '' : k === 0 ? core : wordsOf(lv, core)[WI[k]], u = wn(wr + 1), d = wn(wr - 1);
@@ -1222,12 +1401,12 @@ function paint(){
     if(line.dataset.lv !== String(lv)){ line.dataset.lv = lv; line.style.setProperty('--n', b - a); line.innerHTML = Array.from({length:b - a + 1}, (_, i) => `<i class="${a + i === 0 ? 'mid' : ''}"></i>`).join('') + '<b id="hMark"></b>'; }
     $('hMark').style.left = ((Math.max(a, Math.min(b, D.h)) - a)/(b - a)*100).toFixed(1) + '%';
     const l = nameAt(hr - 1), r = nameAt(hr + 1); if($('hL').textContent !== l) $('hL').textContent = l; if($('hR').textContent !== r) $('hR').textContent = r; }
-  $('hint').style.opacity = (ui.fine ? ui.fineT : D.touched) ? 0 : .8;
+  $('hint').style.opacity = (ui.fine || ui.en ? ui.fineT : D.touched) ? 0 : .8;
   $('actions').classList.toggle('show', !!ui.noticed && !ui.drag);
   const g = $('ghost'), gl = $('ghostL');
   if(g){ const on = D.touched && Gc && !ui.noticed; g.style.display = on ? '' : 'none'; if(gl) gl.style.display = on && Gc.last ? '' : 'none';
     if(on){ const gy = Gc.y(D.v/100); g.setAttribute('cy', gy.toFixed(1)); if(gl && Gc.last) gl.setAttribute('y2', gy.toFixed(1)); } }
-  if(reduced()) drawFace(0);
+  if(reduced()){ if(ui.en) drawBatt(0); else drawFace(0); }
 }
 const noticedRec = () => ui.noticed ? logById(ui.noticed) : null;
 function unNotice(){ notifOn(false); if(ui.noticed){ ui.adjust = ui.noticed; ui.noticed = null; paintDraft(); } }
@@ -1235,13 +1414,13 @@ function paintDraft(){
   const R = noticedRec(); if(ui.noticed && !R) ui.noticed = null;
   if(R && !drag && R.v === lvOf(D.v)){ D.h = hOf(R.v, R.core); D.w = wOf(R.v, R.core, R.word); }   /* a feeling picked in the list shows on the blob too */
   $('actions').classList.toggle('noticed', !!R); app.classList.toggle('noticed', !!R);
-  const bits = []; if(R){ if(R.core) bits.push((R.word ? LV[R.v].name + ' › ' + R.core : LV[R.v].name).toLowerCase()); if(R.note) bits.push('“' + noteLine(R.note) + '”'); }
+  const bits = []; if(R){ if(R.core) bits.push((R.word ? LV[R.v].name + ' › ' + R.core : LV[R.v].name).toLowerCase()); if(R.cause) bits.push(czOf(R.cause).name.toLowerCase()); if(R.note) bits.push('“' + noteLine(R.note) + '”'); }
   $('detail').textContent = bits.join('  ·  ');
   if(R){ const tx = AFFIRM[(R.af || 0) % AFFIRM.length]; if($('amText').textContent !== tx) $('amText').textContent = tx; }
   $('crownBtn').setAttribute('aria-pressed', !!(R && R.mark === 'crown')); $('skullBtn').setAttribute('aria-pressed', !!(R && R.mark === 'skull'));
   $('crownBtn').hidden = !(R && canMark(R, 'crown')); $('skullBtn').hidden = !(R && canMark(R, 'skull'));
   const low = !!(R && R.v <= 2); $('helpBtn').hidden = !low; $('tune').classList.toggle('hashelp', low);
-  $('palBtn').classList.toggle('set', !!(R && R.core)); $('noteBtn').classList.toggle('set', !!(R && R.note));
+  $('palBtn').classList.toggle('set', !!(R && R.core)); $('noteBtn').classList.toggle('set', !!(R && (R.cause || R.note)));
   drawChecks();
 }
 /* ---------- four check-ins a day: four little blobs that wake up one by one ---------- */
@@ -1288,7 +1467,7 @@ function noteFx(){
 }
 function ending(){
   const R = noticedRec(); if(!R) return;
-  ui.noticed = null; ui.adjust = null; D.touched = false; D.h = 0; D.w = 0; setFine(false); paintDraft(); paint();
+  ui.noticed = null; ui.adjust = null; D.touched = false; D.h = 0; D.w = 0; setFine(false); setEn(false); paintDraft(); paint();
   const st = checkState(), el = $('noted');
   endRec = R; endPop = st.done <= 4 ? st.done - 1 : -1;
   $('ndWord').innerHTML = [...'Noted!'].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('') + '<span class="sp" aria-hidden="true">✨</span>';
@@ -1312,17 +1491,24 @@ function notify(R){
   clearTimeout(notifT); notifT = setTimeout(() => notifOn(false), 7000);
 }
 /* swipe vertically: up is better. It glides while you drag and settles on a level when you let go. */
-const RH = 96, RW = 76, RG = 64;
-let drag = null, anim = null, wheelT = null, goal = null, hGoal = null, wGoal = null;   /* goals: where a running glide is heading, so quick key presses add up */
-/* phase two: the fine-tuning pad. Sideways is the core feeling, up and down its exact word. */
+const RH = 96, RW = 76, RG = 64, RE = 62;
+let drag = null, anim = null, wheelT = null, goal = null, hGoal = null, wGoal = null, eGoal = null;   /* goals: where a running glide is heading, so quick key presses add up */
+const facePop = () => { if(!reduced()) document.querySelector('.facewrap').animate([{transform:'translateY(-50%) scale(1)'}, {transform:'translateY(-50%) scale(1.09)'}, {transform:'translateY(-50%) scale(1)'}], {duration:360, easing:'ease-out'}); };
+/* step two: the fine-tuning pad. Sideways is the core feeling, up and down its exact word. */
 function setFine(on){
-  on = !!on; if(ui.fine === on) return; ui.fine = on; ui.fineT = false; app.classList.toggle('fine', on);
-  $('hint').textContent = on ? 'drag to fine-tune, let go to log' : 'swipe up or down, then let go';
-  if(on && !reduced()) document.querySelector('.facewrap').animate([{transform:'scale(1)'}, {transform:'scale(1.09)'}, {transform:'scale(1)'}], {duration:360, easing:'ease-out'});
+  on = !!on; if(!!ui.fine === on) return; ui.fine = on; ui.fineT = false; app.classList.toggle('fine', on);
+  if(on) facePop();
   paint();
 }
+/* step three: energy. The blob steps aside for a battery, and up/down fills it. */
+function setEn(on){
+  on = !!on; if(!!ui.en === on) return; ui.en = on; ui.fineT = false; app.classList.toggle('energy', on);
+  if(on){ facePop(); drawBatt(performance.now()); }
+  paint();
+}
+const lastEn = () => { const l = store.logs.filter(x => !x.ex && x.en != null).sort((a, b) => b.t - a.t)[0]; return l ? l.en : 2; };
 /* opens the pad again on a check-in that is still showing */
-function reopen(){ if(!ui.noticed) return; const R = noticedRec(); unNotice(); if(R){ D.v = R.v*100; D.h = hOf(R.v, R.core); D.w = wOf(R.v, R.core, R.word); setFine(true); } }
+function reopen(){ if(!ui.noticed) return; const R = noticedRec(); unNotice(); if(R){ D.v = R.v*100; D.h = hOf(R.v, R.core); D.w = wOf(R.v, R.core, R.word); D.e = R.en != null ? R.en : 2; setFine(true); } }
 /* glides to the nearest mood, and on the pad to the nearest feeling and word */
 function settle(to, then, hTo, wTo){
   cancelAnimationFrame(anim);
@@ -1335,29 +1521,39 @@ function settle(to, then, hTo, wTo){
   const step = now => { const q = Math.min(1, (now - t0)/260), e = 1 - Math.pow(1-q, 3); D.v = from + (to - from)*e; D.h = hFrom + (hEnd - hFrom)*e; D.w = wFrom + (wEnd - wFrom)*e; paint(); if(q < 1) anim = requestAnimationFrame(step); else done(); };
   anim = requestAnimationFrame(step);
 }
-/* letting go on the pad is the log: no button. While a check-in is still open (and fresh), fine-tuning again corrects it instead of adding a second one. */
+function settleE(to, then){
+  cancelAnimationFrame(anim); to = Math.max(0, Math.min(4, Math.round(to))); eGoal = to;
+  const done = () => { eGoal = null; D.e = to; paint(); if(then) then(); };
+  if(reduced()){ done(); return; }
+  const from = D.e, t0 = performance.now();
+  const step = now => { const q = Math.min(1, (now - t0)/240), k = 1 - Math.pow(1-q, 3); D.e = from + (to - from)*k; paint(); if(q < 1) anim = requestAnimationFrame(step); else done(); };
+  anim = requestAnimationFrame(step);
+}
+/* letting go on the battery is the log: no button. While a check-in is still open (and fresh), going through the steps again corrects it instead of adding a second one. */
 let keyT = null;
 function commit(){
   clearTimeout(keyT); if(drag || ui.drag || ui.noticed) return;
-  const lv = lvOf(D.v), core = coreAt(lv, D.h), word = wordAt(lv, D.h, D.w), A = ui.adjust ? logById(ui.adjust) : null; ui.adjust = null;
-  setFine(false);
+  const lv = lvOf(D.v), core = coreAt(lv, D.h), word = wordAt(lv, D.h, D.w), en = Math.max(0, Math.min(4, Math.round(D.e))), A = ui.adjust ? logById(ui.adjust) : null; ui.adjust = null;
+  setFine(false); setEn(false);
   if(A && Date.now() - A.t < 180000){
     if(A.v !== lv){ A.v = lv; if(A.mark && !canMark(A, A.mark)) delete A.mark; }
-    A.core = core; A.word = word; save();
+    A.core = core; A.word = word; A.en = en; save();
     ui.day = TODAY(); ui.noticed = A.id; paintDraft(); renderChart(); return; }
   realize();
 }
 const toFine = () => { if(!ui.noticed && !drag) setFine(true); };
+const toEn = () => { if(ui.noticed || drag) return; if(!ui.adjust) D.e = lastEn(); app.classList.remove('fine'); ui.fine = false; setEn(true); };
 const temp = $('temp');
 $('backBtn').addEventListener('pointerdown', e => e.stopPropagation());
-$('backBtn').addEventListener('click', () => { cancelAnimationFrame(anim); D.h = 0; D.w = 0; setFine(false); paint(); temp.focus({preventScroll:true}); });
-temp.addEventListener('pointerdown', e => { cancelAnimationFrame(anim); goal = hGoal = wGoal = null; clearTimeout(keyT); drag = {x:e.clientX, y:e.clientY, v:D.v, h:D.h, w:D.w, moved:false}; try{ temp.setPointerCapture(e.pointerId); }catch(_){} });
+$('backBtn').addEventListener('click', () => { cancelAnimationFrame(anim); D.h = 0; D.w = 0; setEn(false); setFine(false); paint(); temp.focus({preventScroll:true}); });
+temp.addEventListener('pointerdown', e => { cancelAnimationFrame(anim); goal = hGoal = wGoal = eGoal = null; clearTimeout(keyT); drag = {x:e.clientX, y:e.clientY, v:D.v, h:D.h, w:D.w, e:D.e, moved:false}; try{ temp.setPointerCapture(e.pointerId); }catch(_){} });
 temp.addEventListener('pointermove', e => {
   if(!drag) return; const x = e.clientX, y = e.clientY;
   if(!drag.moved){ if(Math.max(Math.abs(x - drag.x), Math.abs(y - drag.y)) < 5) return;
     drag.moved = true; ui.drag = true; reopen();
-    drag.x = x; drag.y = y; drag.v = D.v = ui.fine ? Math.round(D.v/100)*100 : D.v; drag.h = D.h; drag.w = D.w; }
-  if(!ui.fine) D.v = Math.max(0, Math.min(600, drag.v + (drag.y - y)*(100/RH)));
+    drag.x = x; drag.y = y; drag.v = D.v = ui.fine || ui.en ? Math.round(D.v/100)*100 : D.v; drag.h = D.h; drag.w = D.w; drag.e = D.e = ui.en ? Math.round(D.e) : D.e; }
+  if(ui.en){ ui.fineT = true; D.e = Math.max(0, Math.min(4, drag.e + (drag.y - y)/RE)); }
+  else if(!ui.fine) D.v = Math.max(0, Math.min(600, drag.v + (drag.y - y)*(100/RH)));
   else { const lv = lvOf(D.v), [a, b] = hRange(lv); ui.fineT = true;
     D.h = Math.max(a - .2, Math.min(b + .2, drag.h + (x - drag.x)/RW));
     /* the plain mood in the middle has no words of its own, so up/down only starts once a feeling is picked */
@@ -1366,31 +1562,35 @@ temp.addEventListener('pointermove', e => {
 });
 const endDrag = () => { if(!drag) return; const d = drag; drag = null; ui.drag = false;
   if(!d.moved && ui.noticed) return;      /* a tap while a check-in is open does nothing */
-  D.touched = true; if(ui.fine) settle(D.v, commit); else settle(D.v, toFine); };
+  D.touched = true; if(ui.en) settleE(D.e, commit); else if(ui.fine) settle(D.v, toEn); else settle(D.v, toFine); };
 temp.addEventListener('pointerup', endDrag); temp.addEventListener('pointercancel', endDrag);
-temp.addEventListener('wheel', e => { e.preventDefault(); cancelAnimationFrame(anim); goal = hGoal = wGoal = null; ui.drag = true; reopen();
-  if(!ui.fine) D.v = Math.max(0, Math.min(600, D.v - e.deltaY*0.5));
+temp.addEventListener('wheel', e => { e.preventDefault(); cancelAnimationFrame(anim); goal = hGoal = wGoal = eGoal = null; ui.drag = true; reopen();
+  if(ui.en){ ui.fineT = true; D.e = Math.max(0, Math.min(4, D.e - e.deltaY*0.01)); }
+  else if(!ui.fine) D.v = Math.max(0, Math.min(600, D.v - e.deltaY*0.5));
   else { const lv = lvOf(D.v), [a, b] = hRange(lv); ui.fineT = true; D.h = Math.max(a, Math.min(b, D.h + e.deltaX*0.012)); D.w = coreAt(lv, D.h) ? Math.max(-2, Math.min(2, D.w - e.deltaY*0.012)) : 0; }
   D.touched = true; paint();
-  clearTimeout(wheelT); wheelT = setTimeout(() => { ui.drag = false; settle(D.v, ui.fine ? null : toFine); }, 420); }, {passive:false});
+  clearTimeout(wheelT); wheelT = setTimeout(() => { ui.drag = false; if(ui.en) settleE(D.e); else settle(D.v, ui.fine ? null : toFine); }, 420); }, {passive:false});
 temp.addEventListener('keydown', e => {
   if(e.target !== temp) return;
   const up = {ArrowUp:1, ArrowDown:-1, PageUp:2, PageDown:-2}[e.key], side = {ArrowRight:1, ArrowLeft:-1}[e.key];
   if(!up && !side && !['Home','End','Enter','Escape'].includes(e.key)) return;
   e.preventDefault(); D.touched = true; clearTimeout(keyT); reopen();
+  if(ui.en){ ui.fineT = true; const cur = eGoal != null ? eGoal : Math.round(D.e);
+    if(up || side) settleE(cur + Math.sign(up || side)); else if(e.key === 'Enter') settleE(cur, commit); else if(e.key === 'Escape') $('backBtn').click();
+    return; }
   if(ui.fine){ ui.fineT = true; const lv = goal != null ? goal : D.v, h = hGoal != null ? hGoal : Math.round(D.h), w = wGoal != null ? wGoal : Math.round(D.w);
     if(side) settle(lv, null, h + side, w); else if(up) settle(lv, null, h, w + Math.sign(up));
-    else if(e.key === 'Enter') settle(lv, commit, h, w);
+    else if(e.key === 'Enter') settle(lv, toEn, h, w);
     else if(e.key === 'Escape') $('backBtn').click();
     return; }
-  /* phase one: the mood. A short pause, or Enter, moves on to the pad. */
+  /* step one: the mood. A short pause, or Enter, moves on to the pad. */
   const base = goal != null ? goal : Math.round(D.v/100)*100;
   if(e.key === 'Enter'){ settle(base, toFine); return; }
   if(e.key === 'Escape') return;
   settle(e.key === 'Home' ? 0 : e.key === 'End' ? 600 : base + (up || side)*100); keyT = setTimeout(toFine, 900);
 });
-/* leaving the app mid-way still keeps the mood that was picked */
-document.addEventListener('visibilitychange', () => { if(document.hidden && ui.fine && !ui.noticed && !drag) commit(); });
+/* leaving the app mid-way still keeps what was picked so far */
+document.addEventListener('visibilitychange', () => { if(document.hidden && (ui.fine || ui.en) && !ui.noticed && !drag) commit(); });
 
 /* ---------- the curve on top, in white ---------- */
 /* a gentle wave: every value is softened by its neighbours in time, and the line is flat at each peak and dip */
@@ -1420,9 +1620,13 @@ function renderChart(){
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${wk ? 'Your feelings over the last seven days' : 'Your feelings through the day, from 6 in the morning'}. Higher is better.">
     <defs><linearGradient id="wf" x1="0" x2="0" y1="${y0}" y2="${yb}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>
       <linearGradient id="heat" x1="0" x2="0" y1="${y(6)}" y2="${y(0)}" gradientUnits="userSpaceOnUse">${LV.map((l,i) => `<stop offset="${((6-i)/6).toFixed(3)}" stop-color="${l.color}"/>`).reverse().join('')}</linearGradient></defs>
+<!--bg-->
     <line class="mid" x1="${x0}" x2="${x1}" y1="${y(3)}" y2="${y(3)}"/>`;
   const curve = P => { if(P.length < 2) return ''; const S = spline(P, y0-3, y1+3), d = pathOf(S);
-    return `<path d="${d}L${S[S.length-1][0].toFixed(1)} ${yb}L${S[0][0].toFixed(1)} ${yb}Z" fill="url(#wf)" pointer-events="none"/><path class="lineb" d="${d}" pointer-events="none"/><path class="line" d="${d}" stroke="url(#heat)" pointer-events="none"/>`; };
+    return `<path d="${d}L${S[S.length-1][0].toFixed(1)} ${yb}L${S[0][0].toFixed(1)} ${yb}Z" fill="url(#wf)" pointer-events="none"/><path class="lineb" d="${d}" pointer-events="none"/>`; };
+  const BOLT = 'M9.5 1 3 9.2h4.2L6.3 15 13 6.6H8.6z';
+  const eline = E => { if(!store.showEn || E.length < 2) return ''; const S = spline(E, y0-3, y1+3), z = S[S.length-1]; return `<path class="eline" d="${pathOf(S)}" pointer-events="none"/><path class="ebolt" transform="translate(${(z[0]-5).toFixed(1)} ${(z[1]-17).toFixed(1)}) scale(.66)" d="${BOLT}" pointer-events="none"/>`; };
+  let bgP = [];
   if(wk){
     const days = Array.from({length:7}, (_,i) => addDays(TODAY(), i-6)), cw = (x1-x0)/7, all = [], raw = [];
     /* the week line is calmer than the day line: each day is averaged into four parts (morning, afternoon, evening, night) */
@@ -1432,7 +1636,10 @@ function renderChart(){
     days.forEach((k,i) => { const d = parseKey(k);
       if(i) s += `<line class="sep" x1="${(x0+i*cw).toFixed(1)}" x2="${(x0+i*cw).toFixed(1)}" y1="${y0}" y2="${yb}"/>`;
       s += `<text class="lbl${k === TODAY() ? ' on' : ''}" x="${(x0+(i+.5)*cw).toFixed(1)}" y="${H-4}" text-anchor="middle">${d.toLocaleDateString(undefined,{weekday:'short'})}</text>`; });
-    s += curve(all);
+    s += curve(all); bgP = all;
+    if(store.showEn){ const rawE = []; days.forEach((k,i) => { const bins = [[],[],[],[]]; logsFor(k).filter(l => l.en != null).forEach(l => bins[Math.min(3, Math.floor(dm(l.t)/360))].push(l));
+      bins.forEach(b => { if(b.length) rawE.push([i*1440 + b.reduce((a,l) => a + dm(l.t), 0)/b.length, b.reduce((a,l) => a + l.en*1.5, 0)/b.length]); }); });
+      const we = soften(rawE, 330); s += eline(rawE.map(([m], i) => [x0 + m/1440*cw, y(we[i])])); }
     all.forEach(p => { s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.5" fill="currentColor" pointer-events="none"/>`; });
     days.forEach((k,i) => { s += `<rect class="wkd" data-k="${k}" x="${(x0+i*cw).toFixed(1)}" y="0" width="${cw.toFixed(1)}" height="${H}" tabindex="0" role="button" aria-label="Open ${parseKey(k).toLocaleDateString(undefined,{weekday:'long', month:'long', day:'numeric'})}"/>`; });
     /* each day's crown and skull ride on the week line, above the moment they belong to */
@@ -1445,7 +1652,8 @@ function renderChart(){
     const logs = logsFor(ui.day), isToday = ui.day === TODAY(), x = m => x0 + m/1440*(x1-x0), nowM = dm(Date.now());
     for(let h=0; h<=24; h+=6) s += `<text class="lbl" x="${x(h*60).toFixed(1)}" y="${H-4}" text-anchor="${h===0 ? 'start' : h===24 ? 'end' : 'middle'}">${pad((h+6)%24)}:00</text>`;
     const sv = soften(logs.map(l => [dm(l.t), l.v]), SIG), P = logs.map((l,i) => [x(dm(l.t)), y(sv[i])]);
-    s += curve(P);
+    s += curve(P); bgP = P;
+    { const le = logs.filter(l => l.en != null), se = soften(le.map(l => [dm(l.t), l.en*1.5]), SIG); s += eline(le.map((l,i) => [x(dm(l.t)), y(se[i])])); }
     if(!logs.length) s += `<text class="none" x="${W/2}" y="${y(3)-10}" text-anchor="middle">${isToday ? 'nothing captured yet today' : 'nothing captured this day'}</text>`;
     if(isToday){
       const nx = x(nowM), last = P.length ? P[P.length-1] : null;
@@ -1458,7 +1666,17 @@ function renderChart(){
       s += `<g class="pt" data-id="${l.id}" tabindex="0" role="button" aria-label="${hhmm(minsOf(l.t))}, ${esc(labelOf(l))}${l.note ? ', ' + esc(noteLine(l.note)) : ''}"><circle cx="${P[i][0].toFixed(1)}" cy="${P[i][1].toFixed(1)}" r="11" fill="transparent"/><circle class="d${bare ? ' bare' : ''}" cx="${P[i][0].toFixed(1)}" cy="${P[i][1].toFixed(1)}" r="3.4"/></g>`; });
     logs.forEach((l,i) => { if(l.mark) s += mkIcon(l, P[i][0], P[i][1] - 16, 13); });
   }
-  el.innerHTML = s + '</svg>';
+  /* the background takes the colour of the curve's height at every moment */
+  { let bg = '';
+    if(bgP.length){ const S = bgP.length > 1 ? spline(bgP, y0, y1).filter((_, i, a) => i % 3 === 0 || i === a.length - 1) : bgP, col = q => { const c = colorsAt(Math.max(0, Math.min(6, 6 - (q[1] - y0)/(y1 - y0)*6))*100); return mixRGB(c[0], c[1], .62); };
+      bg = `<defs><linearGradient id="bgx" x1="0" x2="${W}" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${col(S[0])}" stop-opacity=".3"/>${S.map(q => `<stop offset="${(q[0]/W).toFixed(4)}" stop-color="${col(q)}"/>`).join('')}<stop offset="1" stop-color="${col(S[S.length-1])}" stop-opacity=".3"/></linearGradient></defs><rect class="cbg" x=".5" y=".5" width="${W - 1}" height="${(yb + 1).toFixed(1)}" rx="14" fill="url(#bgx)"/>`; }
+    el.innerHTML = s.replace('<!--bg-->', bg) + '</svg>'; }
+  { const eb = $('enBtn'), en = $('enNote'); eb.setAttribute('aria-pressed', !!store.showEn); en.hidden = !store.showEn;
+    if(store.showEn){ const ls = (wk ? Array.from({length:7}, (_,i) => logsFor(addDays(TODAY(), i-6))).flat() : logsFor(ui.day)).filter(l => l.en != null), n = ls.length;
+      let t = 'the dotted line is your energy · it fills in after a few check-ins';
+      if(n >= 4){ const mv = avgV(ls), me = ls.reduce((a,l) => a + l.en, 0)/n; let a = 0, b = 0, c = 0; ls.forEach(l => { a += (l.v - mv)*(l.en - me); b += (l.v - mv)**2; c += (l.en - me)**2; }); const r = b && c ? a/Math.sqrt(b*c) : 0;
+        t = r >= .45 ? 'dotted: energy · your mood rides on your energy' : r <= -.3 ? 'dotted: energy · your mood runs against your energy' : 'dotted: energy · mood and energy move on their own'; }
+      en.textContent = t; } }
   { const wb = $('wrapBtn'), st = checkState(), isT = ui.day === TODAY(), seen = (store.seen || {})[TODAY()];
     wb.hidden = wk || !logsFor(ui.day).length;
     wb.textContent = isT ? (st.done >= 4 ? 'your day is ready →' : 'today so far →') : `replay ${dayTitle(ui.day)}’s wrap-up →`;
@@ -1475,7 +1693,7 @@ const chart = $('chart');
 let swiped = false, sw = null;
 chart.addEventListener('click', e => {
   if(swiped) return;
-  const mk = e.target.closest('.mk'); if(mk){ const l = logById(mk.dataset.mk); if(l) openSheet('chat', l); return; }
+  const mk = e.target.closest('.mk'); if(mk){ const l = logById(mk.dataset.mk); if(l) openSheet('cause', l); return; }
   const g = e.target.closest('.pt'); if(g){ const l = logById(g.dataset.id); if(l) openSheet('entry', l); return; }
   const w = e.target.closest('.wkd'); if(w){ ui.day = w.dataset.k; ui.scope = 'day'; renderChart(); }
 });
@@ -1510,7 +1728,7 @@ const dist = (a,b) => { const k = Math.cos(a.lat*Math.PI/180), dx = (a.lng-b.lng
 function realize(){
   if(ui.noticed) return;
   const lv = lvOf(D.v);
-  const rec = {id:'l' + Date.now().toString(36) + Math.random().toString(36).slice(2,5), t:Date.now(), v:lv, core:coreAt(lv, D.h), word:wordAt(lv, D.h, D.w), note:'', place:'', geo:null, af:store.logs.filter(l => !l.ex).length % AFFIRM.length};
+  const rec = {id:'l' + Date.now().toString(36) + Math.random().toString(36).slice(2,5), t:Date.now(), v:lv, core:coreAt(lv, D.h), word:wordAt(lv, D.h, D.w), en:Math.max(0, Math.min(4, Math.round(D.e))), note:'', place:'', geo:null, af:store.logs.filter(l => !l.ex).length % AFFIRM.length};
   store.logs.push(rec); save();
   notifOn(false);
   /* the place is added by itself when the device shares its location: a named spot within 200 m is recognised */
@@ -1541,7 +1759,7 @@ const tv = T => T === D ? lvOf(D.v) : T.v;
 const mine = () => { if(SH && SH.isLog) delete SH.T.ex; };
 function openSheet(kind, T, back, flow){
   hideTip(); clearTimeout(chatTimer); SH = {kind, T, back, flow, isLog: !!T && T !== D};
-  const sh = $('sheet'), lv = T ? tv(T) : 3, g = T === D ? fineColors(colorsAt(D.v), D.h, D.w) : T && T.id ? logColors(T) : LV[lv].c;
+  const sh = $('sheet'), lv = T ? tv(T) : 3, g = kind === 'marks' ? LV[ui.mkTab === 'skull' ? 1 : 5].c : T === D ? fineColors(colorsAt(D.v), D.h, D.w) : T && T.id ? logColors(T) : LV[lv].c;
   const X = `<button type="button" class="x" data-a="close" aria-label="${back ? 'Back' : 'Close'}"><svg width="16" height="16" viewBox="0 0 16 16">${back ? '<path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' : '<path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg></button>`;
   const shInk = inkAt(T === D ? D.v : lv*100);
   let body, actions = '';
@@ -1563,13 +1781,17 @@ function openSheet(kind, T, back, flow){
     body = `<div class="sh-top">${X}</div><h2>where was this?</h2><p class="sub">pick a place. paste its coordinates for the exact spot.</p><div id="shPlaces"></div>`;
     actions = `<div class="sh-actions"><button type="button" class="btn w" data-a="close">Done</button></div>`;
   } else if(kind === 'entry'){
-    const det = (T.core ? (T.word ? T.core + ' › ' + T.word : T.core).toLowerCase() : 'no exact word yet') + (T.when && WHEN[T.when] ? ' · ' + WHEN[T.when] : '');
+    const det = (T.core ? (T.word ? T.core + ' › ' + T.word : T.core).toLowerCase() : 'no exact word yet') + (T.cause ? ' · ' + czOf(T.cause).name.toLowerCase() : '') + (T.when && WHEN[T.when] ? ' · ' + WHEN[T.when] : '');
     body = `<div class="sh-top">${X}<label class="when">${esc(dayTitle(dk(T.t)))} at<input type="time" id="shTime" value="${hhmm(minsOf(T.t))}" aria-label="Time"></label><span style="width:38px"></span></div>
       <div class="eface">${miniFace(T.word || T.core || '', lv, 1)}</div><h2 class="big">${esc(LV[lv].name.toLowerCase())}</h2><p class="sub">${esc(det)}</p>
       ${T.note ? `<p class="equote">“${esc(noteLine(T.note))}”</p>` : ''}
-      <div class="icons static"><button type="button" class="ib${T.core ? ' set' : ''}" data-a="towheel" aria-label="Name the exact feeling">${ICON_PAL}</button><button type="button" class="ib${T.note ? ' set' : ''}" data-a="tochat" aria-label="Talk about what caused it">${ICON_SAY}</button>${['skull','crown'].filter(m => canMark(T, m)).map(m => `<button type="button" class="ib${T.mark === m ? ' set' : ''}" data-a="mark" data-m="${m}" aria-pressed="${T.mark === m}" aria-label="${m === 'crown' ? 'Highlight' : 'Low point'} of the day"><svg class="mki" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${MK[m]}"/></svg></button>`).join('')}</div>
+      <div class="icons static"><button type="button" class="ib${T.core ? ' set' : ''}" data-a="towheel" aria-label="Name the exact feeling">${ICON_PAL}</button><button type="button" class="ib${T.cause || T.note ? ' set' : ''}" data-a="tochat" aria-label="What caused it">${ICON_SAY}</button>${['skull','crown'].filter(m => canMark(T, m)).map(m => `<button type="button" class="ib${T.mark === m ? ' set' : ''}" data-a="mark" data-m="${m}" aria-pressed="${T.mark === m}" aria-label="${m === 'crown' ? 'Highlight' : 'Low point'} of the day"><svg class="mki" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${MK[m]}"/></svg></button>`).join('')}</div>
       <p class="sec-h">where</p><div id="shPlaces"></div>`;
     actions = `<div class="sh-actions"><button type="button" class="btn g" data-a="del">Delete</button><button type="button" class="btn w" data-a="close">Done</button></div>`;
+  } else if(kind === 'cause'){
+    body = `<div class="sh-top">${X}<span style="width:38px"></span></div><div class="czwrap" id="shCz"></div>`;
+  } else if(kind === 'marks'){
+    body = `<div class="sh-top">${X}<div class="mkseg" role="group" aria-label="Which collection">${['crown','skull'].map(m => `<button type="button" data-mk="${m}" aria-pressed="${(ui.mkTab === 'skull' ? 'skull' : 'crown') === m}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${MK[m]}"/></svg>${m === 'crown' ? 'Highlights' : 'Low points'}</button>`).join('')}</div><span style="width:38px"></span></div><div id="shMk" style="display:grid;gap:14px"></div>`;
   } else {   /* places map */
     body = `<div class="sh-top">${X}<div class="seg" id="mapSeg" role="group" aria-label="Range"><button type="button" data-ms="day">${esc(dayTitle(ui.day))}</button><button type="button" data-ms="all">All days</button></div><span style="width:38px"></span></div>
       <h2>where you felt what</h2><div class="mapcard"><div class="map" id="shMap"></div></div><p class="sec-h" style="opacity:1;color:var(--muted);font-family:var(--font-display)">exact spots</p><div class="spots" id="shSpots"></div>`;
@@ -1579,17 +1801,19 @@ function openSheet(kind, T, back, flow){
   sh.hidden = false;
   if(kind === 'wheel') drawWheel();
   if(kind === 'chat') drawChat(false);
+  if(kind === 'cause'){ SH.step = T.cause ? 'say' : 'pick'; drawCause(); }
+  if(kind === 'marks') drawMarks();
   if($('shPlaces')) drawPlaces();
   if($('shMap')) drawMap();
 }
 function closeSheet(){
   if(!SH) return; clearTimeout(chatTimer);
-  const {back, T, isLog, flow} = SH; if(isLog) save();
-  if(back){ openSheet(back, T); return; }
+  clearTimeout(czT); const {back, T, isLog, flow, kind} = SH; if(kind === 'cause' && $('czSay')){ T.note = $('czSay').value.trim(); } if(isLog) save();
+  if(back){ openSheet(back, back === 'marks' ? null : T); return; }
   SH = null; $('sheet').hidden = true; $('sheet').innerHTML = '';
   paintDraft(); renderChart();
   /* back on the check-in: with both the exact feeling and the cause filled in there is nothing left to add, so it wraps up */
-  if(flow){ const R = noticedRec(); if(R && R.core && R.note) ending(); }
+  if(flow){ const R = noticedRec(); if(R && R.cause && (R.core || kind === 'cause')) ending(); }
 }
 /* the exact feeling: a row of little faces; pick one and its closer feelings branch out underneath. Picking one of those accepts it. */
 function drawWords(){
@@ -1626,6 +1850,91 @@ function pickFace(el){
   if(!reduced()) popFace(el);
 }
 /* the comment, as a small conversation: what caused it, then whether it is behind you or ahead of you */
+/* what caused it: five areas, picked by swiping */
+const CZ = [
+  {k:'energy', name:'Energy', sub:'body, sleep, food, movement', ic:'<path d="M35 7 15 36h14l-4 21 24-31H35z"/>'},
+  {k:'people', name:'People', sub:'someone I was with, or missed', ic:'<circle cx="24" cy="21" r="9.5"/><path d="M6 53c1-11 8-18 18-18s17 7 18 18"/><circle cx="46" cy="25" r="7"/><path d="M47 38c7 1 11 6 12 14"/>'},
+  {k:'money', name:'Money', sub:'spending, earning, worrying', ic:'<ellipse cx="32" cy="17" rx="20" ry="8.5"/><path d="M12 17v10c0 4.700 9 8.500 20 8.500s20-3.800 20-8.500V17M12 27v10c0 4.700 9 8.500 20 8.500s20-3.800 20-8.500V27M12 37v10c0 4.700 9 8.500 20 8.500s20-3.800 20-8.500V37"/>'},
+  {k:'time', name:'Time', sub:'the past, the future, this moment', ic:'<circle cx="32" cy="35" r="21"/><path d="M32 22v13l9 6M25 6h14M32 6v8"/>'},
+  {k:'knowledge', name:'Knowledge', sub:'something I learned or figured out', ic:'<path d="M32 6a17 17 0 0 0-10 30.800c2 1.600 3 3.400 3 5.200v2h14v-2c0-1.800 1-3.600 3-5.200A17 17 0 0 0 32 6zM25 51h14M28 57h8"/>'},
+].map(c => ({...c, ic:c.ic.replace(/\.(\d)00/g, '.$1')}));
+const czOf = k => CZ.find(c => c.k === k);
+const czIcon = c => `<svg class="czi" viewBox="0 0 64 64" aria-hidden="true">${c.ic}</svg>`;
+const WHENS = [
+  {k:'past', t:'I thought about the past', s:'the past', ic:'<path d="M13 32a19 19 0 1 0 6.200-14"/><path d="M11 9v10h10"/><path d="M32 21v12l-7 5"/>'},
+  {k:'now', t:'I was totally present', s:'present', ic:'<circle class="f" cx="32" cy="32" r="6"/><circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="23" opacity=".5"/>'},
+  {k:'future', t:'I thought about the future', s:'the future', ic:'<path d="M51 32a19 19 0 1 1-6.200-14"/><path d="M53 9v10H43"/><path d="M32 21v12l7 5"/>'},
+];
+const STARTERS = {
+  energy:['I slept…','I haven’t eaten since…','After moving my body…','I’ve been pushing since…','Too much coffee and…','My body feels…'],
+  people:['Someone said…','I spent time with…','I felt left out when…','I helped…','I miss…','An argument about…'],
+  money:['I spent on…','A bill for…','I got paid for…','I’m worried I can’t afford…','I treated myself to…'],
+  past:['I keep replaying…','I regret…','I remembered…','It still stings that…'], now:['I was fully into…','Nothing else mattered while…','I noticed…'], future:['I’m dreading…','I can’t wait for…','What if…','I’m planning…'], time:['I ran out of time for…','I had time to…','I was rushing because…'],
+  knowledge:['I finally understood…','I read that…','I don’t know how to…','I figured out…','I was wrong about…'],
+};
+const NUDGE = ['because…','and I needed…','what I wish I’d said:','next time I’ll…','and it made me want to…'];
+let czT = null;
+const topOf = (arr, min) => { const c = {}; arr.forEach(x => { if(x != null && x !== '') c[x] = (c[x] || 0) + 1; }); const e = Object.entries(c).sort((a, b) => b[1] - a[1]); return e.length && e[0][1] >= (min || 1) && (e.length < 2 || e[0][1] > e[1][1]) ? e[0] : null; };
+function drawCause(){
+  const T = SH.T, el = $('shCz'); if(!el) return; clearTimeout(czT);
+  const step = SH.step || 'pick', c = czOf(T.cause);
+  if(step === 'pick' || !c){
+    el.innerHTML = `<h2>what caused it?</h2><div class="czrow" id="czRow" tabindex="0" role="listbox" aria-label="What caused it. Swipe sideways or use the arrow keys, Enter to choose.">${CZ.map(x => `<button type="button" class="cz" data-cz="${x.k}" role="option" tabindex="-1"><span class="czc"><svg class="czring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" pathLength="1"/></svg>${czIcon(x)}</span><b>${x.name}</b><small>${x.sub}</small></button>`).join('')}</div>
+      <div class="czhint" aria-hidden="true"><svg viewBox="-32 -14 64 28"><path d="M-20 -6-26 0-20 6M20 -6 26 0 20 6"/><circle r="3.6"/></svg></div>`;
+    const row = $('czRow'), kids = [...row.children];
+    const mark = () => { const mid = row.scrollLeft + row.clientWidth/2; let best = 0, bd = 1e9; kids.forEach((b, i) => { const d = Math.abs(b.offsetLeft + b.offsetWidth/2 - mid); if(d < bd){ bd = d; best = i; } }); SH.czI = best; kids.forEach((b, i) => { b.classList.toggle('on', i === best); b.setAttribute('aria-selected', i === best); }); };
+    const disarm = () => { clearTimeout(czT); kids.forEach(b => b.classList.remove('arm')); };
+    /* resting on one for a moment is the choice: a ring closes around it, and swiping on cancels */
+    const arm = () => { disarm(); if(!SH.czTouched) return; czT = setTimeout(() => { if(SH.czDown || !row.isConnected) return; kids[SH.czI].classList.add('arm'); czT = setTimeout(() => pickCause(CZ[SH.czI].k), 920); }, 200); };
+    SH.czGo = i => { i = Math.max(0, Math.min(kids.length - 1, i)); SH.czTouched = true; const b = kids[i]; row.scrollTo({left:b.offsetLeft - (row.clientWidth - b.offsetWidth)/2, behavior:reduced() ? 'auto' : 'smooth'}); if(reduced()){ mark(); arm(); } };
+    { const b = kids[c ? CZ.indexOf(c) : 2]; row.scrollLeft = b.offsetLeft - (row.clientWidth - b.offsetWidth)/2; } mark();
+    row.addEventListener('scroll', () => { mark(); arm(); }, {passive:true});
+    for(const ev of ['touchstart','mousedown']) row.addEventListener(ev, () => { SH.czTouched = true; SH.czDown = true; disarm(); }, {passive:true});
+    for(const ev of ['touchend','touchcancel','mouseup','mouseleave']) row.addEventListener(ev, () => { if(!SH.czDown) return; SH.czDown = false; arm(); }, {passive:true});
+    row.addEventListener('keydown', e => { const d = {ArrowRight:1, ArrowLeft:-1}[e.key]; if(d){ e.preventDefault(); SH.czGo(SH.czI + d); } else if(e.key === 'Enter'){ e.preventDefault(); pickCause(CZ[SH.czI].k); } });
+    row.focus({preventScroll:true});
+  } else if(step === 'time'){
+    const v0 = Math.max(0, WHENS.findIndex(w => w.k === T.when)), start = T.when ? v0 : 1;
+    el.innerHTML = `<div class="czhead">${czIcon(c)}<span>${c.name}</span><button type="button" class="textbtn" data-a="czback">change</button></div><h2>where was your mind?</h2>
+      <div class="tm"><div class="tmic">${WHENS.map((w, i) => `<button type="button" class="tmi" data-tm="${i}" aria-label="${w.t}"><svg class="czring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" pathLength="1"/></svg><svg class="czi" viewBox="0 0 64 64" aria-hidden="true">${w.ic}</svg></button>`).join('')}</div>
+      <input type="range" id="tmR" min="0" max="2" step="0.01" value="${start}" aria-label="Where was your mind: the past, the present or the future"><p class="tml" id="tmL" aria-live="polite"></p></div>`;
+    tmPaint();
+  } else {
+    const w = WHENS.find(x => x.k === T.when), st = (c.k === 'time' && w ? STARTERS[w.k] : STARTERS[c.k]) || [];
+    el.innerHTML = `<div class="czhead">${czIcon(c)}<span>${c.name}${c.k === 'time' && w ? ' · ' + w.s : ''}</span><button type="button" class="textbtn" data-a="czback">change</button></div><h2>want to say more?</h2><p class="sub">tap a starter and finish the sentence. or just tap done.</p>
+      <div class="starters">${st.map(x => `<button type="button" data-st="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+      <form class="czform" id="czForm" autocomplete="off"><textarea id="czSay" rows="3" maxlength="220" placeholder="in your own words…" aria-label="What happened, in your own words">${esc(noteLine(T.note))}</textarea><div class="nudges" id="czNudge"${T.note ? '' : ' hidden'}>${NUDGE.map(x => `<button type="button" data-nd="${esc(x)}">${esc(x)}</button>`).join('')}</div></form>
+      <button type="button" class="wr-done czdone" data-a="czdone">Done</button>`;
+  }
+}
+function tmPaint(arm){
+  const r = $('tmR'); if(!r) return; const i = Math.round(+r.value);
+  document.querySelectorAll('.tmi').forEach((b, j) => { b.classList.toggle('on', j === i); b.classList.remove('arm'); });
+  $('tmL').textContent = WHENS[i].t; clearTimeout(czT);
+  if(arm){ r.value = i; const b = document.querySelectorAll('.tmi')[i]; czT = setTimeout(() => { if(!b.isConnected) return; b.classList.add('arm'); czT = setTimeout(() => { mine(); SH.T.when = WHENS[i].k; if(SH.isLog) save(); SH.step = 'say'; drawCause(); }, 920); }, 150); }
+}
+function pickCause(k){
+  clearTimeout(czT); if(!SH || SH.kind !== 'cause') return; const T = SH.T; mine();
+  T.cause = k; if(k !== 'time') delete T.when; if(SH.isLog) save();
+  SH.step = k === 'time' ? 'time' : 'say'; SH.czTouched = false; drawCause();
+}
+/* highlights and low points, collected in one place, with what they have in common */
+function drawMarks(){
+  const el = $('shMk'); if(!el) return;
+  const m = ui.mkTab === 'skull' ? 'skull' : 'crown', all = store.logs.filter(l => l.mark === m), real = all.filter(l => !l.ex), L = (real.length ? real : all).slice().sort((a, b) => b.t - a.t), n = L.length, many = m === 'crown' ? 'highlights' : 'low points';
+  const top = (arr, min) => { const c = {}; arr.forEach(x => { if(x != null && x !== '') c[x] = (c[x] || 0) + 1; }); const e = Object.entries(c).sort((a, b) => b[1] - a[1]); return e.length && e[0][1] >= (min || 1) && (e.length < 2 || e[0][1] > e[1][1]) ? e[0] : null; };
+  const cz = CZ.map(c => ({c, n:L.filter(l => l.cause === c.k).length})), mx = Math.max(1, ...cz.map(x => x.n)), withC = L.filter(l => l.cause).length;
+  const tc = top(L.map(l => l.cause), 2), tb = n >= 3 ? top(L.map(l => Math.min(3, Math.floor(dm(l.t)/360))), 2) : null, tp = top(L.map(l => (placeOf(l.place) || {}).name), 2), tw = top(L.map(l => l.word || l.core), 2);
+  const parts = [tc ? `from <b>${czOf(tc[0]).name.toLowerCase()}</b>` : '', tb ? `in the <b>${BINS[tb[0]]}</b>` : '', tp ? `at <b>${esc(tp[0])}</b>` : ''].filter(Boolean);
+  const line = !n ? '' : parts.length ? `Your ${many} mostly come ${parts.join(', ')}.` : withC < 2 ? `Add what caused your ${many}, and what they have in common shows up here.` : `No single pattern yet. Your ${many} come from all over.`;
+  const fmt = l => parseKey(dk(l.t)).toLocaleDateString(undefined, {weekday:'short', day:'numeric', month:'short'}) + ' · ' + tOf(l);
+  el.innerHTML = `<div class="wr-mkbig" style="justify-self:center"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${MK[m]}"/></svg></div><h2>your ${many}</h2>
+    ${n ? `<div class="mkpat"><p>${line}</p><div class="mkbars">${cz.map(x => `<div class="mkbar${x.n ? '' : ' nil'}">${czIcon(x.c)}<span>${x.c.name}</span><i style="--w:${(x.n/mx).toFixed(2)}"></i><span>${x.n}</span></div>`).join('')}</div>
+      ${tw || tb ? `<div class="mkchips">${tw ? `<span>most felt: ${esc(tw[0].toLowerCase())}</span>` : ''}${tb ? `<span>${BINS[tb[0]]}</span>` : ''}<span>${n} collected</span></div>` : ''}</div>
+      ${L.some(l => l.ex) ? '<p class="wr-ex" style="text-align:center">based on example feelings</p>' : ''}
+      <div class="mklist">${L.map((l, i) => { const pl = placeOf(l.place), c = czOf(l.cause); return `<button type="button" class="mkit" data-mkopen="${l.id}">${miniFace(l.word || l.core || '', l.v, i)}<b>${esc(labelOf(l).toLowerCase())}</b><small>${fmt(l)}${pl ? ' · ' + esc(pl.name) : ''}</small>${c || l.note ? `<span>${c ? `<em>${czIcon(c)}${c.name}</em> ` : ''}${l.note ? `<q>${esc(noteLine(l.note))}</q>` : ''}</span>` : ''}</button>`; }).join('')}</div>`
+    : `<p class="mkempty">Nothing here yet.<br>Tap the ${m === 'crown' ? 'crown' : 'skull'} on a check-in to mark it as ${m === 'crown' ? 'the highlight' : 'the low point'} of the day, and it is kept here.</p>`}`;
+}
 const CAUSES = ['someone I was with','work','my body','something I read','being alone','no idea, honestly'];
 const WHEN = {past:'a past event', future:'a future prospect', now:'happening right now'};
 const WHEN_Q = 'Was it a past event or a future prospect?';
@@ -1721,66 +2030,63 @@ function buildWrap(k, keepI){
   const a = avgV(L), aR = Math.round(a), hi = L.reduce((x,l) => l.v > x.v ? l : x), lo = L.reduce((x,l) => l.v < x.v ? l : x), nOk = L.filter(l => l.v >= 3).length;
   store.guess = store.guess || {}; const g = store.guess[k];
 
-  /* 1. memory and experience. Format: a guess, then the card turns over onto a scale with two markers */
-  if(g == null && L.length > 1) cards.push({id:'memory', guess:true, lv:3, html:`<p class="wr-k">before the reveal</p><h3 class="wr-h">How was ${esc(dayWord)}?</h3><p class="wr-p">One tap, from memory.</p><div class="wr-guess">${[6,5,4,3,2,1,0].map(i => `<button type="button" data-guess="${i}">${miniFace('', i, i)}<span>${LV[i].name.toLowerCase()}</span></button>`).join('')}</div><button type="button" class="wr-skip" data-guess="-1">skip</button>`});
-  else { const has = g != null && g >= 0, d = has ? g - aR : 0, sx = i => 22 + i*39.5;
-    const scale = `<svg class="wr-scale" viewBox="0 0 281 60" role="img" aria-label="${has ? `You remembered ${lvName(g)}; your check-ins average ${lvName(aR)}` : `Your check-ins average ${lvName(aR)}`}">${[0,1,2,3,4,5,6].map(i => `<circle cx="${sx(i)}" cy="34" r="3.4" fill="currentColor" fill-opacity=".45"/>`).join('')}${has && d ? `<path class="wr-gap" pathLength="1" d="M${sx(g)} 22Q${(sx(g) + sx(aR))/2} ${14 - 5*Math.abs(d)} ${sx(aR)} 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>` : ''}${has ? `<circle cx="${sx(g)}" cy="34" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/>` : ''}<circle cx="${sx(aR)}" cy="34" r="6.5" fill="currentColor"/><text x="${sx(0)}" y="57" text-anchor="middle">awful</text><text x="${sx(6)}" y="57" text-anchor="middle">wonderful</text></svg>`;
-    cards.push({id:'memory', lv:aR, html:`<p class="wr-k">${has ? 'memory and experience' : esc(dayWord) + ' in one face'}</p><div class="wr-duo">${has ? face(g, 'you remembered') : ''}${face(aR, has ? 'you logged' : 'on average')}</div>${scale}<h3 class="wr-h">${!has ? `Mostly ${lvName(a)}.` : d <= -1 ? 'You remember it darker than you lived it.' : d >= 1 ? 'You remember it brighter than you lived it.' : 'Your memory and your day agree.'}</h3><p class="wr-p">${!has ? `${L.length} check-in${L.length > 1 ? 's' : ''}, from ${lvName(lo.v)} to ${lvName(hi.v)}.` : d <= -1 ? `${nOk} of ${L.length} check-ins were okay or better. The ${lvName(lo.v)} moment at ${tOf(lo)} is what stuck.` : d >= 1 ? `${L.length - nOk ? `${L.length - nOk} of ${L.length} check-ins were below okay. ` : ''}The ${lvName(hi.v)} moment at ${tOf(hi)} is what stuck.` : 'Rarer than it sounds. Most people keep the worst moment and the ending, and lose the rest.'}</p>${exNote(ex)}`}); }
-
   /* asked only when the day went by without a crown or a skull */
   const need = L.length > 1 ? ['crown','skull'].filter(m => !L.some(l => l.mark === m) && !wrSkip[k + m] && L.some(l => canMark(l, m) && !l.mark)) : [], step = need[0];
   if(step && !(cards[0] && cards[0].guess)) cards.push({id:'marks', guess:true, lv:aR, html:`<p class="wr-k">${step === 'crown' ? 'one question first' : 'and the other end'}</p><div class="wr-mkbig"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${MK[step]}"/></svg></div><h3 class="wr-h">${step === 'crown' ? `Which moment was the highlight of ${esc(dayWord)}?` : 'And which was the low point?'}</h3><div class="wr-pick">${L.map((l,i) => `<button type="button" data-markpick="${l.id}"${l.mark || !canMark(l, step) ? ' disabled' : ''}>${miniFace(l.word || l.core || '', l.v, i)}<b>${tOf(l)}</b><span>${esc(labelOf(l).toLowerCase())}</span></button>`).join('')}</div><button type="button" class="wr-skip" data-markskip="${step}">${step === 'crown' ? 'no highlight' : 'no low point'}</button>`});
-  /* 2. the day. Format: the curve replays, and the low is bracketed with how long it took to pass */
-  { const lowsW = lowsOf(W), passedW = lowsW.filter(e => e.back), mineL = lowsOf(L).sort((x,y) => x.worst.v - y.worst.v)[0];   /* the day's own low, from the same check-ins the curve shows */
-    const wkLine = lowsW.length < 2 ? '' : ` This week, ${passedW.length} of ${lowsW.length} low moments have already passed.`;
-    const pass = mineL && mineL.back ? `The ${lvName(mineL.worst.v)} moment at ${tOf(mineL.at)} passed in ${fmtDur(mineL.back.t - mineL.at.t)}.` : mineL ? `The ${lvName(mineL.worst.v)} moment at ${tOf(mineL.at)} ${isT ? 'is still open. It will pass too.' : 'was still open when the day ended.'}` : 'Nothing dropped under okay.';
+  /* 1. inflection points: the sudden turns of the day, and what was behind them */
+  { const jumps = []; for(let i = 1; i < L.length; i++){ const d = L[i].v - L[i-1].v; if(d) jumps.push({a:L[i-1], b:L[i], d, i}); }
+    const up = jumps.filter(j => j.d > 0).sort((x,y) => y.d - x.d)[0], dn = jumps.filter(j => j.d < 0).sort((x,y) => x.d - y.d)[0];
+    let T = [up, dn].filter(j => j && Math.abs(j.d) >= 2); const sharp = T.length > 0;
+    if(!sharp && L.length > 2){ const one = jumps.slice().sort((x,y) => Math.abs(y.d) - Math.abs(x.d))[0]; if(one) T = [one]; }
+    T.sort((x,y) => x.i - y.i);
     let viz = `<div class="wr-duo">${face(aR, tOf(L[0]))}</div>`;
-    if(L.length > 1){ const Wd = 320, Hh = 204, t0 = dm(L[0].t), sp = Math.max(60, dm(L[L.length-1].t) - t0), even = dm(L[L.length-1].t) - t0 < 30, X = (l, i) => 30 + (even ? i/(L.length - 1) : (dm(l.t) - t0)/sp)*(Wd - 60), Y = v => 60 + (6 - v)/6*(Hh - 110);
-      const P = L.map((l, i) => [X(l, i), Y(l.v)]), d = pathOf(spline(P, 40, Hh - 30));   /* check-ins minutes apart are spread evenly so the shape still reads */
+    if(L.length > 1){ const Wd = 320, Hh = 176, t0 = dm(L[0].t), sp = Math.max(60, dm(L[L.length-1].t) - t0), even = dm(L[L.length-1].t) - t0 < 30, X = (l, i) => 30 + (even ? i/(L.length - 1) : (dm(l.t) - t0)/sp)*(Wd - 60), Y = v => 44 + (6 - v)/6*(Hh - 88);
+      const P = L.map((l, i) => [X(l, i), Y(l.v)]), d = pathOf(spline(P, 30, Hh - 26));
       const pts = L.map((l,i) => tinyFace('done', l.v, i).replace('<svg ', `<svg x="${(P[i][0]-13).toFixed(1)}" y="${(P[i][1]-13).toFixed(1)}" width="26" height="26" class="wr-pt" style="--d:${(0.5 + 1.5*(P[i][0]-30)/(Wd-60)).toFixed(2)}s" `) + (l.mark ? `<path class="wr-mk" fill-rule="evenodd" transform="translate(${(P[i][0] - 7.2).toFixed(1)} ${(P[i][1] - 30).toFixed(1)}) scale(.6)" d="${MK[l.mark]}"/>` : '')).join('');
-      let br = ''; const i1 = mineL ? L.indexOf(mineL.worst) : -1, i2 = mineL && mineL.back ? L.indexOf(mineL.back) : -1;
-      if(i1 >= 0 && i2 > i1){ const x1 = P[i1][0], x2 = P[i2][0], top = Math.max(14, Math.min(P[i1][1], P[i2][1]) - 50);
-        br = `<path class="wr-br" pathLength="1" d="M${x1.toFixed(1)} ${(P[i1][1]-17).toFixed(1)}C${x1.toFixed(1)} ${top} ${x2.toFixed(1)} ${top} ${x2.toFixed(1)} ${(P[i2][1]-17).toFixed(1)}"/><text class="wr-brt" x="${((x1 + x2)/2).toFixed(1)}" y="${top + 2}" text-anchor="middle">${fmtDur(mineL.back.t - mineL.at.t)}</text>`; }
-      viz = `<div class="wr-curve"><svg viewBox="0 0 ${Wd} ${Hh}" role="img" aria-label="The day's feelings as a line, from ${tOf(L[0])} to ${tOf(L[L.length-1])}"><line class="wr-mid" x1="18" x2="${Wd-18}" y1="${Y(3)}" y2="${Y(3)}"/><path class="wr-line" pathLength="1" d="${d}"/>${br}${pts}<text x="${P[0][0].toFixed(1)}" y="${Hh-8}" text-anchor="middle">${tOf(L[0])}</text><text x="${P[P.length-1][0].toFixed(1)}" y="${Hh-8}" text-anchor="middle">${tOf(L[L.length-1])}</text></svg></div>`; }
-    cards.push({id:'day', lv:aR, g:mineL && mineL.back ? [LV[mineL.worst.v].c[0], LV[cl(mineL.back.v)].c[1]] : null, html:`<p class="wr-k">the shape of ${esc(dayWord)}</p><h3 class="wr-h">${dayShape(L)}</h3>${viz}<p class="wr-p">${pass}${wkLine}</p>${exNote(ex)}`}); }
+      const segs = T.map(j => { const A = P[j.i-1], B = P[j.i]; return `<path class="wr-tseg" d="M${A[0].toFixed(1)} ${A[1].toFixed(1)}L${B[0].toFixed(1)} ${B[1].toFixed(1)}"/><text class="wr-brt" x="${((A[0] + B[0])/2 + 14).toFixed(1)}" y="${((A[1] + B[1])/2 + 4).toFixed(1)}" text-anchor="start">${j.d > 0 ? '↑' : '↓'}${Math.abs(j.d)}</text>`; }).join('');
+      viz = `<div class="wr-curve"><svg viewBox="0 0 ${Wd} ${Hh}" role="img" aria-label="The day's feelings as a line, with its sharpest turns marked"><line class="wr-mid" x1="18" x2="${Wd-18}" y1="${Y(3)}" y2="${Y(3)}"/>${segs}<path class="wr-line" pathLength="1" d="${d}"/>${pts}<text x="${P[0][0].toFixed(1)}" y="${Hh-6}" text-anchor="middle">${tOf(L[0])}</text><text x="${P[P.length-1][0].toFixed(1)}" y="${Hh-6}" text-anchor="middle">${tOf(L[L.length-1])}</text></svg></div>`; }
+    const row = j => { const c = czOf(j.b.cause); return `<div class="wr-turn"><b>${j.d > 0 ? '↑' : '↓'}</b><div><strong>${esc(labelOf(j.a).toLowerCase())} → ${esc(labelOf(j.b).toLowerCase())}</strong><span>${tOf(j.a)} → ${tOf(j.b)}${c ? ` · ${czIcon(c)}${c.name.toLowerCase()}` : ''}</span>${j.b.note ? `<q>${esc(noteLine(j.b.note))}</q>` : ''}</div></div>`; };
+    const head = L.length < 2 ? 'One moment so far' : !T.length ? 'A level day, no turns' : !sharp ? 'A gentle day, one small shift' : T.length === 2 ? 'Two sharp turns' : T[0].d > 0 ? `The lift came at ${tOf(T[0].b)}` : `The drop came at ${tOf(T[0].b)}`;
+    const blind = T.filter(j => !j.b.cause).length;
+    cards.push({id:'turns', lv:aR, g:sharp ? [LV[Math.min(T[0].a.v, T[0].b.v)].c[0], LV[Math.max(T[0].a.v, T[0].b.v)].c[1]] : null, html:`<p class="wr-k">turning points · ${esc(dayWord)}</p><h3 class="wr-h small">${head}</h3>${viz}${T.length ? `<div class="wr-turns">${T.map(row).join('')}</div>` : `<p class="wr-p">${L.length < 2 ? 'Check in again and the day gets a shape.' : 'Every check-in stayed within one step of the last.'}</p>`}${blind ? `<p class="wr-ex">${blind === T.length ? 'no cause added yet · tap the moment on your curve to add it' : 'one turn has no cause yet'}</p>` : ''}${exNote(ex)}`}); }
 
-  /* 3. where the mind was. Format: a dial from past to future, with a needle */
-  let top = '';
-  { let src = L.filter(l => l.when), scope = isT ? 'today' : k === addDays(TODAY(), -1) ? 'yesterday' : 'that day'; if(src.length < 2){ src = W.filter(l => l.when); scope = 'this week'; }
-    const cx = 150, cy = 148, R = 108, pt = (deg, r) => [cx + r*Math.cos(deg*Math.PI/180), cy - r*Math.sin(deg*Math.PI/180)], ok = src.length >= 2;
-    const b = {past:src.filter(l => l.when === 'past'), now:src.filter(l => l.when === 'now'), future:src.filter(l => l.when === 'future')}, n = src.length;
-    if(ok){ top = ['future','past','now'].sort((x,y) => b[y].length - b[x].length)[0]; if(['past','now','future'].filter(x => b[x].length === b[top].length).length > 1) top = ''; }
-    const seg = (a0, a1, on) => { const p0 = pt(a0, R), p1 = pt(a1, R); return `<path class="wr-s3${on ? ' on' : ''}" d="M${p0[0].toFixed(1)} ${p0[1].toFixed(1)}A${R} ${R} 0 0 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}"/>`; };
-    const blobs = !ok ? '' : [['past',150],['now',90],['future',30]].map(([x, c]) => b[x].slice(-5).map((l, j, arr) => { const q = pt(c + ((arr.length - 1)/2 - j)*Math.min(12, 44/arr.length), R); return tinyFace('done', l.v, j).replace('<svg ', `<svg x="${(q[0]-12).toFixed(1)}" y="${(q[1]-12).toFixed(1)}" width="24" height="24" class="wr-pt" style="--d:${(0.5 + j*0.12).toFixed(2)}s" `); }).join('')).join('');
-    const lab = (x, y, t, on) => `<text class="${on ? 'on' : ''}" x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
-    const dial = `<svg class="wr-dial${ok ? '' : ' off'}" viewBox="0 0 300 180" role="img" aria-label="${ok ? `${b.past.length} about the past, ${b.now.length} about right now, ${b.future.length} about the future` : 'Not enough answers yet'}">${seg(176, 124, top === 'past')}${seg(116, 64, top === 'now')}${seg(56, 4, top === 'future')}${lab(cx - R, cy + 24, 'past', top === 'past')}${lab(cx, cy - R - 16, 'right now', top === 'now')}${lab(cx + R, cy + 24, 'future', top === 'future')}${blobs}${ok ? `<g class="wr-needle" style="--a:${((b.future.length - b.past.length)/n*60).toFixed(1)}deg"><path d="M150 148V62"/><circle cx="150" cy="148" r="7"/></g>` : ''}</svg>${ok ? '' : LOCK}`;
-    const wAll = W.filter(l => l.when), wf = wAll.filter(l => l.when === 'future'), wn = wAll.filter(l => l.when === 'now');
-    const cmp = wf.length >= 2 && wn.length >= 2 && Math.abs(avgV(wf) - avgV(wn)) >= .8 ? ` So far, feelings about the future run ${avgV(wf) < avgV(wn) ? 'lower' : 'higher'} than feelings about right now.` : '';
-    cards.push({id:'mind', lv:ok ? aR : 3, html:`<p class="wr-k">where your mind was</p><div class="wr-dialbox">${dial}</div><h3 class="wr-h">${!ok ? 'Where does your mind live?' : !top ? 'Split between then, now and next.' : top === 'future' ? `Your mind spent ${esc(scope)} ahead of you.` : top === 'past' ? `Your mind spent ${esc(scope)} looking back.` : `You were mostly here ${esc(scope)}.`}</h3><p class="wr-p">${!ok ? 'Add a cause and answer “past or future?” on two check-ins, and the needle moves.' : `${b.past.length} about the past, ${b.now.length} about right now, ${b.future.length} about what hasn’t happened yet.${cmp}`}</p>${exNote(ok && src.some(l => l.ex))}`}); }
+  /* 2. the presence meter: was the mind in the past, here, or ahead? Drawn as a line through the day */
+  { let src = L.filter(l => l.when), wide = false; if(src.length < 2){ src = W.filter(l => l.when).sort((x,y) => x.t - y.t); wide = true; }
+    const ok = src.length >= 2, n = src.length, cnt = x => src.filter(l => l.when === x).length, pp = cnt('past'), pn = cnt('now'), pf = cnt('future'), pct = x => Math.round(x/Math.max(1, n)*100);
+    const Wd = 320, Hh = 168, LY = {future:30, now:84, past:138};
+    let viz = LOCK;
+    if(ok){ const t0 = src[0].t, sp = Math.max(1, src[n-1].t - t0), X = (l, i) => 78 + (wide || sp < 1800000 ? i/(n - 1) : (l.t - t0)/sp)*(Wd - 104), P = src.map((l, i) => [X(l, i), LY[l.when]]);
+      viz = `<div class="wr-curve"><svg viewBox="0 0 ${Wd} ${Hh}" role="img" aria-label="${pp} moments in the past, ${pn} present, ${pf} in the future">${['future','now','past'].map(x => `<line class="wr-mid" x1="70" x2="${Wd-14}" y1="${LY[x]}" y2="${LY[x]}"/><svg x="8" y="${LY[x]-11}" width="22" height="22" viewBox="0 0 64 64" class="wr-wic">${WHENS.find(w => w.k === x).ic}</svg><text class="wr-lane${x === 'now' ? ' on' : ''}" x="34" y="${LY[x]+4}">${x === 'now' ? 'here' : x}</text>`).join('')}<path class="wr-line" pathLength="1" d="${pathOf(spline(P, 18, Hh - 18))}"/>${src.map((l,i) => tinyFace('done', l.v, i).replace('<svg ', `<svg x="${(P[i][0]-12).toFixed(1)}" y="${(P[i][1]-12).toFixed(1)}" width="24" height="24" class="wr-pt" style="--d:${(0.5 + 1.4*i/n).toFixed(2)}s" `)).join('')}</svg></div>
+        <div class="wr-meter" role="img" aria-label="${pct(pp)}% past, ${pct(pn)}% present, ${pct(pf)}% future"><i style="--w:${pp/n}"></i><i class="on" style="--w:${pn/n}"></i><i style="--w:${pf/n}"></i></div><p class="wr-mlab"><span>past ${pct(pp)}%</span><b>present ${pct(pn)}%</b><span>future ${pct(pf)}%</span></p>`; }
+    const mx = Math.max(pp, pn, pf), tie = [pp, pn, pf].filter(x => x === mx).length > 1;
+    const here = src.filter(l => l.when === 'now'), away = src.filter(l => l.when !== 'now'), cmp = here.length >= 2 && away.length >= 2 && Math.abs(avgV(here) - avgV(away)) >= .7 ? (avgV(here) > avgV(away) ? ' You felt better when you were here.' : ' You felt better when your mind was elsewhere.') : '';
+    cards.push({id:'presence', lv:ok ? cl(avgV(src)) : 3, html:`<p class="wr-k">presence meter${wide && ok ? ' · this week' : ''}</p><h3 class="wr-h small">${!ok ? 'Where does your mind live?' : tie ? 'Split between then, now and next' : mx === pn ? `You were here ${pct(pn)}% of the time` : mx === pf ? 'Your mind ran ahead of you' : 'Your mind kept looking back'}</h3>${viz}<p class="wr-p">${!ok ? 'Pick Time as the cause on two check-ins, slide to past, present or future, and the meter fills.' : `${n} moments${wide ? ' this week' : ''} had time behind them.${cmp}`}</p>${exNote(ok && src.some(l => l.ex))}`}); }
 
-  /* 4. patterns so far. Format: a grid of small tiles, each sealed until there is enough to say */
-  let lowB = null, dn = null;
-  { const th = THEMES.map(([name, re]) => ({name, ls:W.filter(l => l.note && re.test(l.note))})).filter(t => t.ls.length >= 2).map(t => ({name:t.name, n:t.ls.length, a:avgV(t.ls)})).sort((x,y) => y.a - x.a);
-    const pls = [...new Set(W.map(l => l.place).filter(id => placeOf(id)))].map(id => ({name:placeOf(id).name, ls:W.filter(l => l.place === id)})).filter(t => t.ls.length >= 2).map(t => ({name:t.name, a:avgV(t.ls)})).sort((x,y) => y.a - x.a);
-    const days = new Set(W.map(l => dk(l.t))).size, binsAll = [0,1,2,3].map(i => { const ls = W.filter(l => Math.min(3, Math.floor(dm(l.t)/360)) === i); return {i, n:ls.length, a:ls.length ? avgV(ls) : null}; }), bins = binsAll.filter(x => x.n >= 2);
-    const words = {}; W.forEach(l => { const w = l.word || l.core; if(w) words[w] = (words[w] || 0) + 1; }); const wl = Object.entries(words).sort((x,y) => y[1] - x[1]);
-    const sealedT = (label, need) => `<div class="wr-tile sealed"><em>${label}</em>${LOCK}<span>${need}</span></div>`;
-    const hasTh = th.length >= 2 && th[0].a - th[th.length-1].a >= .8, up = hasTh ? th[0] : null; if(hasTh) dn = th[th.length-1];
-    if(days >= 3 && bins.length >= 2){ const hb = bins.reduce((x,q) => q.a > x.a ? q : x), lb = bins.reduce((x,q) => q.a < x.a ? q : x); if(hb.a - lb.a >= .6) lowB = lb; }
-    const tiles = [
-      up ? `<div class="wr-tile"><em>lifts you</em>${miniFace('', cl(up.a), 1)}<b>${up.name}</b><span>${up.n} times · ${lvName(up.a)}</span></div>` : sealedT('lifts you', 'opens when causes repeat'),
-      dn ? `<div class="wr-tile"><em>drains you</em>${miniFace('', cl(dn.a), 4)}<b>${dn.name}</b><span>${dn.n} times · ${lvName(dn.a)}</span></div>` : sealedT('drains you', 'opens when causes repeat'),
-      lowB ? `<div class="wr-tile"><em>your rhythm</em><div class="wr-bars">${binsAll.map(x => `<i class="${x.i === lowB.i ? 'on' : x.a == null ? 'nil' : ''}" style="--h:${x.a == null ? .1 : (0.18 + x.a/6*0.82).toFixed(2)}"><u>${['mor','aft','eve','ngt'][x.i]}</u></i>`).join('')}</div><b>${BINS[lowB.i]} run lowest</b></div>` : sealedT('your rhythm', days < 3 ? `${days} of 3 days` : 'no part of the day stands out yet'),
-      wl.length >= 3 ? `<div class="wr-tile"><em>feelings named</em><strong>${wl.length}</strong><b>most used: ${esc(wl[0][0].toLowerCase())}</b></div>` : sealedT('feelings named', `${wl.length} of 3 exact feelings`),
-    ];
-    const place = pls.length >= 2 && pls[0].a - pls[pls.length-1].a >= .8 ? `<div class="wr-tile wide"><em>places</em><b>best: ${esc(pls[0].name)} · hardest: ${esc(pls[pls.length-1].name)}</b></div>` : '';
-    const open = [up, dn, lowB, wl.length >= 3].filter(Boolean).length;
-    cards.push({id:'patterns', lv:up ? cl(up.a) : aR, g:up && dn ? [LV[cl(dn.a)].c[0], LV[cl(up.a)].c[1]] : null, html:`<p class="wr-k">patterns · so far</p><h3 class="wr-h small">${open ? 'What the week is teaching you' : 'Four things worth waiting for'}</h3><div class="wr-grid">${tiles.join('')}${place}</div>${exNote(wex && open > 0)}`}); }
+  /* 3. a playful forecast for tomorrow, from how the same parts of the day usually go */
+  { const tmr = addDays(k, 1), wd = parseKey(tmr).getDay(), wdName = parseKey(tmr).toLocaleDateString(undefined, {weekday:'long'}), pool = [];
+    for(let d = 0; d < 28; d++) pool.push(...logsFor(addDays(k, -d)));
+    const realP = pool.filter(l => !l.ex), Pz = realP.length >= 8 ? realP : pool, PN = ['morning','afternoon','evening','night'];
+    const parts = [0,1,2,3].map(i => { let sv = 0, se = 0, w = 0, we = 0; Pz.forEach(l => { if(Math.min(3, Math.floor(dm(l.t)/360)) !== i) return; const q = parseKey(dk(l.t)).getDay() === wd ? 2.5 : 1; sv += q*l.v; w += q; if(l.en != null){ se += q*l.en; we += q; } }); return w >= 2 ? {i, v:sv/w, e:we ? se/we : null} : null; });
+    const have = parts.filter(Boolean), okF = have.length >= 3 && Pz.length >= 8, same = Pz.filter(l => parseKey(dk(l.t)).getDay() === wd).length;
+    const CLOUD = 'M13 35a8.5 8.5 0 0 1 1-16.900A11.500 11.500 0 0 1 36 15.500a9.800 9.800 0 0 1-.500 19.500z'.replace(/(\.\d)00/g, '$1');
+    const WX = v => `<svg class="wr-wx" viewBox="0 0 48 48" aria-hidden="true">${v >= 4.4 ? '<g class="sun"><circle cx="24" cy="24" r="8.5" fill="currentColor"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.600 10.600l4.200 4.200M33.200 33.200l4.200 4.200M10.600 37.400l4.200-4.200M33.200 14.800l4.200-4.200"/></g>'.replace(/(\.\d)00/g, '$1') : v >= 3.5 ? `<g class="sun" style="transform-origin:15px 15px"><circle cx="15" cy="15" r="6" fill="currentColor"/><path d="M15 3v4M3 15h4M6.500 6.500l2.800 2.800M23.500 6.500l-2.800 2.800"/></g><path d="${CLOUD}" fill="currentColor" fill-opacity=".9" transform="translate(4 6)"/>`.replace(/(\.\d)00/g, '$1') : v >= 2.6 ? `<path d="${CLOUD}" fill="currentColor" fill-opacity=".9"/>` : v >= 1.6 ? `<path d="${CLOUD}" fill="currentColor" fill-opacity=".9" transform="translate(0 -5)"/><path class="rain" d="M16 34v7M24 34v7M32 34v7"/>` : `<path d="${CLOUD}" fill="currentColor" fill-opacity=".9" transform="translate(0 -6)"/><path class="zap" d="M26 28l-7 9h5l-3 8 9-11h-5z" fill="currentColor" stroke="none"/>`}</svg>`;
+    let head = 'Tomorrow’s forecast is still forming';
+    if(okF){ const lo2 = have.reduce((x,q) => q.v < x.v ? q : x), hi2 = have.reduce((x,q) => q.v > x.v ? q : x), av = have.reduce((x,q) => x + q.v, 0)/have.length;
+      head = hi2.v - lo2.v < .8 ? (av >= 4 ? `Clear skies all ${wdName}` : av <= 2.5 ? `A grey ${wdName}. Bring a coat` : `A mild, even ${wdName}`) : lo2.i < hi2.i ? `A slow ${PN[lo2.i]}, clearing by the ${PN[hi2.i]}` : `A bright ${PN[hi2.i]}, clouding over by the ${PN[lo2.i]}`; }
+    const eLo = okF ? have.filter(q => q.e != null).sort((x,y) => x.e - y.e)[0] : null;
+    cards.push({id:'forecast', lv:okF ? cl(have.reduce((x,q) => x + q.v, 0)/have.length) : 3, html:`<p class="wr-k">forecast · ${esc(wdName)}</p><h3 class="wr-h small">${head}</h3>${okF ? `<div class="wr-fc">${parts.map((q, i) => `<div class="${q ? '' : 'nil'}" style="--d:${(.3 + i*.14).toFixed(2)}s"><u>${PN[i]}</u>${q ? `${WX(q.v)}<b>${lvName(q.v)}</b>${q.e != null ? `<span class="wr-en" role="img" aria-label="energy ${EN[Math.round(q.e)]}"><i style="--h:${(q.e/4).toFixed(2)}"></i></span>` : ''}` : '<em>?</em>'}</div>`).join('')}</div>` : LOCK}<p class="wr-p">${okF ? `A playful guess from ${Pz.length} check-ins${same >= 3 ? `, leaning on your ${wdName}s` : ''}.${eLo && eLo.e < 1.8 ? ` Energy usually dips in the ${PN[eLo.i]}.` : ''} Prove it wrong.` : 'A few more days of check-ins and Howdy starts guessing your tomorrow.'}</p>${exNote(okF && Pz.some(l => l.ex))}`}); }
 
-  /* 5. one thing to carry. Format: a note that can greet you tomorrow */
-  const qv = lowB ? `watch what happens in the ${BINS[lowB.i].slice(0, -1)}` : top === 'future' ? 'catch one thought about the future as it arrives' : dn ? `notice the first moment ${dn.name.toLowerCase()} shows up` : 'try to name one feeling a little more exactly';
+  /* 4. one thing for tomorrow, taken from what your highlights have in common */
+  const hAll = [], lAll = []; for(let d = 0; d < 30; d++) logsFor(addDays(k, -d)).forEach(l => { if(l.mark === 'crown') hAll.push(l); else if(l.mark === 'skull') lAll.push(l); });
+  const Hs = hAll.some(l => !l.ex) ? hAll.filter(l => !l.ex) : hAll, Ls = lAll.some(l => !l.ex) ? lAll.filter(l => !l.ex) : lAll, binOf = l => Math.min(3, Math.floor(dm(l.t)/360));
+  const hc = topOf(Hs.map(l => l.cause), 2), hb = Hs.length >= 3 ? topOf(Hs.map(binOf), 2) : null, hp = topOf(Hs.map(l => (placeOf(l.place) || {}).name), 2), lc = topOf(Ls.map(l => l.cause), 2), lb = Ls.length >= 3 ? topOf(Ls.map(binOf), 2) : null;
+  const DO = {energy:'move your body or protect your sleep', people:'make room for someone you like', money:'spend a little on something that matters to you', time:'give yourself one unhurried hour', knowledge:'learn or figure out one small thing'};
+  const WATCH = {energy:'your energy', people:'the people around you', money:'money worries', time:'where your mind wanders', knowledge:'the things you don’t know yet'};
+  const qv = hc ? DO[hc[0]] + (hb ? ` in the ${BINS[hb[0]].slice(0, -1)}` : '') : Hs.length ? 'notice what your next highlight has in common with the last' : 'crown one moment as it happens';
   const q = `${isT ? 'Tomorrow' : 'Next time'}, ${qv}.`;
-  cards.push({id:'carry', lv:aR, html:`<p class="wr-k">one thing to carry</p><div class="wr-note"><h3 class="wr-h">${q}</h3></div><p class="wr-p">Noticing is the practice. See you at the next emotion.</p>${isT ? `<label class="wr-greet"><input type="checkbox" id="wrGreet"${store.carryOff ? '' : ' checked'}><span>greet me with this tomorrow</span></label>` : ''}<button type="button" class="wr-done" data-a="close">Done</button>`});
+  const why = hc ? `${hc[1]} of your last ${Hs.length} highlights came from ${czOf(hc[0]).name.toLowerCase()}${hp ? `, often at ${esc(hp[0])}` : ''}.` : Hs.length ? 'Your highlights don’t share a cause yet. Add what caused them and this gets sharper.' : 'No highlights marked yet. The crown on a check-in starts the collection.';
+  const watch = lc || lb ? ` Keep an eye on ${[lc ? WATCH[lc[0]] : '', lb ? `the ${BINS[lb[0]]}` : ''].filter(Boolean).join(' in ')}: that’s where your low points gather.` : '';
+  cards.push({id:'carry', lv:hc ? 5 : aR, html:`<p class="wr-k">for tomorrow</p>${hc ? `<div class="wr-bigic">${czIcon(czOf(hc[0]))}</div>` : ''}<div class="wr-note"><h3 class="wr-h small">${q}</h3></div><p class="wr-p">${why}${watch}</p>${exNote(Hs.some(l => l.ex) && !!hc)}${isT ? `<label class="wr-greet"><input type="checkbox" id="wrGreet"${store.carryOff ? '' : ' checked'}><span>greet me with this tomorrow</span></label>` : ''}<button type="button" class="wr-done" data-a="close">Done</button>`});
   return {k, i:Math.min(keepI || 0, cards.length - 1), cards, q, isT, step};
 }
 function drawWrap(){
@@ -1854,6 +2160,11 @@ sheet.addEventListener('click', e => {
     if(!e.target.closest('button, a, label, input')){ const r = $('shBox').getBoundingClientRect(); wrapGo(e.clientX < r.left + r.width*.28 ? -1 : 1); return; } }
   const fc = e.target.closest('.fc'); if(fc){ pickFace(fc); return; }
   const me = e.target.closest('.msg.me'); if(me){ const n = chatNotes(SH.T); mine(); if(me.dataset.i === 'when') SH.T.when = ''; else { n.splice(+me.dataset.i, 1); SH.T.note = n.join('\n'); if(!n.length) SH.T.when = ''; } if(SH.isLog) save(); clearTimeout(chatTimer); drawChat(true); return; }
+  const czb = e.target.closest('[data-cz]'); if(czb){ const i = CZ.findIndex(c => c.k === czb.dataset.cz); if(i === SH.czI) pickCause(czb.dataset.cz); else SH.czGo(i); return; }
+  const tmb = e.target.closest('[data-tm]'); if(tmb){ $('tmR').value = tmb.dataset.tm; tmPaint(true); return; }
+  const stb = e.target.closest('[data-st], [data-nd]'); if(stb){ const ta = $('czSay'), add = (stb.dataset.st || stb.dataset.nd).replace(/…$/, ''); ta.value = (ta.value.trim() ? ta.value.trimEnd() + ' ' : '') + (stb.dataset.nd || !ta.value.trim() ? add : add[0].toLowerCase() + add.slice(1)) + ' '; $('czNudge').hidden = false; ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); mine(); SH.T.note = ta.value.trim(); return; }
+  const mkt = e.target.closest('[data-mk]'); if(mkt){ ui.mkTab = mkt.dataset.mk; openSheet('marks', null); return; }
+  const mko = e.target.closest('[data-mkopen]'); if(mko){ const l = logById(mko.dataset.mkopen); if(l) openSheet('entry', l, 'marks'); return; }
   const q = e.target.closest('[data-q]'); if(q){ userSay(q.dataset.q); return; }
   const wn = e.target.closest('[data-when]'); if(wn){ sayWhen(wn.dataset.when); return; }
   const sg = e.target.closest('[data-suggest]'); if(sg){ const p = {id:'p' + Date.now().toString(36), name:sg.dataset.suggest}; store.places.push(p); save(); setPlace(p.id); return; }
@@ -1866,21 +2177,26 @@ sheet.addEventListener('click', e => {
   else if(a === 'accept') accept(200);
   else if(a === 'mark'){ mine(); setMark(SH.T, b.dataset.m); openSheet('entry', SH.T); }
   else if(a === 'towheel') openSheet('wheel', SH.T, 'entry');
-  else if(a === 'tochat') openSheet('chat', SH.T, 'entry');
+  else if(a === 'tochat') openSheet('cause', SH.T, 'entry');
+  else if(a === 'czdone') closeSheet();
+  else if(a === 'czback'){ SH.step = 'pick'; drawCause(); }
   else if(a === 'clearword'){ mine(); SH.T.core = ''; SH.T.word = ''; drawWheel(); }
   else if(a === 'del'){
     if(!b.dataset.armed){ b.dataset.armed = '1'; b.textContent = 'Tap again'; setTimeout(() => { if(b.isConnected){ delete b.dataset.armed; b.textContent = 'Delete'; } }, 3000); return; }
     store.logs = store.logs.filter(l => l.id !== SH.T.id); save(); SH = null; sheet.hidden = true; sheet.innerHTML = ''; paintDraft(); renderChart(); toast('deleted');
   }
 });
-sheet.addEventListener('change', e => { if(e.target.id === 'wrGreet' && WR){ store.carryOff = !e.target.checked; if(e.target.checked) store.carry = {from:WR.k, text:WR.q}; else delete store.carry; save(); } });
+sheet.addEventListener('change', e => { if(e.target.id === 'tmR'){ tmPaint(true); return; } if(e.target.id === 'wrGreet' && WR){ store.carryOff = !e.target.checked; if(e.target.checked) store.carry = {from:WR.k, text:WR.q}; else delete store.carry; save(); } });
 sheet.addEventListener('input', e => {
   if(!SH) return;
+  if(e.target.id === 'tmR'){ tmPaint(false); return; }
+  if(e.target.id === 'czSay'){ mine(); SH.T.note = e.target.value.trim(); $('czNudge').hidden = e.target.value.trim().length < 6; return; }
   if(e.target.id === 'shTime' && e.target.value){ const [h,m] = e.target.value.split(':').map(Number), cm = h*60+m, t = at(dk(SH.T.t), cm < DS ? cm + 1440 : cm); if(t <= Date.now() + 60000){ mine(); SH.T.t = t; } else toast('that time is still in the future'); }
 });
 sheet.addEventListener('submit', e => {
   e.preventDefault();
   if(e.target.id === 'shChat'){ userSay($('shSay').value); return; }
+  if(e.target.id === 'czForm'){ closeSheet(); return; }
   if(e.target.id === 'shGeo' || e.target.id === 'spotForm'){
     const inp = e.target.querySelector('input'), g = parseGeo(inp.value);
     if(!g){ toast('could not read that · try 47.4979, 19.0402'); return; }
@@ -1897,7 +2213,8 @@ sheet.addEventListener('keydown', e => { if(!SH) return; if(e.key === 'Escape') 
 
 /* ---------- wiring ---------- */
 $('palBtn').addEventListener('click', () => { const R = noticedRec(); if(R) openSheet('wheel', R, null, true); });
-$('noteBtn').addEventListener('click', () => { const R = noticedRec(); if(R) openSheet('chat', R, null, true); });
+$('noteBtn').addEventListener('click', () => { const R = noticedRec(); if(R) openSheet('cause', R, null, true); });
+$('mkBtn').addEventListener('click', () => openSheet('marks', null));
 $('okBtn').addEventListener('click', ending);
 $('noted').addEventListener('click', e => { const go = e.target.closest('#ndWrap'); endDone(); if(go) setTimeout(() => openWrap(TODAY()), reduced() ? 30 : 580); });
 $('wrapBtn').addEventListener('click', () => openWrap(ui.day));
@@ -1908,6 +2225,7 @@ $('wkWraps').addEventListener('click', e => { const b = e.target.closest('[data-
 $('helpBtn').addEventListener('click', () => { const R = noticedRec(); if(R) openSheet('calm', R); });
 $('notif').addEventListener('click', () => { const R = logById($('notif').dataset.id); notifOn(false); if(R) openSheet('place', R); });
 $('pinBtn').addEventListener('click', () => openSheet('map', null));
+$('enBtn').addEventListener('click', () => { store.showEn = !store.showEn; save(); renderChart(); });
 $('scopeTg').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ ui.scope = b.dataset.scope; renderChart(); } });
 $('prev').addEventListener('click', () => go(-1));
 $('next').addEventListener('click', () => go(1));
@@ -1918,8 +2236,8 @@ setInterval(() => { if($('sheet').hidden) renderChart(); }, 60000);
 
 paintDraft(); renderChart(); drawFace(0);
 { const sp = $('splash'), bye = () => { sp.classList.add('bye'); setTimeout(() => sp.remove(), 540); }, cy = store.carry && store.carry.from === addDays(TODAY(), -1) ? store.carry.text.replace(/^Tomorrow, /, 'Today, ') : '';
-  if(cy){ const n = document.createElement('small'); n.textContent = cy; sp.querySelector('p').appendChild(n); }
-  sp.addEventListener('click', bye); setTimeout(bye, cy ? 4200 : reduced() ? 1400 : 2000); }
+  if(cy){ const n = document.createElement('small'); n.textContent = cy; sp.querySelector('.lg').appendChild(n); }
+  sp.addEventListener('click', bye); setTimeout(bye, cy ? 4800 : reduced() ? 1400 : 3000); }
 if(store.dash) setDash(true, true);
 if(!reduced()) requestAnimationFrame(faceLoop);
 })();
