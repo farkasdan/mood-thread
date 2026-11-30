@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Howdy</title>
 <meta name="description" content="Howdy asks how you are. Swipe your mood, energy and what caused it, and see your day told back.">
-<meta name="theme-color" content="#507A0A">
+<meta name="theme-color" content="#19C85A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -110,9 +110,24 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 /* the dashboard (date, day/week, places, curve) hides behind a tab that hangs from the top: pull it down or tap it */
 .dash{height:0;overflow:hidden;transition:height .4s cubic-bezier(.3,.7,.2,1)}
 .dash.drag{transition:none}
-.dash-in{padding-top:8px;padding-bottom:4px}
+.dash-in{padding-top:8px;padding-bottom:4px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none}
+.dash-in::-webkit-scrollbar{display:none}
+.app.dashOpen .temp{visibility:hidden}
+.app.dashOpen .actions{display:none}
 .pull{position:relative;min-height:30px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-.under{display:grid;justify-items:center;margin-top:16px;padding-bottom:6px}
+.under{display:grid;justify-items:center;align-content:center;flex:1;margin-top:12px;padding-bottom:6px}
+.dstats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.dstats div{display:grid;justify-items:center;align-content:start;gap:3px;background:rgba(var(--fg),.14);border-radius:18px;padding:10px 2px 9px;min-width:0}
+.dstats u{text-decoration:none;font-weight:300;font-size:9px;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.dstats b{font-family:var(--font-mood);font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 0;font-size:13.5px;line-height:1.15;text-transform:uppercase;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dstats svg{width:30px;height:30px;overflow:visible;color:#fff}
+.dstats .czi{width:24px;height:24px;margin:3px 0;stroke-width:4.5}
+.enrow{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:10px;font-weight:300;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.enrow svg{width:13px;height:13px}
+.sw{position:relative;width:46px;height:26px;border-radius:13px;border:1.5px solid rgba(var(--fg),.7);background:rgba(var(--fg),.12);cursor:pointer;padding:0;transition:background .2s}
+.sw i{position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.sw[aria-checked="true"]{background:#fff;border-color:#fff}
+.sw[aria-checked="true"] i{transform:translateX(20px);background:var(--g1)}
 .tab{position:absolute;left:50%;top:0;margin-left:-46px;width:92px;height:30px;padding:0;border:0;background:none;color:rgb(var(--fg));display:grid;place-items:center;cursor:grab;touch-action:none}
 .tab svg{width:54px;height:16px;transition:transform .35s;animation:tabHint 2.6s ease-in-out infinite}
 @keyframes tabHint{0%,70%,100%{translate:0 0}85%{translate:0 3px}}
@@ -153,13 +168,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 .app.fine .hscale{opacity:.7}
 .app.fine .vscale{opacity:0}
 .defn{display:none;margin:4px 0 0;max-width:230px;min-height:2.7em;padding:0 8px;font-weight:300;font-size:13.5px;line-height:1.35;font-style:italic;text-align:center;text-wrap:balance}
-.app.fine .defn{display:block}
+.app.fine .defn{display:block;opacity:0;transition:opacity .35s}
+.app.fine .defn.on{opacity:.95}
 .wscale{position:absolute;right:0;top:11%;bottom:17%;width:24px;display:flex;flex-direction:column;align-items:center;opacity:0;pointer-events:none;transition:opacity .3s}
 .wscale .vs-line i.mid{width:13px}
 .wlab{position:absolute;right:28px;font-weight:300;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s}
 #wU{top:calc(11% - 6px)}
 #wD{bottom:calc(17% - 6px)}
-@media (max-height:700px){.defn{font-size:12px;max-width:200px;min-height:0}#wD{bottom:calc(11% - 6px)}.wscale{bottom:11%!important}}
+@media (max-height:600px){.defn{font-size:12px;max-width:200px;min-height:0}#wD{bottom:calc(11% - 6px)}.wscale{bottom:11%!important}}
 .app.fine.cored .wscale,.app.fine.cored .wlab{opacity:.7}
 .backb{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:none;border:1px solid rgba(var(--fg),.45);background:rgba(var(--fg),.12);color:rgb(var(--fg));font:inherit;font-weight:400;font-size:11.5px;letter-spacing:.08em;padding:7px 14px;border-radius:99px;cursor:pointer;white-space:nowrap;z-index:2}
 .app.fine .backb{display:block}
@@ -399,9 +415,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 .lg{display:grid;justify-items:center;gap:6px;padding:0 20px;text-align:center}
 .lgm{width:min(150px,38vw);height:min(150px,38vw);overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
 .lgb{transform-origin:0 40px;animation:lgPop .9s cubic-bezier(.3,1.5,.5,1) backwards,lgBob 2.6s ease-in-out 1s infinite}
-.lge{fill:var(--g1);transform-box:fill-box;transform-origin:center;animation:lgBlink .5s ease 1s backwards}
-.lge.wk{animation:lgWink .9s ease 1.5s backwards}
-.lgs{fill:none;stroke:var(--g1);stroke-width:6.5;stroke-linecap:round;stroke-dasharray:1;animation:ndDraw .5s ease .55s backwards}
+.lgm{transform:rotate(-7deg)}
+.lge{fill:#10240C;transform-box:fill-box;transform-origin:center;animation:lgBlink .5s ease 1s backwards}
+.lgd{fill:rgba(0,0,0,.32)}
+.lgk{fill:none;stroke:#10240C;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:lgWinkIn .5s cubic-bezier(.3,1.8,.5,1) 1.3s backwards}
+.lgt{animation:upIn .3s ease 1s backwards}
+@keyframes lgWinkIn{from{transform:scale(0) rotate(-40deg)}}
+
+.lgs{fill:#10240C;transform-box:fill-box;transform-origin:50% 0;animation:lgGrin .45s cubic-bezier(.3,1.7,.5,1) .6s backwards}
+@keyframes lgGrin{from{transform:scale(.2,0)}}
 .lgw{margin:8px 0 0;font-family:var(--font-mood);font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 0;font-size:clamp(50px,15vw,66px);line-height:1;letter-spacing:-.01em}
 .lgw span{display:inline-block;animation:lgLetter .55s cubic-bezier(.3,1.6,.5,1) backwards}
 .lgw span:nth-child(1){animation-delay:.75s}.lgw span:nth-child(2){animation-delay:.83s}.lgw span:nth-child(3){animation-delay:.91s}.lgw span:nth-child(4){animation-delay:.99s}.lgw span:nth-child(5){animation-delay:1.07s}
@@ -724,6 +746,23 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 .wr-en i{display:block;width:100%;height:calc(var(--h) * 100%);min-height:1px;background:#fff;border-radius:1px}
 .wr-bigic{width:92px;height:92px;border-radius:50%;background:rgba(var(--fg),.16);display:grid;place-items:center}
 .wr-bigic .czi{width:50px;height:50px;animation:czBob 1.8s ease-in-out infinite}
+.cza{width:96px;height:96px;overflow:visible;transform:rotate(-6deg)}
+.cza .s{fill:#fff}
+.cza .d{fill:rgba(0,0,0,.3)}
+.cza .k{fill:var(--g1)}
+.cza .l{fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:square;stroke-linejoin:miter}
+.cza .kl{fill:none;stroke:var(--g1);stroke-width:5.5;stroke-linecap:square;stroke-linejoin:miter}
+.cz.on .cza,.wr-bigic .cza{animation:czTilt 2.2s ease-in-out infinite}
+.cz.on .cza .zz,.wr-bigic .cza .zz{animation:czFlick 1.3s steps(1) infinite}
+.cz.on .cza .sand{animation:czSand .9s linear infinite}
+@keyframes czTilt{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(3deg) translateY(-4px) scale(1.05)}}
+@keyframes czFlick{0%,62%,100%{opacity:1}66%,74%{opacity:.25}70%{opacity:1}}
+@keyframes czSand{from{transform:translateY(-6px);opacity:1}to{transform:translateY(8px);opacity:.3}}
+.czc{background:rgba(var(--fg),.12)!important}
+.wr-bigic{width:118px!important;height:118px!important}
+.wr-bigic .cza{width:78px;height:78px}
+/* summary cards carry their own colour */
+.wr-card{background:radial-gradient(120% 60% at 50% 16%,rgba(255,255,255,.2),transparent 60%),linear-gradient(170deg,var(--c1),var(--c2))!important;border-color:rgba(255,255,255,.35)!important}
 @font-face {
   font-family: 'Figtree';
   font-style: normal;
@@ -905,13 +944,14 @@ input,textarea{-webkit-user-select:text;user-select:text}
       </div>
       <div class="tools">
         <div class="tg" id="scopeTg" role="group" aria-label="Range"><button type="button" data-scope="day" aria-pressed="true">day</button><button type="button" data-scope="week" aria-pressed="false">week</button></div>
-        <button type="button" class="pinbtn" id="enBtn" aria-pressed="false" aria-label="Show the energy curve with the mood curve"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M9.5 1 3 9.2h4.2L6.3 15 13 6.6H8.6z"/></svg></button>
         <button type="button" class="pinbtn" id="mkBtn" aria-label="Your highlights and low points"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px"><path fill="currentColor" fill-rule="evenodd" d="M2.6 8.2 7.2 11.8 12 4.6l4.8 7.2 4.6-3.6-1.7 9.3H4.3zM4.6 19h14.8v2H4.6z"/></svg></button>
         <button type="button" class="pinbtn" id="pinBtn" aria-label="Places: where you felt what"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.5a4.6 4.6 0 0 0-4.6 4.6C3.4 9.6 8 14.5 8 14.5s4.6-4.9 4.6-8.4A4.6 4.6 0 0 0 8 1.5zm0 6.3a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z"/></svg></button>
       </div>
     </div>
     <div class="chart" id="chart"></div>
+    <div class="enrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M9.5 1 3 9.2h4.2L6.3 15 13 6.6H8.6z"/></svg><span id="enLab">energy curve</span><button type="button" class="sw" id="enBtn" role="switch" aria-checked="false" aria-labelledby="enLab"><i></i></button></div>
     <p class="enote" id="enNote" hidden></p>
+    <div class="dstats" id="dStats"></div>
     <button type="button" class="exnote" id="exNote" hidden>example feelings · tap to clear</button>
     <div class="under"><div class="checks" id="checks" role="img"></div><div class="wkwraps" id="wkWraps" hidden></div><button type="button" class="wrapbtn" id="wrapBtn" hidden></button></div>
     </div></div>
@@ -986,8 +1026,8 @@ input,textarea{-webkit-user-select:text;user-select:text}
   </footer>
   <button type="button" class="notif" id="notif" aria-live="polite"></button>
   <div class="splash" id="splash"><div class="lg">
-    <svg class="lgm" viewBox="-60 -60 120 120" role="img" aria-label="Howdy"><g class="lgb"><path d="M0 -46C28 -47 47 -28 46 -1C45 26 28 44 2 44C-8 44 -17 42 -25 37L-44 47L-37 26C-44 18 -47 8 -46 -3C-45 -29 -26 -45 0 -46Z" fill="#fff"/>
-      <ellipse class="lge" cx="-15" cy="-9" rx="5.2" ry="6.8"/><ellipse class="lge wk" cx="15" cy="-9" rx="5.2" ry="6.8"/><path class="lgs" pathLength="1" d="M-18 9Q0 28 18 9"/></g></svg>
+    <svg class="lgm" viewBox="-62 -62 130 130" role="img" aria-label="Howdy"><g class="lgb"><path class="lgd" d="M2 -47C29 -49 49 -30 47 -3C46 22 31 43 5 44C-5 44 -13 43 -21 39L-28 53L-33 41L-47 47L-39 27C-45 19 -48 8 -47 -4C-45 -30 -25 -45 2 -47Z" transform="translate(7 8)"/><path d="M2 -47C29 -49 49 -30 47 -3C46 22 31 43 5 44C-5 44 -13 43 -21 39L-28 53L-33 41L-47 47L-39 27C-45 19 -48 8 -47 -4C-45 -30 -25 -45 2 -47Z" fill="#fff"/>
+      <circle class="lge" cx="-15" cy="-11" r="8"/><circle class="lgh" cx="-12" cy="-14" r="2.6" fill="#fff"/><path class="lgk" d="M9 -17 21 -11 9 -5"/><path class="lgs" d="M-21 8C-8 15 10 13 24 3C22 22 5 31 -9 27C-16 25 -20 17 -21 8Z"/><path class="lgt" d="M-5 12.2 5 11l1 6.5-9.5 1z" fill="#fff"/></g></svg>
     <p class="lgw" aria-hidden="true"><span>h</span><span>o</span><span>w</span><span>d</span><span>y</span></p>
     <p class="lgq">Dani, how are you?</p></div></div>
   <div class="noted" id="noted" hidden aria-live="assertive"><canvas id="ndFx" aria-hidden="true"></canvas><div class="ndc"><div class="ndmk" id="ndMark"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" pathLength="1"/><path d="M25.5 41.5 36 52l19-22" pathLength="1"/></svg></div><p class="nt" id="ndWord" aria-label="Noted!"></p><svg class="ndline" viewBox="0 0 230 14" aria-hidden="true"><path d="M4 9C46 2 92 13 138 6s64 3 88-2" pathLength="1"/></svg><p class="nm">Great, You just became aware. That’s the practice itself! See you at the next emotion.</p><div class="ndchecks" id="ndChecks"></div></div></div>
@@ -1003,13 +1043,13 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const pad = n => String(n).padStart(2,'0');
 /* the heat scale: deep rose-red at the bottom, through orange and gold, up to emerald; deep enough that white reads on all of it */
 const LV = [
-  {name:'Awful', color:'#E0245E', c:['#7A0F3A','#DE2A5C']},
-  {name:'Bad', color:'#F0522D', c:['#A3220F','#EE5630']},
-  {name:'Low', color:'#F58A1F', c:['#AE4C06','#EE8A24']},
-  {name:'Okay', color:'#E9BD12', c:['#876800','#D2A412']},
-  {name:'Good', color:'#9CC42A', c:['#507A0A','#8DB826']},
-  {name:'Great', color:'#42B955', c:['#1F7A2E','#42B655']},
-  {name:'Wonderful', color:'#13B87A', c:['#087048','#14B67A']},
+  {name:'Awful', color:'#F02A66', c:['#8E0A40','#F22C68']},
+  {name:'Bad', color:'#FF5A2E', c:['#B81E08','#FF5C30']},
+  {name:'Low', color:'#FF8E1E', c:['#C25000','#FF9020']},
+  {name:'Okay', color:'#F2C010', c:['#A07800','#F0BE12']},
+  {name:'Good', color:'#9BD81A', c:['#478C00','#98D61C']},
+  {name:'Great', color:'#35D05A', c:['#0E8A2C','#36D25C']},
+  {name:'Wonderful', color:'#12DE96', c:['#008A5C','#14DC98']},
 ];
 /* the slice of the emotion wheel that belongs to each mood level: core feelings, each with four more exact words */
 const WHEEL = [
@@ -1194,13 +1234,13 @@ const DEF = {
 };
 /* every core feeling has its own colour: deep at the top of the screen, bright at the bottom */
 const CORE_C = {
-  Despair:['#1B2470','#4660D8'], Ashamed:['#7A1857','#D2439A'], Terrified:['#4A1390','#A548E6'], Furious:['#8C0C10','#F03A2C'],
-  Sad:['#173C8E','#4A86E6'], Anxious:['#56249C','#A866EA'], Angry:['#9A1C0C','#F4562C'],
-  Tired:['#41358C','#8A7CDA'], Down:['#1F5290','#559CDC'], Uneasy:['#A64C06','#F2942A'],
-  Numb:['#1F6670','#52B2BE'], Bored:['#75700E','#C2BA36'], Unsure:['#62469E','#A88AE4'],
-  Peaceful:['#17669E','#4FB2EC'], Steady:['#38761A','#7AC440'], Curious:['#0A7C70','#28CCB6'],
-  Loved:['#A61A5A','#F2609A'], Proud:['#5626A6','#A66AF2'], Happy:['#B07400','#F4B41E'], Excited:['#B8420A','#FF8A2A'],
-  Adored:['#A01678','#F45CC2'], Joyful:['#0A8646','#3CD878'], Powerful:['#6610B0','#C24CFF'],
+  Despair:['#1626A8','#4466FF'], Ashamed:['#9A0E66','#F03CA8'], Terrified:['#5410B4','#B048FF'], Furious:['#A40008','#FF3324'],
+  Sad:['#0E3CB8','#3E8CFF'], Anxious:['#6218C0','#B466FF'], Angry:['#B81200','#FF5222'],
+  Tired:['#3C2CD0','#8474FF'], Down:['#0A5CC4','#38A4FF'], Uneasy:['#C45000','#FF9A1E'],
+  Numb:['#087C9C','#22C8EC'], Bored:['#8C8600','#DCD418'], Unsure:['#6238D4','#A884FF'],
+  Peaceful:['#008A8A','#14D8C8'], Steady:['#2A8A0C','#6CD82C'], Curious:['#5C9400','#B2E61A'],
+  Loved:['#C4125A','#FF5A96'], Proud:['#008E58','#1EDC94'], Happy:['#3A9A00','#8CE40E'], Excited:['#C84400','#FF8C22'],
+  Adored:['#B40E84','#FF58C8'], Joyful:['#00A048','#2CEC7A'], Powerful:['#0C8A70','#22E0B8'],
 };
 const hRange = lv => { const k = Object.keys(HPOS[lv]).map(Number); return [Math.min(...k), Math.max(...k)]; };
 const coreAt = (lv, h) => HPOS[lv][Math.round(h)] || '';
@@ -1312,18 +1352,19 @@ const app = $('app');
 /* the dashboard behind the tab: closed until it is pulled down (or the tab is tapped); it remembers how you left it */
 const dash = $('dash'), pull = $('pull');
 let dashOpen = false, pd = null;
+const fullH = () => { const cs = getComputedStyle(app); return Math.max(200, Math.round(app.clientHeight - pull.offsetHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom))); };
 function setDash(open, quiet){
-  notifOn(false); dashOpen = open; dash.classList.remove('drag'); dash.style.height = open ? $('dashIn').offsetHeight + 'px' : '0px';
-  app.classList.toggle('dashOpen', open); dash.inert = !open;
+  notifOn(false); dashOpen = open; dash.classList.remove('drag'); dash.style.height = open ? fullH() + 'px' : '0px';
+  app.classList.toggle('dashOpen', open); dash.inert = !open; renderChart();
   const tb = $('dashTab'); tb.setAttribute('aria-expanded', open); tb.setAttribute('aria-label', open ? 'Hide your curve' : 'Show your curve');
   if(!quiet){ store.dash = open; save(); }
 }
 pull.addEventListener('pointerdown', e => { pd = {y:e.clientY, h:dash.offsetHeight, moved:false}; try{ pull.setPointerCapture(e.pointerId); }catch(_){} });
 pull.addEventListener('pointermove', e => { if(!pd) return; const dy = e.clientY - pd.y; if(Math.abs(dy) > 4) pd.moved = true; if(!pd.moved) return;
-  dash.classList.add('drag'); dash.inert = false; dash.style.height = Math.max(0, Math.min($('dashIn').offsetHeight, pd.h + dy)) + 'px'; });
+  dash.classList.add('drag'); dash.inert = false; dash.style.height = Math.max(0, Math.min(fullH(), pd.h + dy)) + 'px'; });
 const pullEnd = () => { if(!pd) return; const p = pd; pd = null;
   if(!p.moved){ setDash(!dashOpen); return; }
-  const H = $('dashIn').offsetHeight, h = dash.offsetHeight; setDash(dashOpen ? h > H*0.75 : h > H*0.22); };
+  const H = fullH(), h = dash.offsetHeight; setDash(dashOpen ? h > H*0.8 : h > H*0.15); };
 pull.addEventListener('pointerup', pullEnd); pull.addEventListener('pointercancel', pullEnd);
 $('dashTab').addEventListener('click', e => { if(e.detail === 0) setDash(!dashOpen); });   /* keyboard */
 
@@ -1441,15 +1482,15 @@ function drawBatt(ts){
 function faceLoop(ts){ if($('sheet').hidden && !document.hidden){ if(ui.en) drawBatt(ts); else drawFace(ts); } requestAnimationFrame(faceLoop); }
 
 /* ---------- landing: paint the current mood ---------- */
-let Gc = null;   /* where a feeling captured now would land on the curve */
+let Gc = null, defT = null;   /* where a feeling captured now would land on the curve */
 function paint(){
   const lv = lvOf(D.v), [g1,g2] = colorsAt(D.v);
   { let f = D.c ? feelColors(lv, D.h, D.w, [g1, g2]) : [g1, g2]; if(ui.en) f = f.map(c => shade(c, (D.e - 2)/2*.85)); app.style.setProperty('--g1', f[0]); app.style.setProperty('--g2', f[1]); }
   const ink = inkAt(D.v); for(const k of ['fg','inv','bo','ftf']) app.style.setProperty('--' + k, ink[k]);
   $('mark').style.top = ((600 - D.v)/600*100).toFixed(2) + '%';
   const core = D.c ? coreAt(lv, D.h) : '', wd = D.c ? wordAt(lv, D.h, D.w) : '', nm = ui.en ? EN[Math.max(0, Math.min(4, Math.round(D.e)))] : (wd || core || LV[lv].name).toLowerCase(); if($('word').textContent !== nm) $('word').textContent = nm;
-  if(!ui.noticed){ const sub = ui.en ? 'your energy' : (core ? LV[lv].name + (wd ? ' › ' + core : '') : '').toLowerCase(); if($('detail').textContent !== sub) $('detail').textContent = sub; }
-  { const df = DEF[wd || core] || ''; if($('defn').textContent !== df) $('defn').textContent = df; }
+  if(!ui.noticed){ const sub = ui.en ? 'your energy' : ''; if($('detail').textContent !== sub) $('detail').textContent = sub; }
+  { const df = DEF[wd || core] || '', el = $('defn'); if(el.dataset.k !== df){ el.dataset.k = df; el.classList.remove('on'); clearTimeout(defT); defT = setTimeout(() => { el.textContent = df; el.classList.add('on'); }, 1000); } }   /* the definition waits a second, so it only shows for a feeling you rest on */
   /* the up/down scale of the fine-tuning pad: the core feeling in the middle, two exact words above and two below */
   { app.classList.toggle('cored', !!core); $('wMark').style.top = ((2 - Math.max(-2, Math.min(2, D.w)))/4*100).toFixed(1) + '%';
     const wr = Math.round(D.w), wn = k => !core || k < -2 || k > 2 ? '' : k === 0 ? core : wordsOf(lv, core)[WI[k]], u = wn(wr + 1), d = wn(wr - 1);
@@ -1670,7 +1711,7 @@ function spline(P, lo, hi){
 }
 const pathOf = S => S.map((p,i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
 function renderChart(){
-  const el = $('chart'), W = el.clientWidth || 398, H = W < 340 || innerHeight < 600 ? 96 : 118, wk = ui.scope === 'week';
+  const el = $('chart'), W = el.clientWidth || 398, H = dashOpen ? Math.round(Math.max(150, Math.min(250, app.clientHeight*0.32))*(W/Math.max(1, el.clientWidth || W))) : W < 340 || innerHeight < 600 ? 96 : 118, wk = ui.scope === 'week';
   const L = 6, R = 6, T = 10, B = 20, x0 = L, x1 = W - R, y0 = T, y1 = H - B, yb = y1 + 5;
   const y = v => y0 + (6-v)/6*(y1-y0);
   Gc = null;
@@ -1733,7 +1774,7 @@ function renderChart(){
     if(bgP.length){ const S = bgP.length > 1 ? spline(bgP, y0, y1).filter((_, i, a) => i % 3 === 0 || i === a.length - 1) : bgP, col = q => { const c = colorsAt(Math.max(0, Math.min(6, 6 - (q[1] - y0)/(y1 - y0)*6))*100); return mixRGB(c[0], c[1], .62); };
       bg = `<defs><linearGradient id="bgx" x1="0" x2="${W}" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${col(S[0])}" stop-opacity=".3"/>${S.map(q => `<stop offset="${(q[0]/W).toFixed(4)}" stop-color="${col(q)}"/>`).join('')}<stop offset="1" stop-color="${col(S[S.length-1])}" stop-opacity=".3"/></linearGradient></defs><rect class="cbg" x=".5" y=".5" width="${W - 1}" height="${(yb + 1).toFixed(1)}" rx="14" fill="url(#bgx)"/>`; }
     el.innerHTML = s.replace('<!--bg-->', bg) + '</svg>'; }
-  { const eb = $('enBtn'), en = $('enNote'); eb.setAttribute('aria-pressed', !!store.showEn); en.hidden = !store.showEn;
+  { const eb = $('enBtn'), en = $('enNote'); eb.setAttribute('aria-checked', !!store.showEn); en.hidden = !store.showEn;
     if(store.showEn){ const ls = (wk ? Array.from({length:7}, (_,i) => logsFor(addDays(TODAY(), i-6))).flat() : logsFor(ui.day)).filter(l => l.en != null), n = ls.length;
       let t = 'the dotted line is your energy · it fills in after a few check-ins';
       if(n >= 4){ const mv = avgV(ls), me = ls.reduce((a,l) => a + l.en, 0)/n; let a = 0, b = 0, c = 0; ls.forEach(l => { a += (l.v - mv)*(l.en - me); b += (l.v - mv)**2; c += (l.en - me)**2; }); const r = b && c ? a/Math.sqrt(b*c) : 0;
@@ -1746,7 +1787,10 @@ function renderChart(){
     if(wk) ww.innerHTML = `<div class="ckrow">${Array.from({length:7}, (_,i) => addDays(TODAY(), i-6)).map((k, i) => { const ls = logsFor(k), d = parseKey(k);
       return `<button type="button" data-wrapday="${k}"${ls.length ? '' : ' disabled'} aria-label="${ls.length ? 'Replay the wrap-up of' : 'Nothing logged on'} ${d.toLocaleDateString(undefined, {weekday:'long', month:'long', day:'numeric'})}"><span class="ck${ls.length ? '' : ' zz'}">${ls.length ? tinyFace('done', Math.round(avgV(ls)), i) : `<svg viewBox="-13 -13 26 26" aria-hidden="true"><path d="${blobD(10, i + 1)}" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 2.6"/></svg>`}</span><u>${d.toLocaleDateString(undefined, {weekday:'short'})}</u></button>`; }).join('')}</div><em>tap a day to replay its wrap-up</em>`;
     wb.classList.toggle('ready', isT && st.done >= 4 && !seen); $('dashTab').classList.toggle('ready', st.done >= 4 && !seen); }
-  if(dashOpen && !pd) dash.style.height = $('dashIn').offsetHeight + 'px';
+  /* four quick facts about the day (or the week) on show */
+  { const ls = wk ? Array.from({length:7}, (_,i) => logsFor(addDays(TODAY(), i-6))).flat() : logsFor(ui.day), n = ls.length, le = ls.filter(l => l.en != null), tc = topOf(ls.map(l => l.cause), 1), tw = topOf(ls.map(l => l.word || l.core), 1);
+    $('dStats').innerHTML = `<div><u>check-ins</u><b style="font-size:26px">${n}</b></div><div><u>mood</u>${n ? tinyFace('done', Math.round(avgV(ls)), 1) + `<b>${lvName(avgV(ls))}</b>` : '<b>–</b>'}</div><div><u>energy</u><b style="margin-top:8px">${le.length ? EN[Math.round(le.reduce((a,l) => a + l.en, 0)/le.length)] : '–'}</b></div><div><u>top cause</u>${tc ? czIcon(czOf(tc[0])) + `<b>${czOf(tc[0]).name}</b>` : '<b style="margin-top:8px">–</b>'}</div>`; }
+  if(dashOpen && !pd) dash.style.height = fullH() + 'px';
   paint();
 }
 const logById = id => store.logs.find(l => l.id === id);
@@ -1920,6 +1964,14 @@ const CZ = [
   {k:'time', name:'Time', sub:'the past, the future, this moment', ic:'<circle cx="32" cy="35" r="21"/><path d="M32 22v13l9 6M25 6h14M32 6v8"/>'},
   {k:'knowledge', name:'Knowledge', sub:'something I learned or figured out', ic:'<path d="M32 6a17 17 0 0 0-10 30.800c2 1.600 3 3.400 3 5.200v2h14v-2c0-1.800 1-3.600 3-5.200A17 17 0 0 0 32 6zM25 51h14M28 57h8"/>'},
 ].map(c => ({...c, ic:c.ic.replace(/\.(\d)00/g, '.$1')}));
+const CZ_ART = {
+  energy:'<path class="d" d="M66 6 26 62h22L38 108l50-62H64z" transform="translate(7 7)"/><path class="s zz" d="M66 6 26 62h22L38 108l50-62H64z"/><path class="l" d="M12 30l11 6M8 58h13M100 80l11 6M100 54h13M20 94l9-9M96 22l8-9"/>',
+  people:'<path class="d" d="M44 22l17 10v20L44 62 27 52V32zM12 110l8-34 24-10 24 10 8 34z" transform="translate(7 7)"/><path class="l" d="M80 34l13 8v15l-13 8-13-8V42zM70 110l5-24 5-2 20 8 6 18"/><path class="s" d="M44 22l17 10v20L44 62 27 52V32zM12 110l8-34 24-10 24 10 8 34z"/><path class="s zz" d="M86 4h26v16h-12l-8 9v-9h-6z"/><path class="k" d="M92 10h14v3H92z"/>',
+  money:'<path class="d" d="M46 14h28l20 20v28L74 82H46L26 62V34z" transform="translate(7 7)"/><path class="s" d="M46 14h28l20 20v28L74 82H46L26 62V34z"/><path class="k" d="M56 26h8v6h10v8H56v4h18v18H64v6h-8v-6H46v-8h18v-4H46V32h10z"/><path class="s zz" d="M8 90l18-7 7 18-18 7z"/><path class="l" d="M94 92l13 13M102 86l11 4M88 100l4 11M44 100h30l6 10H38z"/>',
+  time:'<g transform="rotate(12 60 60)"><path class="d" d="M30 10h60v10L67 60l23 40v10H30v-10l23-40-23-40z" transform="translate(7 7)"/><path class="s" d="M30 10h60v10L67 60l23 40v10H30v-10l23-40-23-40z"/><path class="k" d="M40 22h40L60 52z"/><path class="k sand" d="M58 56h4v24h-4z"/><path class="k" d="M38 104l22-20 22 20z"/></g><path class="l" d="M6 40l9 4M104 90l9 4M6 70h9M102 20l8-5"/>',
+  knowledge:'<path class="d" d="M60 8 88 22l8 28-16 24v12H40V74L24 50l8-28z" transform="translate(7 7)"/><path class="s" d="M60 8 88 22l8 28-16 24v12H40V74L24 50l8-28z"/><path class="kl" d="M44 44l8 13 8-12 8 12 8-13M52 86V60M68 86V60"/><path class="s" d="M42 92h36v8H42zM48 104h24v7H48z"/><path class="l zz" d="M8 18l9 6M112 18l-9 6M2 50h11M118 50h-11M60 0v-4"/>',
+};
+const czArt = c => `<svg class="cza" viewBox="0 0 126 126" aria-hidden="true">${CZ_ART[c.k]}</svg>`;
 const czOf = k => CZ.find(c => c.k === k);
 const czIcon = c => `<svg class="czi" viewBox="0 0 64 64" aria-hidden="true">${c.ic}</svg>`;
 const WHENS = [
@@ -1941,7 +1993,7 @@ function drawCause(){
   const T = SH.T, el = $('shCz'); if(!el) return; clearTimeout(czT);
   const step = SH.step || 'pick', c = czOf(T.cause);
   if(step === 'pick' || !c){
-    el.innerHTML = `<h2>what caused it?</h2><div class="czrow" id="czRow" tabindex="0" role="listbox" aria-label="What caused it. Swipe sideways or use the arrow keys, Enter to choose.">${CZ.map(x => `<button type="button" class="cz" data-cz="${x.k}" role="option" tabindex="-1"><span class="czc"><svg class="czring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" pathLength="1"/></svg>${czIcon(x)}</span><b>${x.name}</b><small>${x.sub}</small></button>`).join('')}</div>
+    el.innerHTML = `<h2>what caused it?</h2><div class="czrow" id="czRow" tabindex="0" role="listbox" aria-label="What caused it. Swipe sideways or use the arrow keys, Enter to choose.">${CZ.map(x => `<button type="button" class="cz" data-cz="${x.k}" role="option" tabindex="-1"><span class="czc"><svg class="czring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" pathLength="1"/></svg>${czArt(x)}</span><b>${x.name}</b><small>${x.sub}</small></button>`).join('')}</div>
       <div class="czhint" aria-hidden="true"><svg viewBox="-32 -14 64 28"><path d="M-20 -6-26 0-20 6M20 -6 26 0 20 6"/><circle r="3.6"/></svg></div>`;
     const row = $('czRow'), kids = [...row.children];
     const mark = () => { const mid = row.scrollLeft + row.clientWidth/2; let best = 0, bd = 1e9; kids.forEach((b, i) => { const d = Math.abs(b.offsetLeft + b.offsetWidth/2 - mid); if(d < bd){ bd = d; best = i; } }); SH.czI = best; kids.forEach((b, i) => { b.classList.toggle('on', i === best); b.setAttribute('aria-selected', i === best); }); };
@@ -2122,7 +2174,7 @@ function buildWrap(k, keepI){
         <div class="wr-meter" role="img" aria-label="${pct(pp)}% past, ${pct(pn)}% present, ${pct(pf)}% future"><i style="--w:${pp/n}"></i><i class="on" style="--w:${pn/n}"></i><i style="--w:${pf/n}"></i></div><p class="wr-mlab"><span>past ${pct(pp)}%</span><b>present ${pct(pn)}%</b><span>future ${pct(pf)}%</span></p>`; }
     const mx = Math.max(pp, pn, pf), tie = [pp, pn, pf].filter(x => x === mx).length > 1;
     const here = src.filter(l => l.when === 'now'), away = src.filter(l => l.when !== 'now'), cmp = here.length >= 2 && away.length >= 2 && Math.abs(avgV(here) - avgV(away)) >= .7 ? (avgV(here) > avgV(away) ? ' You felt better when you were here.' : ' You felt better when your mind was elsewhere.') : '';
-    cards.push({id:'presence', lv:ok ? cl(avgV(src)) : 3, html:`<p class="wr-k">presence meter${wide && ok ? ' · this week' : ''}</p><h3 class="wr-h small">${!ok ? 'Where does your mind live?' : tie ? `You moved between past, present and future ${wide ? 'this week' : esc(dayWord)}` : `You were mostly in the ${mx === pn ? 'present' : mx === pf ? 'future' : 'past'} ${wide ? 'this week' : esc(dayWord)}`}</h3>${viz}<p class="wr-p">${!ok ? 'Pick Time as the cause on two check-ins, slide to past, present or future, and the meter fills.' : `${n} moments${wide ? ' this week' : ''} had time behind them.${cmp}`}</p>${exNote(ok && src.some(l => l.ex))}`}); }
+    cards.push({id:'presence', lv:3, g:['#3C2CD0','#8474FF'], html:`<p class="wr-k">presence meter${wide && ok ? ' · this week' : ''}</p><h3 class="wr-h small">${!ok ? 'Where does your mind live?' : tie ? `You moved between past, present and future ${wide ? 'this week' : esc(dayWord)}` : `You were mostly in the ${mx === pn ? 'present' : mx === pf ? 'future' : 'past'} ${wide ? 'this week' : esc(dayWord)}`}</h3>${viz}<p class="wr-p">${!ok ? 'Pick Time as the cause on two check-ins, slide to past, present or future, and the meter fills.' : `${n} moments${wide ? ' this week' : ''} had time behind them.${cmp}`}</p>${exNote(ok && src.some(l => l.ex))}`}); }
 
   /* 3. a playful forecast for tomorrow, from how the same parts of the day usually go */
   { const tmr = addDays(k, 1), wd = parseKey(tmr).getDay(), wdName = parseKey(tmr).toLocaleDateString(undefined, {weekday:'long'}), pool = [];
@@ -2136,7 +2188,7 @@ function buildWrap(k, keepI){
     if(okF){ const lo2 = have.reduce((x,q) => q.v < x.v ? q : x), hi2 = have.reduce((x,q) => q.v > x.v ? q : x), av = have.reduce((x,q) => x + q.v, 0)/have.length;
       head = hi2.v - lo2.v < .8 ? (av >= 4 ? `Clear skies all ${wdName}` : av <= 2.5 ? `A grey ${wdName}. Bring a coat` : `A mild, even ${wdName}`) : lo2.i < hi2.i ? `A slow ${PN[lo2.i]}, clearing by the ${PN[hi2.i]}` : `A bright ${PN[hi2.i]}, clouding over by the ${PN[lo2.i]}`; }
     const eLo = okF ? have.filter(q => q.e != null).sort((x,y) => x.e - y.e)[0] : null;
-    cards.push({id:'forecast', lv:okF ? cl(have.reduce((x,q) => x + q.v, 0)/have.length) : 3, html:`<p class="wr-k">forecast · ${esc(wdName)}</p><h3 class="wr-h small">${head}</h3>${okF ? `<div class="wr-fc">${parts.map((q, i) => `<div class="${q ? '' : 'nil'}" style="--d:${(.3 + i*.14).toFixed(2)}s"><u>${PN[i]}</u>${q ? `${WX(q.v)}<b>${lvName(q.v)}</b>${q.e != null ? `<span class="wr-en" role="img" aria-label="energy ${EN[Math.round(q.e)]}"><i style="--h:${(q.e/4).toFixed(2)}"></i></span>` : ''}` : '<em>?</em>'}</div>`).join('')}</div>` : LOCK}<p class="wr-p">${okF ? `A playful guess from ${Pz.length} check-ins${same >= 3 ? `, leaning on your ${wdName}s` : ''}.${eLo && eLo.e < 1.8 ? ` Energy usually dips in the ${PN[eLo.i]}.` : ''} Prove it wrong.` : 'A few more days of check-ins and Howdy starts guessing your tomorrow.'}</p>${exNote(okF && Pz.some(l => l.ex))}`}); }
+    cards.push({id:'forecast', g:['#0A5CC4','#22C8EC'], lv:okF ? cl(have.reduce((x,q) => x + q.v, 0)/have.length) : 3, html:`<p class="wr-k">forecast · ${esc(wdName)}</p><h3 class="wr-h small">${head}</h3>${okF ? `<div class="wr-fc">${parts.map((q, i) => `<div class="${q ? '' : 'nil'}" style="--d:${(.3 + i*.14).toFixed(2)}s"><u>${PN[i]}</u>${q ? `${WX(q.v)}<b>${lvName(q.v)}</b>${q.e != null ? `<span class="wr-en" role="img" aria-label="energy ${EN[Math.round(q.e)]}"><i style="--h:${(q.e/4).toFixed(2)}"></i></span>` : ''}` : '<em>?</em>'}</div>`).join('')}</div>` : LOCK}<p class="wr-p">${okF ? `A playful guess from ${Pz.length} check-ins${same >= 3 ? `, leaning on your ${wdName}s` : ''}.${eLo && eLo.e < 1.8 ? ` Energy usually dips in the ${PN[eLo.i]}.` : ''} Prove it wrong.` : 'A few more days of check-ins and Howdy starts guessing your tomorrow.'}</p>${exNote(okF && Pz.some(l => l.ex))}`}); }
 
   /* 4. one thing for tomorrow, taken from what your highlights have in common */
   const hAll = [], lAll = []; for(let d = 0; d < 30; d++) logsFor(addDays(k, -d)).forEach(l => { if(l.mark === 'crown') hAll.push(l); else if(l.mark === 'skull') lAll.push(l); });
@@ -2148,14 +2200,14 @@ function buildWrap(k, keepI){
   const q = `${isT ? 'Tomorrow' : 'Next time'}, ${qv}.`;
   const why = hc ? `${hc[1]} of your last ${Hs.length} highlights came from ${czOf(hc[0]).name.toLowerCase()}${hp ? `, often at ${esc(hp[0])}` : ''}.` : Hs.length ? 'Your highlights don’t share a cause yet. Add what caused them and this gets sharper.' : 'No highlights marked yet. The crown on a check-in starts the collection.';
   const watch = lc || lb ? ` Keep an eye on ${[lc ? WATCH[lc[0]] : '', lb ? `the ${BINS[lb[0]]}` : ''].filter(Boolean).join(' in ')}: that’s where your low points gather.` : '';
-  cards.push({id:'carry', lv:hc ? 5 : aR, html:`<p class="wr-k">for tomorrow</p>${hc ? `<div class="wr-bigic">${czIcon(czOf(hc[0]))}</div>` : ''}<div class="wr-note"><h3 class="wr-h small">${q}</h3></div><p class="wr-p">${why}${watch}</p>${exNote(Hs.some(l => l.ex) && !!hc)}${isT ? `<label class="wr-greet"><input type="checkbox" id="wrGreet"${store.carryOff ? '' : ' checked'}><span>greet me with this tomorrow</span></label>` : ''}<button type="button" class="wr-done" data-a="close">Done</button>`});
+  cards.push({id:'carry', lv:5, g:['#008A5C','#14DC98'], html:`<p class="wr-k">for tomorrow</p>${hc ? `<div class="wr-bigic">${czArt(czOf(hc[0]))}</div>` : ''}<div class="wr-note"><h3 class="wr-h small">${q}</h3></div><p class="wr-p">${why}${watch}</p>${exNote(Hs.some(l => l.ex) && !!hc)}${isT ? `<label class="wr-greet"><input type="checkbox" id="wrGreet"${store.carryOff ? '' : ' checked'}><span>greet me with this tomorrow</span></label>` : ''}<button type="button" class="wr-done" data-a="close">Done</button>`});
   return {k, i:Math.min(keepI || 0, cards.length - 1), cards, q, isT, step};
 }
 function drawWrap(){
   const box = $('shBox');
-  $('wr').innerHTML = `<div class="wr-top"><div class="wr-seg" id="wrSeg" role="img"></div><button type="button" class="x" data-a="close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="wr-rail" id="wrRail" tabindex="0" aria-label="Your day in cards. Swipe or use the arrow keys.">${WR.cards.map((c, i) => `<section class="wr-card" data-id="${c.id}" data-i="${i}" aria-label="Card ${i + 1} of ${WR.cards.length}">${c.html}</section>`).join('')}</div>`;
+  $('wr').innerHTML = `<div class="wr-top"><div class="wr-seg" id="wrSeg" role="img"></div><button type="button" class="x" data-a="close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="wr-rail" id="wrRail" tabindex="0" aria-label="Your day in cards. Swipe or use the arrow keys.">${WR.cards.map((c, i) => `<section class="wr-card" data-id="${c.id}" data-i="${i}" style="--c1:${(c.g || LV[c.lv].c)[0]};--c2:${(c.g || LV[c.lv].c)[1]}" aria-label="Card ${i + 1} of ${WR.cards.length}">${c.html}</section>`).join('')}</div>`;
   const rail = $('wrRail'), kids = [...rail.children], left = i => kids[i].offsetLeft - (rail.clientWidth - kids[i].offsetWidth)/2;
-  const at = i => { WR.i = i; const c = WR.cards[i], g = c.g || LV[c.lv].c; box.style.setProperty('--g1', g[0]); box.style.setProperty('--g2', g[1]);
+  const at = i => { WR.i = i; const c = WR.cards[i], g = (c.g || LV[c.lv].c).map(x => shade(x, -.55)); box.style.setProperty('--g1', g[0]); box.style.setProperty('--g2', g[1]);
     kids.forEach((k, j) => { k.classList.toggle('cur', j === i); if(j === i) k.classList.add('in'); });
     const sg = $('wrSeg'); sg.innerHTML = WR.cards.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join(''); sg.setAttribute('aria-label', `Card ${i + 1} of ${WR.cards.length}`);
     if(c.id === 'carry' && !(store.seen || {})[WR.k]){ store.seen = store.seen || {}; store.seen[WR.k] = 1; if(WR.isT && !store.carryOff) store.carry = {from:WR.k, text:WR.q}; save(); } };
