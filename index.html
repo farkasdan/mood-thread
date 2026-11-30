@@ -152,11 +152,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 .hscale{position:absolute;left:0;right:30px;bottom:34px;display:flex;align-items:center;justify-content:center;gap:12px;opacity:0;pointer-events:none;transition:opacity .3s}
 .app.fine .hscale{opacity:.7}
 .app.fine .vscale{opacity:0}
+.defn{display:none;margin:4px 0 0;max-width:230px;min-height:2.7em;padding:0 8px;font-weight:300;font-size:13.5px;line-height:1.35;font-style:italic;text-align:center;text-wrap:balance}
+.app.fine .defn{display:block}
 .wscale{position:absolute;right:0;top:11%;bottom:17%;width:24px;display:flex;flex-direction:column;align-items:center;opacity:0;pointer-events:none;transition:opacity .3s}
 .wscale .vs-line i.mid{width:13px}
 .wlab{position:absolute;right:28px;font-weight:300;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s}
 #wU{top:calc(11% - 6px)}
 #wD{bottom:calc(17% - 6px)}
+@media (max-height:700px){.defn{font-size:12px;max-width:200px;min-height:0}#wD{bottom:calc(11% - 6px)}.wscale{bottom:11%!important}}
 .app.fine.cored .wscale,.app.fine.cored .wlab{opacity:.7}
 .backb{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:none;border:1px solid rgba(var(--fg),.45);background:rgba(var(--fg),.12);color:rgb(var(--fg));font:inherit;font-weight:400;font-size:11.5px;letter-spacing:.08em;padding:7px 14px;border-radius:99px;cursor:pointer;white-space:nowrap;z-index:2}
 .app.fine .backb{display:block}
@@ -349,10 +352,22 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 .wr{height:100%;display:flex;flex-direction:column;gap:6px;cursor:pointer;user-select:none;-webkit-user-select:none;
   padding:10px max(22px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(22px, env(safe-area-inset-left, 0px))}
 .wr-top{display:flex;align-items:center;gap:12px}
-.wr-seg{flex:1;display:flex;gap:4px}
+.wr-seg{flex:1;display:flex;gap:4px;align-items:center}
 .wr-seg i{flex:1;height:3px;border-radius:2px;background:rgba(var(--fg),.28)}
 .wr-seg i.on{background:rgb(var(--fg))}
-.wr-card{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+.wr-rail{flex:1;min-height:0;display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(-1 * max(22px, env(safe-area-inset-left, 0px)));padding:6px 8% 10px}
+.wr-rail::-webkit-scrollbar{display:none}
+.wr-rail:focus,.wr-rail:focus-visible{outline:none!important}
+.wr-card{flex:none;width:100%;min-height:0;overflow-y:auto;scrollbar-width:none;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;text-align:center;
+  border-radius:32px;padding:20px 14px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);box-shadow:0 14px 34px rgba(0,0,0,.2);transform:scale(.93);opacity:.55;transition:transform .35s cubic-bezier(.3,1.2,.4,1),opacity .3s}
+.wr-card::-webkit-scrollbar{display:none}
+.wr-card.cur{transform:none;opacity:1}
+.wr-card:not(.in) *{animation-play-state:paused!important}
+.wr-seg{justify-content:center;gap:7px!important}
+.wr-seg i{flex:none!important;width:7px;height:7px!important;border-radius:50%!important;transition:width .25s}
+.wr-seg i.on{width:22px}
+.wr-line{stroke-width:3.2!important;filter:drop-shadow(0 2px 5px rgba(0,0,0,.2))}
+.wr{cursor:default!important}
 .wr-card > *{animation:upIn .6s ease backwards}
 .wr-card > :nth-child(2){animation-delay:.12s}.wr-card > :nth-child(3){animation-delay:.26s}.wr-card > :nth-child(4){animation-delay:.42s}.wr-card > :nth-child(5){animation-delay:.58s}.wr-card > :nth-child(6){animation-delay:.72s}
 .wr-k{margin:0;font-weight:300;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.88}
@@ -945,6 +960,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
       </svg>
       <p class="word" id="word"></p>
       <p class="detail" id="detail"></p>
+      <p class="defn" id="defn"></p>
       <div class="affirm" id="affirm" aria-live="polite">
         <p class="wd">Noticed!<i style="--dx:-74px;--dy:-26px;--s:1.3">✦</i><i style="--dx:78px;--dy:-22px;--s:1.1">✦</i><i style="--dx:-52px;--dy:24px;--s:.8">✦</i><i style="--dx:58px;--dy:26px;--s:.9">✦</i><i style="--dx:-12px;--dy:-38px;--s:.7">✦</i><i style="--dx:20px;--dy:36px;--s:.6">✦</i></p>
         <p class="am" id="amText"></p>
@@ -1142,14 +1158,50 @@ const lvOf = v => Math.round(v/100);
 function inkAt(v){ const k = 0, m = (a, b) => Math.round(a + (b - a)*k); return {fg:[m(255,26), m(255,15), m(255,51)].join(','), inv:[m(21,255), m(25,255), m(36,255)].join(','), bo:(0.16 + 0.17*k).toFixed(3), ftf:k < .02 ? 'none' : `drop-shadow(0 1.5px 2.2px rgba(60,30,10,${(0.55*k).toFixed(2)}))`, css(){ return `--fg:${this.fg};--inv:${this.inv};--bo:${this.bo};--ftf:${this.ftf}`; }}; }
 /* the sideways axis: each mood's core feelings, laid out from calmer (left) to more intense (right) around the plain mood in the middle */
 const HPOS = [
-  {'-2':'Despair', '-1':'Ashamed', '1':'Terrified', '2':'Furious'},
-  {'-1':'Sad', '1':'Anxious', '2':'Angry'},
-  {'-2':'Tired', '-1':'Down', '1':'Uneasy'},
-  {'-2':'Numb', '-1':'Bored', '1':'Unsure'},
-  {'-2':'Peaceful', '-1':'Steady', '1':'Curious'},
-  {'-2':'Loved', '-1':'Proud', '1':'Happy', '2':'Excited'},
-  {'-1':'Adored', '1':'Joyful', '2':'Powerful'},
+  {'-1':'Despair', '0':'Ashamed', '1':'Terrified', '2':'Furious'},
+  {'-1':'Sad', '0':'Anxious', '1':'Angry'},
+  {'-1':'Tired', '0':'Down', '1':'Uneasy'},
+  {'-1':'Numb', '0':'Bored', '1':'Unsure'},
+  {'-1':'Peaceful', '0':'Steady', '1':'Curious'},
+  {'-1':'Loved', '0':'Proud', '1':'Happy', '2':'Excited'},
+  {'-1':'Adored', '0':'Joyful', '1':'Powerful'},
 ];
+/* one sentence for every feeling, shown while it is selected */
+const DEF = {
+  Furious:'Anger so strong it wants out, right now.', Enraged:'Boiling over; anger has taken the wheel.', Hostile:'Braced against someone, ready to strike back.', Betrayed:'Trust broken by someone you counted on.', Hateful:'Wishing something or someone would just disappear.',
+  Terrified:'Fear so big it fills everything.', Panicked:'Alarm bells ringing, with no room left to think.', Helpless:'Nothing you do seems able to change it.', Trapped:'No way out that you can see.', Dread:'Something bad feels certain and close.',
+  Despair:'Hope has gone quiet.', Hopeless:'Unable to picture it getting better.', Heartbroken:'A loss that aches in the chest.', Worthless:'Feeling that you don’t count for anything.', Grieving:'Missing someone or something that is gone.',
+  Ashamed:'Feeling that you yourself are the problem.', Humiliated:'Made small in front of others.', Disgusted:'Wanting to pull away from something that feels wrong.', Exposed:'Seen in a way you didn’t choose.', Small:'Feeling minor and easy to overlook.',
+  Angry:'Something feels unfair, and you want to push back.', Frustrated:'Blocked from something you’re trying to do.', Annoyed:'A small thing keeps rubbing the wrong way.', Resentful:'Old unfairness you’re still carrying.', Bitter:'Disappointment that has hardened.',
+  Anxious:'Uneasy about something that hasn’t happened yet.', Worried:'Your mind keeps circling one what-if.', Overwhelmed:'More coming in than you can handle.', Stressed:'Pressed for time, energy or both.', Insecure:'Doubting that you’re enough.',
+  Sad:'Something that matters feels lost or missing.', Hurt:'Wounded by what someone said or did.', Rejected:'Turned away when you wanted to belong.', Guilty:'You did something that goes against your values.', Empty:'Hollow: where a feeling should be, nothing.',
+  Tired:'Running low and wanting rest.', Sluggish:'Everything moves slower than you’d like.', Weary:'Worn down by something that has gone on too long.', Sleepy:'Your body is asking for sleep.', Drained:'Used up, with nothing left to give.',
+  Uneasy:'Something feels off, but you can’t say what.', Tense:'Tight and braced, as if waiting for a hit.', Impatient:'Wanting it to happen already.', Irritable:'Short-fused; small things set you off.', Nervous:'Jittery about what’s coming.',
+  Down:'A low, heavy mood without sharp edges.', Disappointed:'It didn’t turn out the way you hoped.', Lonely:'Wanting connection that isn’t there.', Gloomy:'Everything looks a shade darker.', Discouraged:'Losing faith that the effort is worth it.',
+  Numb:'Feelings turned down to almost nothing.', Flat:'No ups, no downs, just level.', Detached:'Watching your life from a step away.', Apathetic:'Hard to care about anything right now.', Blank:'Nothing in particular going on inside.',
+  Bored:'Nothing here holds your interest.', Restless:'Wanting to move, without knowing where.', Unmotivated:'No pull toward the things to be done.', Distracted:'Attention keeps slipping elsewhere.', Idle:'Unoccupied, just ticking over.',
+  Unsure:'Not certain what you think or feel.', Confused:'It doesn’t add up yet.', Hesitant:'Holding back before committing.', Mixed:'Two feelings at once, pulling apart.', Torn:'Caught between two choices that both matter.',
+  Peaceful:'Nothing needs fixing right now.', Calm:'Still inside, breathing easy.', Content:'What you have feels like enough.', Relaxed:'Loose and at ease, body and mind.', Relieved:'A weight you were carrying just lifted.',
+  Steady:'Even and grounded; hard to knock over.', Comfortable:'At ease where you are.', Safe:'Nothing here can hurt you.', Rested:'Recharged and ready.', Okay:'Fine as things are, nothing more needed.',
+  Curious:'Wanting to know more.', Intrigued:'Something caught your attention and won’t let go.', Focused:'Fully on one thing.', Engaged:'Absorbed and taking part.', Open:'Ready for whatever comes next.',
+  Loved:'Cared for just as you are.', Grateful:'Aware of something good you were given.', Appreciated:'Someone noticed what you bring.', Included:'Part of the group, and wanted there.', 'Cared for':'Someone is looking out for you.',
+  Proud:'Pleased with something you did, or with who you are.', Confident:'Trusting that you can handle it.', Capable:'You have what it takes for this.', Respected:'Others take you seriously.', Accomplished:'You finished something that mattered.',
+  Happy:'Things feel good and light.', Cheerful:'Bright and easy to please.', Playful:'In the mood for fun and mischief.', Delighted:'Pleasantly surprised by something lovely.', Amused:'Something struck you as funny.',
+  Excited:'Energy rising for something good ahead.', Eager:'Can’t wait to get started.', Inspired:'An idea has lit you up.', Energized:'Full of fuel and ready to move.', Hopeful:'Believing something good can happen.',
+  Adored:'Deeply loved and delighted in.', Cherished:'Held as precious by someone.', 'In love':'Swept up in someone.', Moved:'Touched so deeply it almost brings tears.', Seen:'Understood for who you really are.',
+  Joyful:'Happiness that fills you all the way up.', Ecstatic:'Joy so strong it’s hard to contain.', Elated:'Lifted high by great news.', Euphoric:'Floating on a wave of bliss.', Blissful:'Perfectly, peacefully happy.',
+  Powerful:'Strong and able to make things happen.', Triumphant:'You won through after a struggle.', Unstoppable:'Nothing could slow you down right now.', Fearless:'No fear standing in your way.', Free:'Nothing holding you back.',
+};
+/* every core feeling has its own colour: deep at the top of the screen, bright at the bottom */
+const CORE_C = {
+  Despair:['#1B2470','#4660D8'], Ashamed:['#7A1857','#D2439A'], Terrified:['#4A1390','#A548E6'], Furious:['#8C0C10','#F03A2C'],
+  Sad:['#173C8E','#4A86E6'], Anxious:['#56249C','#A866EA'], Angry:['#9A1C0C','#F4562C'],
+  Tired:['#41358C','#8A7CDA'], Down:['#1F5290','#559CDC'], Uneasy:['#A64C06','#F2942A'],
+  Numb:['#1F6670','#52B2BE'], Bored:['#75700E','#C2BA36'], Unsure:['#62469E','#A88AE4'],
+  Peaceful:['#17669E','#4FB2EC'], Steady:['#38761A','#7AC440'], Curious:['#0A7C70','#28CCB6'],
+  Loved:['#A61A5A','#F2609A'], Proud:['#5626A6','#A66AF2'], Happy:['#B07400','#F4B41E'], Excited:['#B8420A','#FF8A2A'],
+  Adored:['#A01678','#F45CC2'], Joyful:['#0A8646','#3CD878'], Powerful:['#6610B0','#C24CFF'],
+};
 const hRange = lv => { const k = Object.keys(HPOS[lv]).map(Number); return [Math.min(...k), Math.max(...k)]; };
 const coreAt = (lv, h) => HPOS[lv][Math.round(h)] || '';
 const hOf = (lv, core) => { for(const k in HPOS[lv]) if(HPOS[lv][k] === core) return +k; return 0; };
@@ -1166,9 +1218,15 @@ const WI = {'1':0, '2':1, '-1':2, '-2':3}, WV = [1, 2, -1, -2];
 const wordsOf = (lv, core) => (WHEEL[lv].find(c => c[0] === core) || [0, []])[1];
 const wordAt = (lv, h, w) => { const c = coreAt(lv, h), i = WI[Math.round(w)]; return c && i != null ? wordsOf(lv, c)[i] || '' : ''; };
 const wOf = (lv, core, word) => WV[wordsOf(lv, core).indexOf(word)] || 0;
-const shade = (rgb, e) => { if(!e) return rgb; const A = toRGB(rgb), B = e > 0 ? [255, 255, 255] : [14, 10, 44], k = Math.min(1, Math.abs(e))*(e > 0 ? .2 : .3); return `rgb(${A.map((x, i) => Math.round(x + (B[i] - x)*k)).join(',')})`; };
-const fineColors = (g, h, w) => tint2(g, h/2).map(c => shade(c, h ? w/2 : 0));
-const logColors = l => fineColors(LV[l.v].c, hOf(l.v, l.core), wOf(l.v, l.core, l.word));
+const toHSL = c => { const [r, g, b] = toRGB(c).map(n => n/255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, l = (mx + mn)/2; let h = 0; if(d) h = mx === r ? ((g - b)/d + 6) % 6 : mx === g ? (b - r)/d + 2 : (r - g)/d + 4; return [h*60, d ? d/(1 - Math.abs(2*l - 1)) : 0, l]; };
+const fromHSL = (h, sa, l) => { const c = (1 - Math.abs(2*l - 1))*sa, x = c*(1 - Math.abs((h/60) % 2 - 1)), m = l - c/2, q = [[c,x,0],[x,c,0],[0,c,x],[0,x,c],[x,0,c],[c,0,x]][Math.floor(h/60) % 6]; return `rgb(${q.map(v => Math.round((v + m)*255)).join(',')})`; };
+/* lighter or deeper without washing the colour out */
+const shade = (rgb, e) => { if(!e) return rgb; const [h, sa, l] = toHSL(rgb); return fromHSL(h, Math.min(1, sa*(1 + .08*Math.abs(e))), Math.max(.13, Math.min(.62, l*(1 + .34*e)))); };
+function feelColors(lv, h, w, base){
+  const A = Math.floor(h), f = h - A, cA = CORE_C[HPOS[lv][A]] || base, cB = CORE_C[HPOS[lv][A + 1]] || cA;
+  return [0, 1].map(i => shade(mixRGB(cA[i], cB[i], f), w/2*.75));
+}
+const logColors = l => l.core && CORE_C[l.core] ? CORE_C[l.core].map(c => shade(c, wOf(l.v, l.core, l.word)/2*.75)) : LV[l.v].c;
 function colorsAt(v){ const p = Math.max(0, Math.min(600, v))/100, i = Math.min(5, Math.floor(p)), t = p - i; return [mix(LV[i].c[0], LV[i+1].c[0], t), mix(LV[i].c[1], LV[i+1].c[1], t)]; }
 const PIN = 'M8 1.5a4.6 4.6 0 0 0-4.6 4.6C3.4 9.6 8 14.5 8 14.5s4.6-4.9 4.6-8.4A4.6 4.6 0 0 0 8 1.5zm0 6.3a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z';
 
@@ -1247,7 +1305,7 @@ store.logs.forEach(l => { if(l.ex && l.en == null){ const m = dm(l.t), body = /r
 store.places.forEach(p => { if(p.ex && p.lat == null && EX_GEO[p.id]){ p.lat = EX_GEO[p.id][0]; p.lng = EX_GEO[p.id][1]; } });
 
 /* the feeling being captured right now */
-const D = {v:300, h:0, w:0, e:2, touched:false, core:'', word:'', note:'', place:'', geo:null, geoTried:false};
+const D = {v:300, h:0, w:0, c:false, e:2, touched:false, core:'', word:'', note:'', place:'', geo:null, geoTried:false};
 (function(){ const last = store.logs.filter(l => !l.ex).sort((a,b) => b.t - a.t)[0]; if(last && realPlace(last.place)) D.place = last.place; })();
 const ui = {day:TODAY(), scope:'day', drag:false, mapScope:'day', noticed:null, adjust:null, spotEdit:null};
 const app = $('app');
@@ -1305,7 +1363,7 @@ function drawFace(ts){
   const t = (D.v - 300)/300, neg = Math.max(0, -t), posi = Math.max(0, t), ph = ts/1700, L = D.v/100;
   const w = i => Math.max(0, 1 - Math.abs(L - i));     /* how much of each state's own little animation is showing */
   /* the fine-tuned feeling: blended between the two nearest stops on the sideways axis, and faded out while the mood itself is changing */
-  const lvN = Math.round(L), lw = Math.max(0, 1 - Math.abs(L - lvN)*2.5), hA = Math.floor(D.h), hf = D.h - hA, wA = Math.floor(D.w), wf = D.w - wA;
+  const lvN = Math.round(L), lw = D.c ? Math.max(0, 1 - Math.abs(L - lvN)*2.5) : 0, hA = Math.floor(D.h), hf = D.h - hA, wA = Math.floor(D.w), wf = D.w - wA;
   const fx = (h, w) => { const c = HPOS[lvN][h]; return c ? fxOf(wordAt(lvN, h, w) || c) : NOFX; };
   const q4 = [[fx(hA, wA), (1 - hf)*(1 - wf)], [fx(hA + 1, wA), hf*(1 - wf)], [fx(hA, wA + 1), (1 - hf)*wf], [fx(hA + 1, wA + 1), hf*wf]];
   const F = k => { let v = 0; for(const [f, a] of q4) v += a*(f[k] || 0); return lw*v; }, cl = x => Math.max(0, Math.min(1, x));
@@ -1386,22 +1444,23 @@ function faceLoop(ts){ if($('sheet').hidden && !document.hidden){ if(ui.en) draw
 let Gc = null;   /* where a feeling captured now would land on the curve */
 function paint(){
   const lv = lvOf(D.v), [g1,g2] = colorsAt(D.v);
-  { let f = fineColors([g1, g2], D.h, D.w); if(ui.en) f = f.map(c => shade(c, (D.e - 2)/2*.85)); app.style.setProperty('--g1', f[0]); app.style.setProperty('--g2', f[1]); }
+  { let f = D.c ? feelColors(lv, D.h, D.w, [g1, g2]) : [g1, g2]; if(ui.en) f = f.map(c => shade(c, (D.e - 2)/2*.85)); app.style.setProperty('--g1', f[0]); app.style.setProperty('--g2', f[1]); }
   const ink = inkAt(D.v); for(const k of ['fg','inv','bo','ftf']) app.style.setProperty('--' + k, ink[k]);
   $('mark').style.top = ((600 - D.v)/600*100).toFixed(2) + '%';
-  const core = coreAt(lv, D.h), wd = wordAt(lv, D.h, D.w), nm = ui.en ? EN[Math.max(0, Math.min(4, Math.round(D.e)))] : (wd || core || LV[lv].name).toLowerCase(); if($('word').textContent !== nm) $('word').textContent = nm;
+  const core = D.c ? coreAt(lv, D.h) : '', wd = D.c ? wordAt(lv, D.h, D.w) : '', nm = ui.en ? EN[Math.max(0, Math.min(4, Math.round(D.e)))] : (wd || core || LV[lv].name).toLowerCase(); if($('word').textContent !== nm) $('word').textContent = nm;
   if(!ui.noticed){ const sub = ui.en ? 'your energy' : (core ? LV[lv].name + (wd ? ' › ' + core : '') : '').toLowerCase(); if($('detail').textContent !== sub) $('detail').textContent = sub; }
+  { const df = DEF[wd || core] || ''; if($('defn').textContent !== df) $('defn').textContent = df; }
   /* the up/down scale of the fine-tuning pad: the core feeling in the middle, two exact words above and two below */
   { app.classList.toggle('cored', !!core); $('wMark').style.top = ((2 - Math.max(-2, Math.min(2, D.w)))/4*100).toFixed(1) + '%';
     const wr = Math.round(D.w), wn = k => !core || k < -2 || k > 2 ? '' : k === 0 ? core : wordsOf(lv, core)[WI[k]], u = wn(wr + 1), d = wn(wr - 1);
     if($('wU').textContent !== u) $('wU').textContent = u; if($('wD').textContent !== d) $('wD').textContent = d; }
   const t = $('temp'); t.setAttribute('aria-valuenow', lv); t.setAttribute('aria-valuetext', core ? `${core}, ${LV[lv].name}` : LV[lv].name);
   /* the sideways scale: one tick per feeling, the plain mood in the middle, and the neighbours named at either end */
-  { const [a, b] = hRange(lv), line = $('hsLine'), hr = Math.round(D.h), nameAt = x => x < a || x > b ? '' : x === 0 ? LV[lv].name : HPOS[lv][x];
+  { const [a, b] = hRange(lv), line = $('hsLine'), hr = Math.round(D.h), nameAt = x => x < a || x > b ? '' : HPOS[lv][x];
     if(line.dataset.lv !== String(lv)){ line.dataset.lv = lv; line.style.setProperty('--n', b - a); line.innerHTML = Array.from({length:b - a + 1}, (_, i) => `<i class="${a + i === 0 ? 'mid' : ''}"></i>`).join('') + '<b id="hMark"></b>'; }
     $('hMark').style.left = ((Math.max(a, Math.min(b, D.h)) - a)/(b - a)*100).toFixed(1) + '%';
     const l = nameAt(hr - 1), r = nameAt(hr + 1); if($('hL').textContent !== l) $('hL').textContent = l; if($('hR').textContent !== r) $('hR').textContent = r; }
-  $('hint').style.opacity = (ui.fine || ui.en ? ui.fineT : D.touched) ? 0 : .8;
+  $('hint').style.opacity = ui.hint && !(ui.fine || ui.en ? ui.fineT : D.touched) ? .8 : 0;
   $('actions').classList.toggle('show', !!ui.noticed && !ui.drag);
   const g = $('ghost'), gl = $('ghostL');
   if(g){ const on = D.touched && Gc && !ui.noticed; g.style.display = on ? '' : 'none'; if(gl) gl.style.display = on && Gc.last ? '' : 'none';
@@ -1412,7 +1471,7 @@ const noticedRec = () => ui.noticed ? logById(ui.noticed) : null;
 function unNotice(){ notifOn(false); if(ui.noticed){ ui.adjust = ui.noticed; ui.noticed = null; paintDraft(); } }
 function paintDraft(){
   const R = noticedRec(); if(ui.noticed && !R) ui.noticed = null;
-  if(R && !drag && R.v === lvOf(D.v)){ D.h = hOf(R.v, R.core); D.w = wOf(R.v, R.core, R.word); }   /* a feeling picked in the list shows on the blob too */
+  if(R && !drag && R.v === lvOf(D.v)){ D.h = hOf(R.v, R.core); D.w = wOf(R.v, R.core, R.word); D.c = !!R.core; }   /* a feeling picked in the list shows on the blob too */
   $('actions').classList.toggle('noticed', !!R); app.classList.toggle('noticed', !!R);
   const bits = []; if(R){ if(R.core) bits.push((R.word ? LV[R.v].name + ' › ' + R.core : LV[R.v].name).toLowerCase()); if(R.cause) bits.push(czOf(R.cause).name.toLowerCase()); if(R.note) bits.push('“' + noteLine(R.note) + '”'); }
   $('detail').textContent = bits.join('  ·  ');
@@ -1467,7 +1526,7 @@ function noteFx(){
 }
 function ending(){
   const R = noticedRec(); if(!R) return;
-  ui.noticed = null; ui.adjust = null; D.touched = false; D.h = 0; D.w = 0; setFine(false); setEn(false); paintDraft(); paint();
+  ui.noticed = null; ui.adjust = null; D.touched = false; D.h = 0; D.w = 0; D.c = false; setFine(false); setEn(false); paintDraft(); paint();
   const st = checkState(), el = $('noted');
   endRec = R; endPop = st.done <= 4 ? st.done - 1 : -1;
   $('ndWord').innerHTML = [...'Noted!'].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('') + '<span class="sp" aria-hidden="true">✨</span>';
@@ -1479,7 +1538,7 @@ function ending(){
 function endDone(){
   const el = $('noted'); clearTimeout(endT); if(el.hidden || el.classList.contains('bye')) return;
   el.classList.add('bye');
-  setTimeout(() => { el.hidden = true; el.classList.remove('go', 'bye'); cancelAnimationFrame(fxRaf); drawChecks(endPop); if(endRec) notify(endRec);
+  setTimeout(() => { el.hidden = true; showHint(); paint(); el.classList.remove('go', 'bye'); cancelAnimationFrame(fxRaf); drawChecks(endPop); if(endRec) notify(endRec);
     if(!dashOpen && !reduced()){ const tb = $('dashTab'); tb.classList.remove('bump'); void tb.offsetWidth; tb.classList.add('bump'); } }, reduced() ? 0 : 520);
 }
 function notifOn(on){ $('notif').classList.toggle('show', on); app.classList.toggle('notifOn', on); }
@@ -1497,23 +1556,26 @@ const facePop = () => { if(!reduced()) document.querySelector('.facewrap').anima
 /* step two: the fine-tuning pad. Sideways is the core feeling, up and down its exact word. */
 function setFine(on){
   on = !!on; if(!!ui.fine === on) return; ui.fine = on; ui.fineT = false; app.classList.toggle('fine', on);
-  if(on) facePop();
+  if(on){ D.c = true; facePop(); showHint(); }
   paint();
 }
 /* step three: energy. The blob steps aside for a battery, and up/down fills it. */
 function setEn(on){
   on = !!on; if(!!ui.en === on) return; ui.en = on; ui.fineT = false; app.classList.toggle('energy', on);
-  if(on){ facePop(); drawBatt(performance.now()); }
+  if(on){ facePop(); drawBatt(performance.now()); showHint(); }
   paint();
 }
+/* the arrows that show which way to swipe leave after two seconds */
+let hintT = null;
+function showHint(){ ui.hint = true; clearTimeout(hintT); hintT = setTimeout(() => { ui.hint = false; paint(); }, 2000); }
 const lastEn = () => { const l = store.logs.filter(x => !x.ex && x.en != null).sort((a, b) => b.t - a.t)[0]; return l ? l.en : 2; };
 /* opens the pad again on a check-in that is still showing */
-function reopen(){ if(!ui.noticed) return; const R = noticedRec(); unNotice(); if(R){ D.v = R.v*100; D.h = hOf(R.v, R.core); D.w = wOf(R.v, R.core, R.word); D.e = R.en != null ? R.en : 2; setFine(true); } }
+function reopen(){ if(!ui.noticed) return; const R = noticedRec(); unNotice(); if(R){ D.v = R.v*100; D.h = hOf(R.v, R.core); D.w = wOf(R.v, R.core, R.word); D.e = R.en != null ? R.en : 2; D.c = true; setFine(true); } }
 /* glides to the nearest mood, and on the pad to the nearest feeling and word */
 function settle(to, then, hTo, wTo){
   cancelAnimationFrame(anim);
   to = Math.max(0, Math.min(600, Math.round(to/100)*100)); goal = to;
-  const [ha, hb] = hRange(to/100), hFrom = D.h, wFrom = D.w, hEnd = ui.fine ? Math.max(ha, Math.min(hb, Math.round(hTo != null ? hTo : D.h))) : 0, wEnd = hEnd ? Math.max(-2, Math.min(2, Math.round(wTo != null ? wTo : D.w))) : 0;
+  const [ha, hb] = hRange(to/100), hFrom = D.h, wFrom = D.w, hEnd = ui.fine ? Math.max(ha, Math.min(hb, Math.round(hTo != null ? hTo : D.h))) : 0, wEnd = ui.fine ? Math.max(-2, Math.min(2, Math.round(wTo != null ? wTo : D.w))) : 0;
   hGoal = hEnd; wGoal = wEnd;
   const done = () => { goal = hGoal = wGoal = null; paintDraft(); paint(); if(then) then(); };
   if(reduced()){ D.v = to; D.h = hEnd; D.w = wEnd; done(); return; }
@@ -1533,7 +1595,7 @@ function settleE(to, then){
 let keyT = null;
 function commit(){
   clearTimeout(keyT); if(drag || ui.drag || ui.noticed) return;
-  const lv = lvOf(D.v), core = coreAt(lv, D.h), word = wordAt(lv, D.h, D.w), en = Math.max(0, Math.min(4, Math.round(D.e))), A = ui.adjust ? logById(ui.adjust) : null; ui.adjust = null;
+  const lv = lvOf(D.v), core = D.c ? coreAt(lv, D.h) : '', word = D.c ? wordAt(lv, D.h, D.w) : '', en = Math.max(0, Math.min(4, Math.round(D.e))), A = ui.adjust ? logById(ui.adjust) : null; ui.adjust = null;
   setFine(false); setEn(false);
   if(A && Date.now() - A.t < 180000){
     if(A.v !== lv){ A.v = lv; if(A.mark && !canMark(A, A.mark)) delete A.mark; }
@@ -1541,11 +1603,11 @@ function commit(){
     ui.day = TODAY(); ui.noticed = A.id; paintDraft(); renderChart(); return; }
   realize();
 }
-const toFine = () => { if(!ui.noticed && !drag) setFine(true); };
+const toFine = () => { if(!ui.noticed && !drag){ if(!ui.adjust){ D.h = 0; D.w = 0; } setFine(true); } };
 const toEn = () => { if(ui.noticed || drag) return; if(!ui.adjust) D.e = lastEn(); app.classList.remove('fine'); ui.fine = false; setEn(true); };
 const temp = $('temp');
 $('backBtn').addEventListener('pointerdown', e => e.stopPropagation());
-$('backBtn').addEventListener('click', () => { cancelAnimationFrame(anim); D.h = 0; D.w = 0; setEn(false); setFine(false); paint(); temp.focus({preventScroll:true}); });
+$('backBtn').addEventListener('click', () => { cancelAnimationFrame(anim); D.h = 0; D.w = 0; D.c = false; setEn(false); setFine(false); showHint(); paint(); temp.focus({preventScroll:true}); });
 temp.addEventListener('pointerdown', e => { cancelAnimationFrame(anim); goal = hGoal = wGoal = eGoal = null; clearTimeout(keyT); drag = {x:e.clientX, y:e.clientY, v:D.v, h:D.h, w:D.w, e:D.e, moved:false}; try{ temp.setPointerCapture(e.pointerId); }catch(_){} });
 temp.addEventListener('pointermove', e => {
   if(!drag) return; const x = e.clientX, y = e.clientY;
@@ -1728,7 +1790,7 @@ const dist = (a,b) => { const k = Math.cos(a.lat*Math.PI/180), dx = (a.lng-b.lng
 function realize(){
   if(ui.noticed) return;
   const lv = lvOf(D.v);
-  const rec = {id:'l' + Date.now().toString(36) + Math.random().toString(36).slice(2,5), t:Date.now(), v:lv, core:coreAt(lv, D.h), word:wordAt(lv, D.h, D.w), en:Math.max(0, Math.min(4, Math.round(D.e))), note:'', place:'', geo:null, af:store.logs.filter(l => !l.ex).length % AFFIRM.length};
+  const rec = {id:'l' + Date.now().toString(36) + Math.random().toString(36).slice(2,5), t:Date.now(), v:lv, core:D.c ? coreAt(lv, D.h) : '', word:D.c ? wordAt(lv, D.h, D.w) : '', en:Math.max(0, Math.min(4, Math.round(D.e))), note:'', place:'', geo:null, af:store.logs.filter(l => !l.ex).length % AFFIRM.length};
   store.logs.push(rec); save();
   notifOn(false);
   /* the place is added by itself when the device shares its location: a named spot within 200 m is recognised */
@@ -1759,7 +1821,7 @@ const tv = T => T === D ? lvOf(D.v) : T.v;
 const mine = () => { if(SH && SH.isLog) delete SH.T.ex; };
 function openSheet(kind, T, back, flow){
   hideTip(); clearTimeout(chatTimer); SH = {kind, T, back, flow, isLog: !!T && T !== D};
-  const sh = $('sheet'), lv = T ? tv(T) : 3, g = kind === 'marks' ? LV[ui.mkTab === 'skull' ? 1 : 5].c : T === D ? fineColors(colorsAt(D.v), D.h, D.w) : T && T.id ? logColors(T) : LV[lv].c;
+  const sh = $('sheet'), lv = T ? tv(T) : 3, g = kind === 'marks' ? LV[ui.mkTab === 'skull' ? 1 : 5].c : T === D ? (D.c ? feelColors(lvOf(D.v), D.h, D.w, colorsAt(D.v)) : colorsAt(D.v)) : T && T.id ? logColors(T) : LV[lv].c;
   const X = `<button type="button" class="x" data-a="close" aria-label="${back ? 'Back' : 'Close'}"><svg width="16" height="16" viewBox="0 0 16 16">${back ? '<path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' : '<path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg></button>`;
   const shInk = inkAt(T === D ? D.v : lv*100);
   let body, actions = '';
@@ -1819,7 +1881,7 @@ function closeSheet(){
 function drawWords(){
   const T = SH.T, lv = tv(T), sel = WHEEL[lv].find(([c]) => c === T.core), el = $('shWords'), br = $('shBranch');
   el.classList.toggle('has', !!T.word); $('shClear').hidden = !T.core;
-  el.innerHTML = sel ? sel[1].map((w,i) => `<button type="button" class="fc${T.word === w ? ' on' : ''}" data-word="${esc(w)}" style="--i:${i}" aria-pressed="${T.word === w}">${miniFace(w, lv, i + 3)}<span>${esc(w.toLowerCase())}</span></button>`).join('') + `<button type="button" class="justcore" data-a="accept">just ${esc(T.core.toLowerCase())}, that’s it</button>`
+  el.innerHTML = sel ? sel[1].map((w,i) => `<button type="button" class="fc${T.word === w ? ' on' : ''}" data-word="${esc(w)}" title="${esc(DEF[w] || '')}" style="--i:${i}" aria-pressed="${T.word === w}">${miniFace(w, lv, i + 3)}<span>${esc(w.toLowerCase())}</span></button>`).join('') + `<button type="button" class="justcore" data-a="accept">just ${esc(T.core.toLowerCase())}, that’s it</button>`
     : `<p class="words-hint">its closer feelings will branch out here.</p>`;
   const on = sel && $('shCores').querySelector('.fc.on');
   if(on){ const b = br.getBoundingClientRect(), r = on.getBoundingClientRect(), W = b.width || 340, H = b.height || 44, cx = (r.left + r.width/2 - b.left).toFixed(1);
@@ -1829,7 +1891,7 @@ function drawWords(){
 function drawWheel(){
   const T = SH.T, lv = tv(T), el = $('shCores');
   el.classList.toggle('has', !!T.core);
-  el.innerHTML = WHEEL[lv].map(([c], i) => `<button type="button" class="fc${T.core === c ? ' on' : ''}" data-core="${esc(c)}" style="--i:${i}" aria-pressed="${T.core === c}">${miniFace(c, lv, i)}<span>${esc(c.toLowerCase())}</span></button>`).join('');
+  el.innerHTML = WHEEL[lv].map(([c], i) => `<button type="button" class="fc${T.core === c ? ' on' : ''}" data-core="${esc(c)}" title="${esc(DEF[c] || '')}" style="--i:${i}" aria-pressed="${T.core === c}">${miniFace(c, lv, i)}<span>${esc(c.toLowerCase())}</span></button>`).join('');
   drawWords();
 }
 function popFace(el){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); setTimeout(() => el.classList.remove('pop'), 520); }
@@ -2041,7 +2103,7 @@ function buildWrap(k, keepI){
     T.sort((x,y) => x.i - y.i);
     let viz = `<div class="wr-duo">${face(aR, tOf(L[0]))}</div>`;
     if(L.length > 1){ const Wd = 320, Hh = 176, t0 = dm(L[0].t), sp = Math.max(60, dm(L[L.length-1].t) - t0), even = dm(L[L.length-1].t) - t0 < 30, X = (l, i) => 30 + (even ? i/(L.length - 1) : (dm(l.t) - t0)/sp)*(Wd - 60), Y = v => 44 + (6 - v)/6*(Hh - 88);
-      const P = L.map((l, i) => [X(l, i), Y(l.v)]), d = pathOf(spline(P, 30, Hh - 26));
+      const P0 = L.map((l, i) => [X(l, i), Y(l.v)]), sy = soften(P0, 20), P = P0.map((q, i) => [q[0], sy[i]]), d = pathOf(spline(P, 30, Hh - 26));   /* softened a little so the line flows */
       const pts = L.map((l,i) => tinyFace('done', l.v, i).replace('<svg ', `<svg x="${(P[i][0]-13).toFixed(1)}" y="${(P[i][1]-13).toFixed(1)}" width="26" height="26" class="wr-pt" style="--d:${(0.5 + 1.5*(P[i][0]-30)/(Wd-60)).toFixed(2)}s" `) + (l.mark ? `<path class="wr-mk" fill-rule="evenodd" transform="translate(${(P[i][0] - 7.2).toFixed(1)} ${(P[i][1] - 30).toFixed(1)}) scale(.6)" d="${MK[l.mark]}"/>` : '')).join('');
       const segs = T.map(j => { const A = P[j.i-1], B = P[j.i]; return `<path class="wr-tseg" d="M${A[0].toFixed(1)} ${A[1].toFixed(1)}L${B[0].toFixed(1)} ${B[1].toFixed(1)}"/><text class="wr-brt" x="${((A[0] + B[0])/2 + 14).toFixed(1)}" y="${((A[1] + B[1])/2 + 4).toFixed(1)}" text-anchor="start">${j.d > 0 ? '↑' : '↓'}${Math.abs(j.d)}</text>`; }).join('');
       viz = `<div class="wr-curve"><svg viewBox="0 0 ${Wd} ${Hh}" role="img" aria-label="The day's feelings as a line, with its sharpest turns marked"><line class="wr-mid" x1="18" x2="${Wd-18}" y1="${Y(3)}" y2="${Y(3)}"/>${segs}<path class="wr-line" pathLength="1" d="${d}"/>${pts}<text x="${P[0][0].toFixed(1)}" y="${Hh-6}" text-anchor="middle">${tOf(L[0])}</text><text x="${P[P.length-1][0].toFixed(1)}" y="${Hh-6}" text-anchor="middle">${tOf(L[L.length-1])}</text></svg></div>`; }
@@ -2055,12 +2117,12 @@ function buildWrap(k, keepI){
     const ok = src.length >= 2, n = src.length, cnt = x => src.filter(l => l.when === x).length, pp = cnt('past'), pn = cnt('now'), pf = cnt('future'), pct = x => Math.round(x/Math.max(1, n)*100);
     const Wd = 320, Hh = 168, LY = {future:30, now:84, past:138};
     let viz = LOCK;
-    if(ok){ const t0 = src[0].t, sp = Math.max(1, src[n-1].t - t0), X = (l, i) => 78 + (wide || sp < 1800000 ? i/(n - 1) : (l.t - t0)/sp)*(Wd - 104), P = src.map((l, i) => [X(l, i), LY[l.when]]);
+    if(ok){ const t0 = src[0].t, sp = Math.max(1, src[n-1].t - t0), X = (l, i) => 78 + (wide || sp < 1800000 ? i/(n - 1) : (l.t - t0)/sp)*(Wd - 104), P0 = src.map((l, i) => [X(l, i), LY[l.when]]), sy = soften(P0, 24), P = P0.map((q, i) => [q[0], sy[i]]);
       viz = `<div class="wr-curve"><svg viewBox="0 0 ${Wd} ${Hh}" role="img" aria-label="${pp} moments in the past, ${pn} present, ${pf} in the future">${['future','now','past'].map(x => `<line class="wr-mid" x1="70" x2="${Wd-14}" y1="${LY[x]}" y2="${LY[x]}"/><svg x="8" y="${LY[x]-11}" width="22" height="22" viewBox="0 0 64 64" class="wr-wic">${WHENS.find(w => w.k === x).ic}</svg><text class="wr-lane${x === 'now' ? ' on' : ''}" x="34" y="${LY[x]+4}">${x === 'now' ? 'here' : x}</text>`).join('')}<path class="wr-line" pathLength="1" d="${pathOf(spline(P, 18, Hh - 18))}"/>${src.map((l,i) => tinyFace('done', l.v, i).replace('<svg ', `<svg x="${(P[i][0]-12).toFixed(1)}" y="${(P[i][1]-12).toFixed(1)}" width="24" height="24" class="wr-pt" style="--d:${(0.5 + 1.4*i/n).toFixed(2)}s" `)).join('')}</svg></div>
         <div class="wr-meter" role="img" aria-label="${pct(pp)}% past, ${pct(pn)}% present, ${pct(pf)}% future"><i style="--w:${pp/n}"></i><i class="on" style="--w:${pn/n}"></i><i style="--w:${pf/n}"></i></div><p class="wr-mlab"><span>past ${pct(pp)}%</span><b>present ${pct(pn)}%</b><span>future ${pct(pf)}%</span></p>`; }
     const mx = Math.max(pp, pn, pf), tie = [pp, pn, pf].filter(x => x === mx).length > 1;
     const here = src.filter(l => l.when === 'now'), away = src.filter(l => l.when !== 'now'), cmp = here.length >= 2 && away.length >= 2 && Math.abs(avgV(here) - avgV(away)) >= .7 ? (avgV(here) > avgV(away) ? ' You felt better when you were here.' : ' You felt better when your mind was elsewhere.') : '';
-    cards.push({id:'presence', lv:ok ? cl(avgV(src)) : 3, html:`<p class="wr-k">presence meter${wide && ok ? ' · this week' : ''}</p><h3 class="wr-h small">${!ok ? 'Where does your mind live?' : tie ? 'Split between then, now and next' : mx === pn ? `You were here ${pct(pn)}% of the time` : mx === pf ? 'Your mind ran ahead of you' : 'Your mind kept looking back'}</h3>${viz}<p class="wr-p">${!ok ? 'Pick Time as the cause on two check-ins, slide to past, present or future, and the meter fills.' : `${n} moments${wide ? ' this week' : ''} had time behind them.${cmp}`}</p>${exNote(ok && src.some(l => l.ex))}`}); }
+    cards.push({id:'presence', lv:ok ? cl(avgV(src)) : 3, html:`<p class="wr-k">presence meter${wide && ok ? ' · this week' : ''}</p><h3 class="wr-h small">${!ok ? 'Where does your mind live?' : tie ? `You moved between past, present and future ${wide ? 'this week' : esc(dayWord)}` : `You were mostly in the ${mx === pn ? 'present' : mx === pf ? 'future' : 'past'} ${wide ? 'this week' : esc(dayWord)}`}</h3>${viz}<p class="wr-p">${!ok ? 'Pick Time as the cause on two check-ins, slide to past, present or future, and the meter fills.' : `${n} moments${wide ? ' this week' : ''} had time behind them.${cmp}`}</p>${exNote(ok && src.some(l => l.ex))}`}); }
 
   /* 3. a playful forecast for tomorrow, from how the same parts of the day usually go */
   { const tmr = addDays(k, 1), wd = parseKey(tmr).getDay(), wdName = parseKey(tmr).toLocaleDateString(undefined, {weekday:'long'}), pool = [];
@@ -2090,13 +2152,18 @@ function buildWrap(k, keepI){
   return {k, i:Math.min(keepI || 0, cards.length - 1), cards, q, isT, step};
 }
 function drawWrap(){
-  const c = WR.cards[WR.i], g = c.g || LV[c.lv].c, box = $('shBox');
-  box.style.setProperty('--g1', g[0]); box.style.setProperty('--g2', g[1]);
-  $('wr').innerHTML = `<div class="wr-top"><div class="wr-seg" role="img" aria-label="Card ${WR.i + 1} of ${WR.cards.length}">${WR.cards.map((_,i) => `<i class="${i <= WR.i ? 'on' : ''}"></i>`).join('')}</div><button type="button" class="x" data-a="close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="wr-card${WR.flip ? ' flip' : ''}" data-id="${c.id}">${c.html}</div><p class="wr-tap">${c.guess || c.id === 'carry' ? '' : 'tap to continue'}</p>`;
-  WR.flip = false;
+  const box = $('shBox');
+  $('wr').innerHTML = `<div class="wr-top"><div class="wr-seg" id="wrSeg" role="img"></div><button type="button" class="x" data-a="close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="wr-rail" id="wrRail" tabindex="0" aria-label="Your day in cards. Swipe or use the arrow keys.">${WR.cards.map((c, i) => `<section class="wr-card" data-id="${c.id}" data-i="${i}" aria-label="Card ${i + 1} of ${WR.cards.length}">${c.html}</section>`).join('')}</div>`;
+  const rail = $('wrRail'), kids = [...rail.children], left = i => kids[i].offsetLeft - (rail.clientWidth - kids[i].offsetWidth)/2;
+  const at = i => { WR.i = i; const c = WR.cards[i], g = c.g || LV[c.lv].c; box.style.setProperty('--g1', g[0]); box.style.setProperty('--g2', g[1]);
+    kids.forEach((k, j) => { k.classList.toggle('cur', j === i); if(j === i) k.classList.add('in'); });
+    const sg = $('wrSeg'); sg.innerHTML = WR.cards.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join(''); sg.setAttribute('aria-label', `Card ${i + 1} of ${WR.cards.length}`);
+    if(c.id === 'carry' && !(store.seen || {})[WR.k]){ store.seen = store.seen || {}; store.seen[WR.k] = 1; if(WR.isT && !store.carryOff) store.carry = {from:WR.k, text:WR.q}; save(); } };
+  rail.scrollLeft = left(WR.i); at(WR.i); rail.focus({preventScroll:true});
+  rail.addEventListener('scroll', () => { const mid = rail.scrollLeft + rail.clientWidth/2; let best = 0, bd = 1e9; kids.forEach((k, j) => { const d = Math.abs(k.offsetLeft + k.offsetWidth/2 - mid); if(d < bd){ bd = d; best = j; } }); if(best !== WR.i) at(best); }, {passive:true});
+  WR.to = i => { rail.scrollTo({left:left(i), behavior:reduced() ? 'auto' : 'smooth'}); if(reduced()) at(i); };
 }
-function wrapGo(d){ if(!WR) return; const n = WR.i + d; if(n < 0 || n >= WR.cards.length || (d > 0 && WR.cards[WR.i].guess)) return; WR.i = n;
-  if(WR.cards[n].id === 'carry'){ store.seen = store.seen || {}; store.seen[WR.k] = 1; if(WR.isT && !store.carryOff) store.carry = {from:WR.k, text:WR.q}; save(); } drawWrap(); }
+function wrapGo(d){ if(!WR || !WR.to) return; const n = WR.i + d; if(n < 0 || n >= WR.cards.length) return; WR.to(n); }
 function openWrap(k){ const w = buildWrap(k); if(!w){ toast('nothing logged that day yet'); return; } WR = w; openSheet('wrap', null); drawWrap(); }
 function drawPlaces(){
   const T = SH.T;
@@ -2156,8 +2223,8 @@ sheet.addEventListener('click', e => {
   if(SH.kind === 'wrap' && WR){
     const mp = e.target.closest('[data-markpick]'); if(mp && !mp.disabled){ const l = logById(mp.dataset.markpick); if(l && WR.step) setMark(l, WR.step); WR = buildWrap(WR.k, WR.i); drawWrap(); renderChart(); return; }
     const ms = e.target.closest('[data-markskip]'); if(ms){ wrSkip[WR.k + ms.dataset.markskip] = 1; WR = buildWrap(WR.k, WR.i); drawWrap(); return; }
-    const gb = e.target.closest('[data-guess]'); if(gb){ store.guess = store.guess || {}; store.guess[WR.k] = +gb.dataset.guess; save(); WR = buildWrap(WR.k, WR.i); WR.flip = true; drawWrap(); return; }
-    if(!e.target.closest('button, a, label, input')){ const r = $('shBox').getBoundingClientRect(); wrapGo(e.clientX < r.left + r.width*.28 ? -1 : 1); return; } }
+    const gb = e.target.closest('[data-guess]'); if(gb){ store.guess = store.guess || {}; store.guess[WR.k] = +gb.dataset.guess; save(); WR = buildWrap(WR.k, WR.i); drawWrap(); return; }
+    const cd = e.target.closest('.wr-card'); if(cd && !e.target.closest('button, a, label, input') && +cd.dataset.i !== WR.i){ WR.to(+cd.dataset.i); return; } }
   const fc = e.target.closest('.fc'); if(fc){ pickFace(fc); return; }
   const me = e.target.closest('.msg.me'); if(me){ const n = chatNotes(SH.T); mine(); if(me.dataset.i === 'when') SH.T.when = ''; else { n.splice(+me.dataset.i, 1); SH.T.note = n.join('\n'); if(!n.length) SH.T.when = ''; } if(SH.isLog) save(); clearTimeout(chatTimer); drawChat(true); return; }
   const czb = e.target.closest('[data-cz]'); if(czb){ const i = CZ.findIndex(c => c.k === czb.dataset.cz); if(i === SH.czI) pickCause(czb.dataset.cz); else SH.czGo(i); return; }
@@ -2235,7 +2302,7 @@ let rs; window.addEventListener('resize', () => { clearTimeout(rs); rs = setTime
 setInterval(() => { if($('sheet').hidden) renderChart(); }, 60000);
 
 paintDraft(); renderChart(); drawFace(0);
-{ const sp = $('splash'), bye = () => { sp.classList.add('bye'); setTimeout(() => sp.remove(), 540); }, cy = store.carry && store.carry.from === addDays(TODAY(), -1) ? store.carry.text.replace(/^Tomorrow, /, 'Today, ') : '';
+{ const sp = $('splash'), bye = () => { if(sp.classList.contains('bye')) return; showHint(); paint(); sp.classList.add('bye'); setTimeout(() => sp.remove(), 540); }, cy = store.carry && store.carry.from === addDays(TODAY(), -1) ? store.carry.text.replace(/^Tomorrow, /, 'Today, ') : '';
   if(cy){ const n = document.createElement('small'); n.textContent = cy; sp.querySelector('.lg').appendChild(n); }
   sp.addEventListener('click', bye); setTimeout(bye, cy ? 4800 : reduced() ? 1400 : 3000); }
 if(store.dash) setDash(true, true);
