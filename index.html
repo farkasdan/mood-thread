@@ -893,6 +893,119 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 .mx .mxskip{align-self:center;border:0;background:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;padding:6px 10px}
 .app.fine .defn{opacity:.95!important;min-height:2.8em}
 @media (max-height:640px){.mx button{padding:7px 1px}.app.fine .facewrap{top:calc(24% + 20px)}.app.fine #face{width:13vh;height:13vh}.app.fine .word{font-size:27px}.app.fine .defn{font-size:12.5px}}
+/* ---- round two of the check-in ---- */
+.steps{grid-template-columns:repeat(5,38px)!important;gap:6px!important}
+.intro-ic svg{width:min(150px,38vw)!important;height:min(150px,38vw)!important}
+.ia-sand{transform-box:fill-box;transform-origin:50% 100%;animation:iaSand 2s ease-in forwards}
+.ia-pile{transform-box:fill-box;transform-origin:50% 100%;animation:iaPile 2s ease-out forwards}
+.ia-stream{stroke-dasharray:3 5;animation:iaStream .5s linear infinite}
+@keyframes iaSand{to{transform:scaleY(.45)}}@keyframes iaPile{from{transform:scaleY(.4)}}@keyframes iaStream{to{stroke-dashoffset:-8}}
+.ia-bob{animation:iaBob 1.6s ease-in-out infinite}
+@keyframes iaBob{50%{transform:translateY(-5px)}}
+.ia-orbit{transform-origin:0 0;animation:iaSpin 7s linear infinite}
+@keyframes iaSpin{to{transform:rotate(360deg)}}
+.ia-drop{animation:iaDrop .9s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes iaDrop{from{transform:translateY(-34px);opacity:0}}
+.ia-shadow{transform-box:fill-box;transform-origin:center;animation:iaShadow .9s ease backwards}
+@keyframes iaShadow{from{transform:scale(.3);opacity:0}}
+.ia-fill{transform-box:fill-box;transform-origin:50% 100%;animation:iaFill 1.8s cubic-bezier(.3,.8,.3,1) backwards}
+@keyframes iaFill{from{transform:scaleY(.08)}}
+.ia-tw{animation:lgTw 1.4s ease-in-out infinite}
+/* time: a pill with depth, the ball runs right over the end signs */
+.hpill{position:relative;padding:0!important;height:52px!important;border:1px solid rgba(255,255,255,.32)!important;background:linear-gradient(180deg,rgba(0,0,0,.26),rgba(0,0,0,.06) 55%,rgba(255,255,255,.1))!important;box-shadow:inset 0 5px 12px rgba(0,0,0,.32),inset 0 -2px 5px rgba(255,255,255,.16),0 1px 0 rgba(255,255,255,.28)}
+.hi{position:absolute!important;top:50%;margin-top:-14px;z-index:0;opacity:.9}
+#piL{left:11px}#piR{right:11px}
+.pscale .ptrack{position:absolute!important;left:25px;right:25px;top:0;bottom:0;margin:0!important;z-index:1}
+.pscale .ptrack::before{display:none}
+.pscale .ptrack b{width:40px!important;height:40px!important;margin:-20px 0 0 -20px!important;background:radial-gradient(circle at 38% 30%,#fff,#fff 40%,#E9ECEF)!important;box-shadow:0 5px 12px rgba(0,0,0,.3),inset 0 -2px 3px rgba(0,0,0,.08)!important}
+/* mood and energy: back to a fine line with a small dot */
+.vpill{border:0!important;background:none!important;padding:0!important;gap:8px!important}
+.vscale .vs-line{margin:6px 0!important}
+.vscale .vs-line::before{width:1.5px!important;margin-left:-.75px!important;background:rgba(255,255,255,.6)!important}
+.vscale .vs-line b{width:13px!important;height:13px!important;margin:-6.5px 0 0 -6.5px!important;box-shadow:0 0 0 4px rgba(255,255,255,.25)!important}
+.vi{width:24px!important;height:24px!important;opacity:.9}
+.vi svg{width:22px!important;height:22px!important}
+.facewrap{right:44px}
+.vscale{width:30px!important;right:10px!important}
+/* what caused it: six cards */
+.czs{display:none;position:absolute;left:14px;right:14px;top:56px;bottom:6px;flex-direction:column;gap:12px}
+.app.czstep .czs{display:flex}
+.app.czstep .facewrap,.app.czstep .vscale{opacity:0!important;pointer-events:none}
+.app.introOn .czs{opacity:0!important;pointer-events:none}
+.czs{transition:opacity .35s}
+.czs-k{margin:0;text-align:center;font-weight:300;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.9}
+.czg{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
+.czg button{display:grid;justify-items:center;align-content:center;gap:4px;min-height:0;border:1px solid rgba(255,255,255,.28);border-radius:24px;background:rgba(255,255,255,.12);color:#fff;font:inherit;cursor:pointer;padding:8px 6px;transition:transform .15s,background .2s}
+.czg button:active,.czg button.on{transform:scale(.96);background:rgba(255,255,255,.3)}
+.czg svg{width:min(76px,20vw,10vh);height:min(76px,20vw,10vh);overflow:visible}
+@media (max-height:700px){.czg small{display:none}.czg b{font-size:13.5px}.czg button{gap:2px;padding:4px}.czs{gap:8px}}
+.czg b{font-weight:600;font-size:15px;line-height:1.15;text-align:center}
+.czg small{font-weight:300;font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.czs .mxskip{border:0;background:none;color:#fff;font:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;padding:4px 10px;align-self:center;cursor:pointer}
+/* spot the feeling: faces instead of words */
+.mx{top:46%!important}
+.app.fine .actions,.app.czstep .actions{display:none}
+.mxg{flex:none;grid-template-columns:repeat(var(--n),var(--fs,60px))!important;grid-template-rows:repeat(5,var(--fs,60px))!important;gap:4px 10px!important;justify-content:center}
+.mx button{border:0!important;background:none!important;padding:1px!important;border-radius:16px!important;display:grid;place-items:center;min-height:0;color:#fff}
+.mx button svg{width:var(--fs,60px);height:var(--fs,60px);overflow:visible}
+.mx{justify-content:flex-end!important;padding-bottom:6px}
+.mx button.on{background:rgba(255,255,255,.26)!important;transform:scale(1.12)}
+.mx button.core svg{filter:drop-shadow(0 0 4px rgba(255,255,255,.35))}
+.mx .mxskip{flex:none;font-size:12px!important;padding:4px 10px!important}
+/* the feedback screen: just the emergency lifebelt and the tick */
+#palBtn,#noteBtn{display:none!important}
+.tune{display:flex!important;justify-content:center;align-items:flex-start;gap:30px}
+.helpt[hidden]{display:none!important}
+.helpt{display:grid!important;justify-items:center;gap:5px;width:auto!important;border:0!important;background:none!important;padding:0!important;font-size:11px!important;letter-spacing:.18em;text-transform:uppercase;font-weight:500!important}
+.helpt svg{width:58px!important;height:58px!important;margin:0!important;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));animation:lifeb 2.4s ease-in-out infinite}
+.helpt span{flex:none!important}
+.helpt::after{display:none}
+@keyframes lifeb{50%{transform:rotate(-12deg)}}
+/* well done: a new feeling spotted */
+.spotted{position:absolute;inset:0;z-index:31;display:grid;place-items:center;overflow:hidden;cursor:pointer;color:#fff;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.3),transparent 60%),linear-gradient(170deg,#1E1238,#3A1E66)}
+.spotted.go{animation:ndIn .3s ease backwards}
+.sp-rays{position:absolute;left:50%;top:42%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(rgba(255,214,102,.13) 0 8deg,transparent 8deg 16deg);animation:iaSpin 26s linear infinite;-webkit-mask:radial-gradient(circle,#000 10%,transparent 55%);mask:radial-gradient(circle,#000 10%,transparent 55%)}
+.spc{position:relative;display:grid;justify-items:center;gap:8px;text-align:center;padding:0 30px}
+.sp-k{margin:0;font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#FFD666}
+.sp-pin svg{width:min(170px,44vw);height:min(170px,44vw);overflow:visible}
+.spotted.go .sp-pin{animation:pinIn .9s cubic-bezier(.3,1.6,.45,1) backwards}
+@keyframes pinIn{0%{transform:scale(.2) rotate(-30deg);opacity:0}60%{transform:scale(1.12) rotate(6deg);opacity:1}}
+.spc h3{margin:6px 0 0;font-family:var(--font-mood);font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 0;font-size:clamp(34px,10vw,44px);text-transform:uppercase;line-height:1}
+.sp-p{margin:0;font-weight:300;font-size:16px;line-height:1.45;max-width:280px;text-wrap:balance;opacity:.92}
+.spotted.go .spc h3{animation:upIn .5s ease .35s backwards}.spotted.go .sp-p{animation:upIn .5s ease .55s backwards}
+/* the emotion collection: enamel pins on velvet */
+.sh.pinsh{background:radial-gradient(120% 60% at 50% 0%,rgba(255,255,255,.08),transparent 60%),linear-gradient(175deg,#1B1530,#2C2048)!important}
+.pins-h{margin:4px 0 0;text-align:center;font-family:var(--font-mood);font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 0;font-size:30px}
+.pins-n{margin:0;text-align:center;font-weight:300;font-size:13px;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.pins-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin:4px 30px 6px}
+.pins-bar i{display:block;height:100%;background:linear-gradient(90deg,#FFD666,#FF9A3C);border-radius:3px}
+.pins-lv{margin:14px 0 2px;font-weight:500;font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+.pins-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px}
+.pin{display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:400;text-align:center;line-height:1.15}
+.pin svg{width:100%;max-width:74px;aspect-ratio:1;overflow:visible}
+.pin.off{opacity:.55}.pin.off span{opacity:.6}
+.pin.core span{font-weight:600}
+/* noted: the big cheer */
+.noted{background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.28),transparent 55%),linear-gradient(165deg,#3A1CF0 0%,#8A2CFF 48%,#FF3C9A 100%)!important}
+.nd-rays{position:absolute;left:50%;top:30%;width:180vmax;height:180vmax;margin:-90vmax 0 0 -90vmax;background:repeating-conic-gradient(rgba(255,255,255,.12) 0 9deg,transparent 9deg 18deg);animation:iaSpin 20s linear infinite;-webkit-mask:radial-gradient(circle,#000 8%,transparent 52%);mask:radial-gradient(circle,#000 8%,transparent 52%)}
+.ndc{gap:6px!important}
+.nd-hero svg{width:min(170px,42vw,24vh);height:min(170px,42vw,24vh);overflow:visible;color:#fff}
+.noted.go .nd-hero{animation:heroIn .8s cubic-bezier(.3,1.7,.5,1) backwards}
+.noted.go .nd-hero svg{animation:heroJump 1.1s cubic-bezier(.3,0,.3,1) .8s 3}
+@keyframes heroIn{from{transform:scale(0) rotate(-20deg)}}
+@keyframes heroJump{0%,100%{transform:translateY(0) scale(1,1)}15%{transform:translateY(0) scale(1.12,.86)}45%{transform:translateY(-34px) scale(.94,1.08)}75%{transform:translateY(0) scale(1.08,.92)}}
+.nd-k{margin:4px 0 0;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.2);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.noted.go .nd-k{animation:upIn .5s ease .55s backwards}
+.noted .nt{font-size:clamp(58px,18vw,84px)!important;text-shadow:0 6px 0 rgba(0,0,0,.18);margin-top:2px!important}
+.noted.go .nt span{animation-delay:calc(.45s + var(--i,0) * .06s)!important}
+.noted .nm{font-weight:500!important;font-size:19px!important;max-width:300px}
+.noted.go .nm{animation:upIn .6s ease 1s backwards!important}
+.noted.go .ndchecks{animation:upIn .6s ease 1.3s backwards!important}
+.noted.go .ndchecks .ck.pop svg,.noted.go .ndchecks .ck.pop::after{animation-delay:1.7s!important}
+.nd-go{margin-top:8px;border:0;border-radius:18px;padding:15px 46px;background:#fff;color:#5A22F0;font:inherit;font-weight:700;font-size:17px;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 6px 0 rgba(30,0,90,.35);cursor:pointer}
+.nd-go:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(30,0,90,.35)}
+.noted.go .nd-go{animation:upIn .5s ease 1.5s backwards}
+.ndchecks .ck{width:44px!important;height:44px!important}
 @font-face {
   font-family: 'Figtree';
   font-style: normal;
@@ -1122,6 +1235,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
       </div>
       <div class="tools">
         <div class="tg" id="scopeTg" role="group" aria-label="Range"><button type="button" data-scope="day" aria-pressed="true">day</button><button type="button" data-scope="week" aria-pressed="false">week</button></div>
+        <button type="button" class="pinbtn" id="colBtn" aria-label="Your emotion collection"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path fill="currentColor" d="M12 2.5 14.5 5l3.4-.4.6 3.4 3 1.7-1.5 3.1 1.5 3.1-3 1.7-.6 3.4-3.4-.4L12 21.5 9.5 19l-3.4.4-.6-3.4-3-1.7L4 12 2.5 8.9l3-1.7.6-3.4 3.4.4z"/><circle cx="12" cy="12" r="4.2" fill="#000" fill-opacity=".28"/></svg></button>
         <button type="button" class="pinbtn" id="mkBtn" aria-label="Your highlights and low points"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px"><path fill="currentColor" fill-rule="evenodd" d="M2.6 8.2 7.2 11.8 12 4.6l4.8 7.2 4.6-3.6-1.7 9.3H4.3zM4.6 19h14.8v2H4.6z"/></svg></button>
         <button type="button" class="pinbtn" id="pinBtn" aria-label="Places: where you felt what"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.5a4.6 4.6 0 0 0-4.6 4.6C3.4 9.6 8 14.5 8 14.5s4.6-4.9 4.6-8.4A4.6 4.6 0 0 0 8 1.5zm0 6.3a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z"/></svg></button>
       </div>
@@ -1151,7 +1265,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
       <svg id="batt" viewBox="-100 -100 200 200" aria-hidden="true">
         <defs><clipPath id="bClip"><path id="bClipP"/></clipPath></defs>
         <g id="bAll">
-          <path d="M-15 -86h30a7 7 0 0 1 7 7v9h-44v-9a7 7 0 0 1 7-7z" fill="#fff" fill-opacity=".34"/>
+          <path d="M-20 -84h40a5 5 0 0 1 5 5v10h-50v-10a5 5 0 0 1 5-5z" fill="#fff" fill-opacity=".45"/>
           <path id="bBody" fill="#fff" fill-opacity=".2"/><path id="bBody2" fill="#fff" fill-opacity=".16" transform="translate(3 3)"/>
           <g clip-path="url(#bClip)"><path id="bLiq"/><path id="bLiqH" fill="#fff" fill-opacity=".22"/><circle id="bB1" r="3.6" fill="#fff"/><circle id="bB2" r="2.6" fill="#fff"/><circle id="bB3" r="3" fill="#fff"/></g>
           <circle id="bCL" cx="-30" cy="22" r="9" fill="#fff" fill-opacity=".28"/><circle id="bCR" cx="30" cy="22" r="9" fill="#fff" fill-opacity=".28"/>
@@ -1199,6 +1313,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
     <button type="button" class="stepback" id="stepBack" aria-label="Back to the previous step"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
     <div class="intro" id="intro" aria-live="polite"><div class="intro-ic" id="introIc"></div><p id="introT"></p></div>
     <div class="mx" id="mx"></div>
+    <div class="czs" id="czs"><p class="czs-k">what caused it?</p><div class="czg" id="czg"></div><button type="button" class="mxskip" id="czSkip">skip</button></div>
     <button type="button" class="backb" id="backBtn">‹ change mood</button>
     <button type="button" class="backb presb" id="presBtn"></button>
     <div class="pscale" id="pScale"><div class="hpill"><span class="hi" id="piL"></span><div class="ptrack"><b id="pKnob"></b></div><span class="hi" id="piR"></span></div><div class="pends"><button type="button" data-pt="-1">past</button><button type="button" data-pt="0">present</button><button type="button" data-pt="1">future</button></div></div>
@@ -1211,7 +1326,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
   <footer class="actions" id="actions">
     <div class="slot">
       <div class="tune" id="tune">
-        <button type="button" class="tb helpt" id="helpBtn" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="f" d="M6 1.5h4V6h4.5v4H10v4.5H6V10H1.5V6H6z"/></svg><span>Help me get back to center</span></button>
+        <button type="button" class="tb helpt" id="helpBtn" hidden aria-label="Emergency: help me get back to center"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="#fff" stroke-width="8"/><circle cx="20" cy="20" r="13" fill="none" stroke="#FF4B55" stroke-width="8" stroke-dasharray="10.2 10.2" stroke-dashoffset="5.1"/><circle cx="20" cy="20" r="17" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1"/><circle cx="20" cy="20" r="9" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1"/></svg><span>emergency</span></button>
         <button type="button" class="tb" id="palBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M14.8 10.4l5-2.9M14.8 13.6l5 2.9M12 15.2V21M9.2 13.6l-5 2.9M9.2 10.4l-5-2.9"/><path class="f" d="M12 8.8V3a9 9 0 0 1 7.8 4.5l-5 2.9A3.2 3.2 0 0 0 12 8.8z"/></svg><span>Tap on the exact feeling?</span></button>
         <button type="button" class="tb" id="noteBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z"/></svg><span>What caused this feeling?</span></button>
         <button type="button" class="okb" id="okBtn" aria-label="Done. Finish this check-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg></button>
@@ -1236,7 +1351,9 @@ input,textarea{-webkit-user-select:text;user-select:text}
     </div>
     <button type="button" class="wr-done" id="onbGo">Let’s start</button>
   </div>
-  <div class="noted" id="noted" hidden aria-live="assertive"><canvas id="ndFx" aria-hidden="true"></canvas><div class="ndc"><div class="ndmk" id="ndMark"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" pathLength="1"/><path d="M25.5 41.5 36 52l19-22" pathLength="1"/></svg></div><p class="nt" id="ndWord" aria-label="Noted!"></p><svg class="ndline" viewBox="0 0 230 14" aria-hidden="true"><path d="M4 9C46 2 92 13 138 6s64 3 88-2" pathLength="1"/></svg><p class="nm">Great, You just became aware. That’s the practice itself! See you at the next emotion.</p><div class="ndchecks" id="ndChecks"></div></div></div>
+  <div class="noted" id="noted" hidden aria-live="assertive"><div class="nd-rays" aria-hidden="true"></div><canvas id="ndFx" aria-hidden="true"></canvas>
+    <div class="ndc"><div class="nd-hero" id="ndHero" aria-hidden="true"></div><p class="nd-k" id="ndK"></p><p class="nt" id="ndWord" aria-label="Noted!"></p><p class="nm" id="ndCheer"></p><div class="ndchecks" id="ndChecks"></div></div></div>
+  <div class="spotted" id="spotted" hidden aria-live="assertive"><div class="sp-rays" aria-hidden="true"></div><div class="spc"><p class="sp-k">well done</p><div class="sp-pin" id="spPin" aria-hidden="true"></div><h3 id="spName"></h3><p class="sp-p" id="spP"></p></div></div>
 </div>
 <div class="sheet" id="sheet" hidden></div>
 <div class="infobox" id="infobox" hidden></div>
@@ -1675,10 +1792,10 @@ function drawFace(ts){
 const EN = ['drained','low','steady','charged','buzzing'];
 const BATC = ['#FF3B3B', '#FF6A1E', '#FF9A1E', '#B4E01E', '#3EE06A'];
 const battCol = e => { const i = Math.min(3, Math.floor(e)), t = e - i; return mixRGB(BATC[i], BATC[i + 1], t); };
-const softBox = (a, b2, sd, T) => { let d = ''; for(let i = 0; i <= 64; i++){ const th = i/64*6.2832, c = Math.cos(th), sn = Math.sin(th), r = Math.pow(Math.pow(Math.abs(c)/a, 4) + Math.pow(Math.abs(sn)/b2, 4), -.25)*(1 + .025*Math.sin(3*th + sd + T/900) + .018*Math.sin(5*th + sd*1.7 - T/1300)); d += (i ? 'L' : 'M') + (r*c).toFixed(1) + ' ' + (8 + r*sn).toFixed(1); } return d + 'Z'; };
+const softBox = (a, b2, sd, T) => { let d = ''; for(let i = 0; i <= 96; i++){ const th = i/96*6.2832, c = Math.cos(th), sn = Math.sin(th), r = Math.pow(Math.pow(Math.abs(c)/a, 9) + Math.pow(Math.abs(sn)/b2, 9), -1/9)*(1 + .01*Math.sin(3*th + sd + T/900) + .007*Math.sin(5*th + sd*1.7 - T/1300)); d += (i ? 'L' : 'M') + (r*c).toFixed(1) + ' ' + (8 + r*sn).toFixed(1); } return d + 'Z'; };
 function drawBatt(ts){
   const e = Math.max(0, Math.min(4, D.e)), k = e/4, still = reduced(), T = still ? 0 : ts, cl = x => Math.max(0, Math.min(1, x)), set = (id, a, v) => $(id).setAttribute(a, v), op = (id, v) => $(id).style.opacity = cl(v).toFixed(2);
-  set('bBody', 'd', softBox(52, 74, 1, T)); set('bBody2', 'd', softBox(44, 66, 3.3, T)); set('bClipP', 'd', softBox(50, 72, 1, T));
+  set('bBody', 'd', softBox(50, 74, 1, T)); set('bBody2', 'd', softBox(43, 67, 3.3, T)); set('bClipP', 'd', softBox(48, 72, 1, T));
   /* the charge: nothing at all when drained, to the brim when full */
   const bot = 86, topY = -72, lvl = bot - k*(bot - topY), amp = k > .02 && k < .98 ? 2 + 2.5*Math.min(k, 1 - k)*2 : 0, col = battCol(e);
   let d = `M-60 ${bot + 10}L-60 ${lvl.toFixed(1)}`; for(let x = -60; x <= 60; x += 6) d += `L${x} ${(lvl + amp*Math.sin(x/12 + T/280) + amp*.5*Math.sin(x/6 - T/170)).toFixed(1)}`;
@@ -1725,12 +1842,12 @@ function faceLoop(ts){ if($('sheet').hidden && !document.hidden){ if(ui.pres) dr
 let Gc = null, defT = null;   /* where a feeling captured now would land on the curve */
 function paint(){
   const lv = lvOf(D.v), [g1,g2] = colorsAt(D.v);
-  { let f = ui.pres ? presColors(P.p) : D.c ? feelColors(lv, D.h, D.w, [g1, g2]) : [g1, g2]; if(ui.en) f = f.map(c => shade(c, (D.e - 2)/2*.85)); app.style.setProperty('--g1', f[0]); app.style.setProperty('--g2', f[1]); }
+  { let f = ui.pres ? presColors(P.p) : D.c ? feelColors(lv, D.h, D.w, [g1, g2]) : [g1, g2]; if(ui.en){ const E = [['#4A0820','#931B42'],['#4A1046','#8E2A78'],['#2A1E78','#5A4CC4'],['#0C4C86','#1E8EC4'],['#00706E','#16D2C2']], q = Math.max(0, Math.min(4, D.e)), i0 = Math.min(3, Math.floor(q)), t0 = q - i0; f = [0, 1].map(j => mix(E[i0][j], E[i0 + 1][j], t0)); } app.style.setProperty('--g1', f[0]); app.style.setProperty('--g2', f[1]); }
   const ink = inkAt(D.v); for(const k of ['fg','inv','bo','ftf']) app.style.setProperty('--' + k, ink[k]);
   $('mark').style.top = ((600 - D.v)/600*100).toFixed(2) + '%';
   const core = D.c ? coreAt(lv, D.h) : '', wd = D.c ? wordAt(lv, D.h, D.w) : '', nm = ui.en ? EN[Math.max(0, Math.min(4, Math.round(D.e)))] : (wd || core || LV[lv].name).toLowerCase(); if($('word').textContent !== nm) $('word').textContent = nm;
   if(!ui.noticed){ const sub = ui.en ? 'your energy' : ''; if($('detail').textContent !== sub) $('detail').textContent = sub; }
-  { const df = ui.fine && !D.c ? 'touch the closest feeling' : DEF[wd || core] || '', el = $('defn'); if(el.dataset.k !== df){ el.dataset.k = df; el.textContent = df; el.classList.toggle('on', !!df); }
+  { const df = ui.fine && !D.c ? 'touch a face to spot your feeling' : DEF[wd || core] || '', el = $('defn'); if(el.dataset.k !== df){ el.dataset.k = df; el.textContent = df; el.classList.toggle('on', !!df); }
     if(ui.fine){ const on = D.c ? D.h + '/' + Math.round(D.w) : ''; $('mx').querySelectorAll('[data-h]').forEach(b => b.classList.toggle('on', b.dataset.h + '/' + b.dataset.w === on)); } }
   /* the up/down scale of the fine-tuning pad: the core feeling in the middle, two exact words above and two below */
   { app.classList.toggle('cored', !!core); $('wMark').style.top = ((2 - Math.max(-2, Math.min(2, D.w)))/4*100).toFixed(1) + '%';
@@ -1748,7 +1865,7 @@ function paint(){
       $('steps').querySelectorAll('div').forEach((el, i) => { el.classList.toggle('done', st >= 0 && i < st); el.classList.toggle('cur', i === st); }); }
     $('eKnob').style.top = ((4 - Math.max(0, Math.min(4, D.e)))/4*100).toFixed(2) + '%';
     /* a tick for every new choice while the finger moves */
-    const k = st === 0 ? 'p' + Math.round(P.p) : st === 1 ? 'm' + lvOf(D.v) : st === 3 ? 'e' + Math.round(D.e) : '';
+    const k = st === 0 ? 'p' + Math.round(P.p) : st === 1 ? 'm' + lvOf(D.v) : st === 4 ? 'e' + Math.round(D.e) : '';
     if(k && k !== ui.tickK){ if(ui.tickK && ui.tickK[0] === k[0] && ui.drag) buzz('tick'); ui.tickK = k; } }
   $('hint').style.opacity = ui.hint && !(ui.fine || ui.en || ui.pres ? ui.fineT : D.touched) ? .8 : 0;
   $('actions').classList.toggle('show', !!ui.noticed && !ui.drag);
@@ -1775,10 +1892,10 @@ function paintDraft(){
 /* ---------- four check-ins a day: four little blobs that wake up one by one ---------- */
 const blobD = (R, seed) => { let d = ''; for(let i=0;i<=36;i++){ const th = i/36*2*Math.PI, r = R*(1 + 0.06*Math.sin(3*th + seed*1.9) + 0.04*Math.sin(5*th + seed*0.7)); d += (i ? 'L' : 'M') + (r*Math.cos(th)).toFixed(1) + ' ' + (r*Math.sin(th)).toFixed(1); } return d + 'Z'; };
 function tinyFace(kind, lv, i){
-  const c = .55 + (lv - 3)/3*2.2, B = blobD(10, i + 1), my = (3.6 - c*0.35).toFixed(1), mouth = `M-3.6 ${my}Q0 ${(3.6 + c*1.5).toFixed(1)} 3.6 ${my}`, V = 'viewBox="-13 -13 26 26" aria-hidden="true"';
-  if(kind === 'done') return `<svg ${V}><path d="${B}" fill="currentColor"/><g style="fill:var(--g1)"><circle cx="-3.5" cy="-1.6" r="1.5"/><circle cx="3.5" cy="-1.6" r="1.5"/></g><path d="${mouth}" fill="none" style="stroke:var(--g1)" stroke-width="1.7" stroke-linecap="round"/></svg>`;
-  if(kind === 'zz') return `<svg ${V}><path d="${B}" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 2.6"/><path d="M-5.6 -.4q1.9 1.9 3.8 0M1.8 -.4q1.9 1.9 3.8 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><text x="8" y="-7" font-size="7.5" font-weight="600" fill="currentColor" font-family="Outfit,sans-serif">z</text></svg>`;
-  return `<svg ${V}><path d="${B}" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.5"/><circle cx="-3.5" cy="-1.6" r="1.4" fill="currentColor"/><circle cx="3.5" cy="-1.6" r="1.4" fill="currentColor"/><path d="${kind === 'prog' ? mouth : 'M-2.4 4h4.8'}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+  const c = (lv - 3)/3, my = (3.4 - c*1.1).toFixed(2), mouth = `M-4 ${my}Q0 ${(3.4 + c*4.4).toFixed(2)} 4 ${my}`, V = 'viewBox="-13 -13 26 26" aria-hidden="true"';
+  if(kind === 'done') return `<svg ${V}><circle r="11" fill="currentColor"/><path d="M-6.5 -7a8 8 0 0 1 8-3" fill="none" style="stroke:var(--g1)" stroke-opacity=".18" stroke-width="2" stroke-linecap="round"/><g style="fill:var(--g1)"><circle cx="-3.6" cy="-1.8" r="1.35"/><circle cx="3.6" cy="-1.8" r="1.35"/></g><path d="${mouth}" fill="none" style="stroke:var(--g1)" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+  if(kind === 'zz') return `<svg ${V}><circle r="10.5" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2"/><path d="M-5 -.6q1.500 1.300 3 0M2 -.6q1.500 1.300 3 0" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"/></svg>`.replace(/\.500/g, '.5').replace(/\.300/g, '.3');
+  return `<svg ${V}><circle r="10.5" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.6"/><circle cx="-3.6" cy="-1.8" r="1.3" fill="currentColor"/><circle cx="3.6" cy="-1.8" r="1.3" fill="currentColor"/><path d="${kind === 'prog' ? mouth : 'M-2.6 3.6h5.2'}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
 }
 function checkState(){ const logs = logsFor(TODAY()).filter(l => !l.ex), prog = ui.noticed && logs.some(l => l.id === ui.noticed) ? 1 : 0; return {logs, done: logs.length - prog, prog}; }
 function checksRow(st, popI){ let s = '';
@@ -1793,37 +1910,42 @@ function drawChecks(popI){
 /* the check-in is done: a ring and a tick draw themselves, "Noted!" arrives letter by letter over a hand-drawn line,
    a burst of small stars drifts down, and the whole thing files itself away into the arrow at the top */
 let endT = null, notifT = null, endRec = null, endPop = -1, fxRaf = null;
+/* confetti in every mood colour, fired from both bottom corners and from the hero */
 function noteFx(){
-  const cv = $('ndFx'), box = $('noted').getBoundingClientRect(), mk = $('ndMark').getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-  cv.width = box.width*dpr; cv.height = box.height*dpr;
-  const g = cv.getContext('2d'), cx = mk.left + mk.width/2 - box.left, cy = mk.top + mk.height/2 - box.top, ink = getComputedStyle(app).getPropertyValue('--fg') || '255,255,255';
-  const P = [];
-  for(let i=0;i<34;i++){ const a = i/34*6.283 + Math.random()*.25, sp = 90 + Math.random()*230;
-    P.push({x:cx, y:cy, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 40, r:2.2 + Math.random()*4.2, t0:1050 + Math.random()*120, life:1300 + Math.random()*1100, star:i % 3 !== 0, rot:Math.random()*6.28, vr:(Math.random() - .5)*5}); }
-  for(let i=0;i<16;i++) P.push({x:Math.random()*box.width, y:box.height + 10, vx:(Math.random() - .5)*14, vy:-(26 + Math.random()*34), r:1.2 + Math.random()*2, t0:Math.random()*2600, life:3400, star:false, mote:true, rot:0, vr:0});
+  const cv = $('ndFx'), box = $('noted').getBoundingClientRect(), hero = $('ndHero').getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = box.width*dpr; cv.height = box.height*dpr; const g = cv.getContext('2d');
+  const COLS = ['#FFD23C','#14DC98','#36D25C','#FF5C30','#F22C68','#3E8CFF','#fff','#B466FF','#FF9020'], P = [];
+  const shoot = (x, y, ang, spread, n, sp0, t0) => { for(let i = 0; i < n; i++){ const a = ang + (Math.random() - .5)*spread, sp = sp0*(.55 + Math.random()*.6);
+    P.push({x, y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, w:5 + Math.random()*7, h:3 + Math.random()*5, c:COLS[i % COLS.length], r:Math.random()*6.28, vr:(Math.random() - .5)*14, sh:i % 5, t0:t0 + Math.random()*120, life:2400 + Math.random()*1400, fl:Math.random()*6.28}); } };
+  const hx = hero.left + hero.width/2 - box.left, hy = hero.top + hero.height/2 - box.top;
+  shoot(0, box.height, -1.15, .5, 70, 1150, 250); shoot(box.width, box.height, -2.0, .5, 70, 1150, 250); shoot(hx, hy, -1.57, 6.28, 60, 520, 650);
   const start = performance.now(); let last = start;
   const step = now => { const dt = Math.min(.05, (now - last)/1000); last = now; const T = now - start;
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, box.width, box.height);
     for(const p of P){ const age = T - p.t0; if(age < 0 || age > p.life) continue;
-      if(!p.mote){ p.vx *= 1 - 1.5*dt; p.vy = p.vy*(1 - 1.5*dt) + 150*dt; }
-      p.x += p.vx*dt; p.y += p.vy*dt; p.rot += p.vr*dt;
-      const k = age/p.life, a = (p.mote ? .5 : 1)*(k < .12 ? k/.12 : 1 - (k - .12)/.88), tw = p.mote ? 1 : .7 + .3*Math.sin(age/90 + p.rot);
-      g.fillStyle = `rgba(${ink},${(a*tw).toFixed(3)})`;
-      if(p.star){ const r = p.r*(1.2 - .4*k); g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.beginPath(); g.moveTo(0, -r*1.7); g.quadraticCurveTo(0, 0, r*1.7, 0); g.quadraticCurveTo(0, 0, 0, r*1.7); g.quadraticCurveTo(0, 0, -r*1.7, 0); g.quadraticCurveTo(0, 0, 0, -r*1.7); g.fill(); g.restore(); }
-      else { g.beginPath(); g.arc(p.x, p.y, p.r*.6, 0, 6.283); g.fill(); } }
-    if(T < 5200 && !$('noted').hidden) fxRaf = requestAnimationFrame(step); };
+      p.vx *= 1 - 1.2*dt; p.vy = p.vy*(1 - 1.2*dt) + 520*dt; p.x += p.vx*dt + Math.sin(age/160 + p.fl)*.6; p.y += p.vy*dt; p.r += p.vr*dt;
+      const a = Math.min(1, (p.life - age)/400); g.globalAlpha = a; g.fillStyle = p.c; g.save(); g.translate(p.x, p.y); g.rotate(p.r);
+      if(p.sh === 0){ g.beginPath(); g.arc(0, 0, p.h*.7, 0, 6.283); g.fill(); }
+      else if(p.sh === 1){ const r = p.w*.8; g.beginPath(); g.moveTo(0, -r); g.quadraticCurveTo(0, 0, r, 0); g.quadraticCurveTo(0, 0, 0, r); g.quadraticCurveTo(0, 0, -r, 0); g.quadraticCurveTo(0, 0, 0, -r); g.fill(); }
+      else { g.scale(1, Math.cos(age/120 + p.fl)); g.fillRect(-p.w/2, -p.h/2, p.w, p.h); }
+      g.restore(); }
+    g.globalAlpha = 1; if(T < 4600 && !$('noted').hidden) fxRaf = requestAnimationFrame(step); };
   cancelAnimationFrame(fxRaf); fxRaf = requestAnimationFrame(step);
 }
+const CHEERS = ['You showed up for yourself. Legend.', 'Feeling named, power claimed!', 'That’s emotional fitness, right there.', 'Look at you, knowing yourself!', 'Another rep for your inner muscle.', 'Autopilot: 0. You: 1.', 'Noticing is a superpower. You have it.'];
 function ending(){
   const R = noticedRec(); if(!R) return;
-  ui.noticed = null; ui.adjust = null; D.touched = false; D.h = 0; D.w = 0; D.c = false; D.when = ''; P.p = 0; setFine(false); setEn(false); setPres(true); paintDraft(); paint();
-  const st = checkState(), el = $('noted');
-  endRec = R; endPop = st.done <= 4 ? st.done - 1 : -1;
-  $('ndWord').innerHTML = [...'Noted!'].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('') + '<span class="sp" aria-hidden="true">✨</span>';
-  $('ndChecks').innerHTML = `<div class="ckrow">${checksRow(st, endPop)}</div><em>${st.done < 4 ? `${st.done} of 4 check-ins done · ${4 - st.done} to go` : st.done === 4 ? 'all four check-ins done today ✦' : `${st.done} check-ins today ✦`}</em>${st.done >= 4 ? '<button type="button" class="wr-done" id="ndWrap">See your day →</button>' : ''}`;
+  ui.noticed = null; ui.adjust = null; D.touched = false; D.h = 0; D.w = 0; D.c = false; D.when = ''; D.cz = ''; D.czs = 0; P.p = 0; setFine(false); setCz(false); setEn(false); setPres(true); paintDraft(); paint();
+  const st = checkState(), el = $('noted'), done4 = st.done >= 4;
+  endRec = R; endPop = st.done <= 4 ? st.done - 1 : -1; buzz('success');
+  $('ndHero').innerHTML = `<svg viewBox="-60 -60 120 120"><g class="ia-tw"><path d="M-48 -40Q-48 -32 -40 -32Q-48 -32 -48 -24Q-48 -32 -56 -32Q-48 -32 -48 -40Z" fill="#FFE066"/><path d="M48 -48Q48 -42 54 -42Q48 -42 48 -36Q48 -42 42 -42Q48 -42 48 -48Z" fill="#fff"/></g>${miniFace('Ecstatic', 6, 2).replace('<svg ', '<svg x="-46" y="-46" width="92" height="92" ')}</svg>`;
+  $('ndK').textContent = done4 ? 'day complete' : `check-in ${st.done} of 4`;
+  $('ndWord').innerHTML = [...'Noted!'].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('');
+  $('ndCheer').textContent = done4 && st.done === 4 ? 'All four today. You really showed up for yourself!' : CHEERS[(store.logs.length + st.done) % CHEERS.length];
+  $('ndChecks').innerHTML = `<div class="ckrow">${checksRow(st, endPop)}</div>${done4 ? '<button type="button" class="nd-go" id="ndWrap">See your day</button>' : '<button type="button" class="nd-go">Continue</button>'}`;
   el.hidden = false; el.classList.remove('go', 'bye'); void el.offsetWidth; el.classList.add('go');
-  if(!reduced()) noteFx();
-  clearTimeout(endT); endT = setTimeout(endDone, st.done >= 4 ? 12000 : reduced() ? 3200 : 5600);
+  if(!reduced()) requestAnimationFrame(noteFx);
+  clearTimeout(endT); endT = setTimeout(endDone, done4 ? 14000 : reduced() ? 3600 : 7000);
 }
 function endDone(){
   const el = $('noted'); clearTimeout(endT); if(el.hidden || el.classList.contains('bye')) return;
@@ -1854,14 +1976,47 @@ let mxDrag = false, mxKey = '';
 function drawMx(){
   const lv = lvOf(D.v), [a, b] = hRange(lv), cols = [];
   for(let h = a; h <= b; h++){ const core = HPOS[lv][h]; if(!core) continue;
-    cols.push(`<button type="button" class="core" data-h="${h}" data-w="0">${esc(core.toLowerCase())}</button>${wordsOf(lv, core).map((w, i) => `<button type="button" data-h="${h}" data-w="${WV[i]}">${esc(w.toLowerCase())}</button>`).join('')}`); }
-  $('mx').innerHTML = `<div class="mxg" style="--n:${cols.length}">${cols.join('')}</div><button type="button" class="mxskip" data-skip="1">skip</button>`; mxKey = '';
+    cols.push(`<button type="button" class="core" data-h="${h}" data-w="0" aria-label="${esc(core)}">${miniFace(core, lv, h + 3)}</button>${wordsOf(lv, core).map((w, i) => `<button type="button" data-h="${h}" data-w="${WV[i]}" aria-label="${esc(w)}">${miniFace(w, lv, h*5 + i)}</button>`).join('')}`); }
+  $('mx').innerHTML = `<div class="mxg" style="--n:${cols.length}">${cols.join('')}</div><button type="button" class="mxskip" data-skip="1">skip</button>`; mxKey = ''; sizeMx();
+}
+/* every face gets the same square: as big as both the column and a fifth of the space allow */
+function sizeMx(){ const mx = $('mx'), g = mx.querySelector('.mxg'); if(!g) return; const n = +g.style.getPropertyValue('--n') || 4, H = mx.clientHeight - 34, Wd = mx.clientWidth;
+  const fs = Math.max(34, Math.min((Wd - (n - 1)*10)/n, (H - 4*4)/5, 84)); mx.style.setProperty('--fs', fs.toFixed(1) + 'px');
 }
 function mxPreview(b){
   const k = b.dataset.h + '/' + b.dataset.w; if(k === mxKey) return; mxKey = k;
   D.c = true; D.h = +b.dataset.h; D.w = +b.dataset.w; ui.fineT = true; buzz('tick'); paint();
 }
-function mxPick(){ if(!D.c) return; buzz('medium'); ui.mxSel = {c:D.c, h:D.h, w:D.w}; setTimeout(toEn, reduced() ? 0 : 380); }
+function mxPick(){ if(!D.c) return; ui.mxSel = {c:D.c, h:D.h, w:D.w};
+  const lv = lvOf(D.v), name = wordAt(lv, D.h, D.w) || coreAt(lv, D.h);
+  if(!spotted().has(name)){ buzz('success'); setTimeout(() => showSpotted(name, lv), reduced() ? 0 : 300); } else { buzz('medium'); setTimeout(toEn, reduced() ? 0 : 380); } }
+/* the collection: every feeling on the wheel; the ones you have named in a check-in */
+const spotted = () => new Set(store.logs.filter(l => !l.ex).map(l => l.word || l.core).filter(Boolean));
+const ALLFEEL = (() => { const out = []; WHEEL.forEach((cs, lv) => cs.forEach(([core, ws]) => { out.push({name:core, lv, core, isCore:true}); ws.forEach(w => out.push({name:w, lv, core, isCore:false})); })); return out; })();
+function pinSvg(f, on, i){
+  const body = (R, sd) => { let d = ''; for(let k = 0; k <= 48; k++){ const t = k/48*6.2832, r = R*(1 + .05*Math.sin(3*t + sd*1.9) + .035*Math.sin(5*t + sd*.7)); d += (k ? 'L' : 'M') + (r*Math.cos(t)).toFixed(1) + ' ' + (r*Math.sin(t)).toFixed(1); } return d + 'Z'; };
+  const sd = i*.77 + 1, c = CORE_C[f.core] || LV[f.lv].c, w = f.isCore ? 0 : wOf(f.lv, f.core, f.name), col = shade(c[1], w/2*.6), deep = shade(c[0], w/2*.6);
+  if(!on) return `<svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="${body(42, sd)}" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 4"/><text y="7" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="600" font-size="22" fill="#fff" fill-opacity=".35">?</text></svg>`;
+  return `<svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="${body(43, sd)}" fill="#000" fill-opacity=".4" transform="translate(2 5)"/><path d="${body(43, sd)}" fill="url(#pinGold)"/><path d="${body(36, sd)}" fill="${deep}"/><path d="${body(33, sd)}" fill="${col}"/>
+    <g transform="scale(.78)" style="color:#fff">${miniFace(f.name, f.lv, i).replace('<svg ', '<svg x="-50" y="-50" width="100" height="100" ')}</g><ellipse cx="-14" cy="-20" rx="13" ry="6" fill="#fff" fill-opacity=".4" transform="rotate(-30 -14 -20)"/></svg>`;
+}
+const PINDEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pinGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1B8"/><stop offset=".35" stop-color="#E2AE3C"/><stop offset=".65" stop-color="#FFE38A"/><stop offset="1" stop-color="#A8721C"/></linearGradient></defs></svg>';
+let spT = null;
+function showSpotted(name, lv){
+  const f = ALLFEEL.find(x => x.name === name && x.lv === lv) || {name, lv, core:coreAt(lv, D.h), isCore:true}, n = spotted().size + 1, el = $('spotted');
+  $('spPin').innerHTML = PINDEFS + pinSvg(f, true, 7); $('spName').textContent = name;
+  $('spP').textContent = `You spotted a new emotion. It is pinned to your collection, ${n} of ${ALLFEEL.length}. Find it on your dashboard.`;
+  el.hidden = false; el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
+  clearTimeout(spT); spT = setTimeout(hideSpotted, 3200);
+}
+function hideSpotted(){ clearTimeout(spT); const el = $('spotted'); if(el.hidden) return; el.hidden = true; toEn(); }
+$('spotted').addEventListener('click', hideSpotted);
+function drawPins(){
+  const got = spotted(), n = ALLFEEL.filter(f => got.has(f.name)).length;
+  let h = PINDEFS + `<h2 class="pins-h">your emotion collection</h2><p class="pins-n">${n} of ${ALLFEEL.length} spotted</p><div class="pins-bar"><i style="width:${(n/ALLFEEL.length*100).toFixed(1)}%"></i></div>`;
+  for(let lv = 6; lv >= 0; lv--){ const fs = ALLFEEL.filter(f => f.lv === lv); h += `<p class="pins-lv">${LV[lv].name}</p><div class="pins-g">${fs.map((f, i) => { const on = got.has(f.name); return `<div class="pin${on ? '' : ' off'}${f.isCore ? ' core' : ''}" title="${esc(DEF[f.name] || '')}">${pinSvg(f, on, lv*20 + i)}<span>${esc(f.name.toLowerCase())}</span></div>`; }).join('')}</div>`; }
+  $('shPins').innerHTML = h;
+}
 { const mx = $('mx'), at = e => { const el = document.elementFromPoint(e.clientX, e.clientY); return el && el.closest ? el.closest('#mx [data-h]') : null; };
   mx.addEventListener('pointerdown', e => { e.stopPropagation(); endIntro(); const b = e.target.closest('[data-h]'); if(!b) return; mxDrag = true; try{ mx.setPointerCapture(e.pointerId); }catch(_){} mxPreview(b); });
   mx.addEventListener('pointermove', e => { if(!mxDrag) return; const b = at(e); if(b) mxPreview(b); });
@@ -1888,26 +2043,56 @@ function buzz(kind){
   try{ if(window.webkit && webkit.messageHandlers && webkit.messageHandlers.native) webkit.messageHandlers.native.postMessage({type:'haptic', kind});
     else if(navigator.vibrate) navigator.vibrate(kind === 'tick' ? 8 : kind === 'success' ? [14, 60, 22] : 16); }catch(_){}
 }
-const curStep = () => ui.noticed ? -1 : ui.pres ? 0 : ui.en ? 3 : ui.fine ? 2 : 1;
+const curStep = () => ui.noticed ? -1 : ui.pres ? 0 : ui.en ? 4 : ui.fine ? 3 : ui.cz ? 2 : 1;
 /* each step opens with its question for a second, then the question gives way to the selector */
 const IL = (d, w) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w || 5}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const INTRO = [
-  ['Where is your mind now?', () => `<svg viewBox="-60 -60 120 120">${IL('M-26 -44H26M-26 44H26')}${IL('M-21 -44C-21 -12 -4 -8 -4 0C-4 8 -21 12 -21 44M21 -44C21 -12 4 -8 4 0C4 8 21 12 21 44', 4.5)}<path d="M-12 -20H12L0 -6Z" fill="#fff" fill-opacity=".8"/><path d="M-16 40C-10 26 10 26 16 40Z" fill="#fff"/><path d="M0 0V30" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 4" stroke-linecap="round"/></svg>`],
-  ['How do you feel?', () => miniFace('', 4, 2)],
-  ['Name the feeling', () => `<svg viewBox="-60 -60 120 120">${IL('M-44 -24H16L44 0 16 24H-44a8 8 0 0 1-8-8V-16a8 8 0 0 1 8-8z')}<circle cx="18" cy="0" r="6" fill="#fff"/>${IL('M-38 -6H-4M-38 8H-14', 4)}</svg>`],
-  ['Energy level?', () => `<svg viewBox="-60 -60 120 120">${IL('M-12 -52H12')}<rect x="-30" y="-44" width="60" height="96" rx="16" fill="none" stroke="#fff" stroke-width="5"/><path d="M5 -26-12 4H2L-4 32 14 0H0z" fill="#fff"/></svg>`],
+  ['Where is your mind now?', () => `<svg viewBox="-60 -60 120 120"><rect x="-36" y="-54" width="72" height="9" rx="4.5" fill="#fff"/><rect x="-36" y="45" width="72" height="9" rx="4.5" fill="#fff"/>
+    <path d="M-28 -45C-28 -16 -6 -10 -6 0C-6 10 -28 16 -28 45H28C28 16 6 10 6 0C6 -10 28 -16 28 -45Z" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+    <path class="ia-sand" d="M-19 -34H19C17 -18 6 -10 0 -4C-6 -10 -17 -18 -19 -34Z" fill="#fff" fill-opacity=".9"/><path class="ia-stream" d="M0 -4V38" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+    <path class="ia-pile" d="M-22 44C-16 28 16 28 22 44Z" fill="#fff"/><circle class="ia-tw" cx="40" cy="-30" r="2.6" fill="#fff"/><circle class="ia-tw" style="animation-delay:.6s" cx="-42" cy="18" r="2" fill="#fff"/></svg>`],
+  ['How do you feel?', () => `<svg viewBox="-60 -60 120 120"><g class="ia-bob"><g transform="translate(-14 4) scale(.62)">${miniFace('Sad', 1, 3).replace('<svg ', '<svg x="-50" y="-50" width="100" height="100" ')}</g><g transform="translate(16 -8) scale(.8)">${miniFace('Joyful', 6, 1).replace('<svg ', '<svg x="-50" y="-50" width="100" height="100" ')}</g></g></svg>`],
+  ['What caused it?', () => `<svg viewBox="-60 -60 120 120"><g class="ia-orbit">${[0, 60, 120, 180, 240, 300].map((g, i) => { const r = g*Math.PI/180, x = (46*Math.cos(r)).toFixed(1), y = (46*Math.sin(r)).toFixed(1); return `<path d="M0 0L${x} ${y}" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 4" opacity=".6"/><circle cx="${x}" cy="${y}" r="${i % 2 ? 6 : 8}" fill="#fff" fill-opacity="${i % 2 ? .55 : .9}"/>`; }).join('')}</g><g transform="scale(.56)">${miniFace('Curious', 4, 2).replace('<svg ', '<svg x="-50" y="-50" width="100" height="100" ')}</g></svg>`],
+  ['Spot the feeling', () => `<svg viewBox="-60 -60 120 120"><ellipse class="ia-shadow" cx="0" cy="50" rx="18" ry="5" fill="#000" fill-opacity=".18"/><g class="ia-drop"><path d="M0 46C-6 34 -34 10 -34 -14A34 34 0 0 1 34 -14C34 10 6 34 0 46Z" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/>
+    <g transform="translate(0 -14) scale(.42)">${miniFace('Happy', 5, 2).replace('<svg ', '<svg x="-50" y="-50" width="100" height="100" ')}</g></g><path class="ia-tw" d="M40 -40Q40 -32 48 -32Q40 -32 40 -24Q40 -32 32 -32Q40 -32 40 -40Z" fill="#fff"/></svg>`],
+  ['Energy level?', () => `<svg viewBox="-60 -60 120 120"><rect x="-14" y="-54" width="28" height="9" rx="3" fill="#fff" fill-opacity=".6"/><rect x="-30" y="-46" width="60" height="100" rx="13" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-width="3"/>
+    <rect class="ia-fill" x="-23" y="-39" width="46" height="86" rx="8" fill="#5BE38A"/><path d="M6 -24-12 6H1L-5 34 14 2H1z" fill="#fff"/></svg>`],
 ];
 let introT = null, nudgeT = null;
 function startIntro(st){
   st = st == null ? curStep() : st; if(st < 0 || !INTRO[st]) return; clearTimeout(introT);
   $('introT').textContent = INTRO[st][0]; $('introIc').innerHTML = INTRO[st][1]();
   app.classList.remove('introOn', 'nudge'); void app.offsetWidth; app.classList.add('introOn');
-  introT = setTimeout(endIntro, 1000);
+  introT = setTimeout(endIntro, 2000);
 }
 function endIntro(){
   clearTimeout(introT); if(!app.classList.contains('introOn')) return; app.classList.remove('introOn');
   app.classList.add('nudge'); clearTimeout(nudgeT); nudgeT = setTimeout(() => app.classList.remove('nudge'), 2100);
 }
+/* step: what caused it. Six cards; the label follows the mood (the good side of a cause, or the hard side). */
+const CZL = {time:['abundance of time','lack of time'], people:['good vibe people','draining people'], money:['a good purchase','spending anxiety'], knowledge:['competence','lack of knowledge'], energy:['high energy','tiredness'], context:['inspiring environment','draining environment']};
+const CZORD = ['time','people','money','knowledge','energy','context'];
+const CZSYM = {time:'<circle r="8" fill="none" stroke-width="2.6"/><path d="M0 -4.5V0l3.200 2.200" fill="none" stroke-width="2.4"/>',
+  people:'<circle cx="-4" cy="-3.500" r="3.200" stroke="none"/><circle cx="4.500" cy="-2.500" r="2.600" stroke="none"/><path d="M-10 7.500c.6-4.500 3.400-6.600 6-6.600s5.400 2.100 6 6.600zM2.500 7.500c.3-3.400 2.300-5 4.200-5s3.700 1.600 4.100 5z" stroke="none"/>',
+  money:'<circle r="8.500" fill="none" stroke-width="2.4"/><path d="M2.800 -3.600C2 -5 -3.400 -5.200 -3.400 -2.200C-3.400 .800 3.400 -.200 3.400 2.800C3.400 5.600 -2.400 5.400 -3.400 3.800M0 -7v14" fill="none" stroke-width="2"/>',
+  knowledge:'<path d="M0 -9a6.500 6.500 0 0 0-4 11.600c.8.700 1.200 1.400 1.200 2.400h5.600c0-1 .4-1.700 1.200-2.400A6.500 6.500 0 0 0 0 -9zM-2.600 8h5.200" fill="none" stroke-width="2.3"/>',
+  energy:'<path d="M2.500 -10-6 1.500h5L-2.500 10 6 -1.500H1z" stroke="none"/>',
+  context:'<path d="M-9 8.500h18M-7.500 8.500V-1L0 -7.500 7.500 -1v9.500M-2.500 8.500V3h5v5.500" fill="none" stroke-width="2.3"/>'};
+function czCard(k, good, i){
+  const ink = 'var(--g1)', mouth = good ? 'M-17 14Q0 30 17 14' : 'M-14 22Q0 12 14 22';
+  return `<svg viewBox="-50 -50 100 100" aria-hidden="true"><g transform="translate(-6 6)">${miniFace(good ? 'Steady' : 'Down', good ? 5 : 1, i).replace('<svg ', '<svg x="-46" y="-46" width="92" height="92" ')}</g>
+    <circle cx="27" cy="-25" r="18" fill="#fff"/><g transform="translate(27 -25) scale(1.25)" style="fill:${ink};stroke:${ink}" stroke-linecap="round" stroke-linejoin="round">${CZSYM[k].replace(/\.(\d)00/g, '.$1')}</g></svg>`;
+}
+function drawCz(){
+  const good = lvOf(D.v) >= 3;
+  $('czg').innerHTML = CZORD.map((k, i) => `<button type="button" data-czk="${k}"${D.cz === k ? ' class="on"' : ''}>${czCard(k, good, i)}<b>${CZL[k][good ? 0 : 1]}</b><small>${k}</small></button>`).join('');
+}
+function setCz(on, quiet){ on = !!on; if(!!ui.cz === on) return; ui.cz = on; app.classList.toggle('czstep', on); if(on) drawCz(); paint(); if(on && !quiet) startIntro(); }
+const toCz = () => { if(ui.noticed || drag) return; const A = ui.adjust ? logById(ui.adjust) : null; if(A && A.cause && !D.cz){ D.cz = A.cause; D.czs = A.cs || 0; } setCz(true); };
+$('czg').addEventListener('click', e => { const b = e.target.closest('[data-czk]'); if(!b) return; endIntro(); D.cz = b.dataset.czk; D.czs = lvOf(D.v) >= 3 ? 1 : -1; buzz('medium');
+  $('czg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); setTimeout(() => { setCz(false, true); toFine(); }, reduced() ? 0 : 320); });
+$('czSkip').addEventListener('click', () => { D.cz = ''; D.czs = 0; buzz('light'); setCz(false, true); toFine(); });
+$('czs').addEventListener('pointerdown', e => { e.stopPropagation(); endIntro(); });
 /* step one on and off */
 let presT = null;
 function setPres(on, quiet){ on = !!on; clearTimeout(presT); if(!!ui.pres === on) return; ui.pres = on; ui.fineT = false; app.classList.toggle('pres', on); temp.setAttribute('aria-orientation', on ? 'horizontal' : 'vertical'); if(on) drawPres(performance.now()); else facePop(); paint(); if(!quiet) startIntro(); }
@@ -1952,7 +2137,7 @@ function commit(){
   setFine(false); setEn(false);
   if(A && Date.now() - A.t < 180000){
     if(A.v !== lv){ A.v = lv; if(A.mark && !canMark(A, A.mark)) delete A.mark; }
-    A.core = core; A.word = word; A.en = en; if(D.when) A.when = D.when; save();
+    A.core = core; A.word = word; A.en = en; if(D.when) A.when = D.when; if(D.cz){ A.cause = D.cz; A.cs = D.czs; } save();
     ui.day = TODAY(); ui.noticed = A.id; paintDraft(); renderChart(); return; }
   realize();
 }
@@ -1964,14 +2149,15 @@ $('presBtn').addEventListener('pointerdown', e => e.stopPropagation());
 $('stepBack').addEventListener('pointerdown', e => e.stopPropagation());
 $('stepBack').addEventListener('click', () => { cancelAnimationFrame(anim); clearTimeout(keyT); clearTimeout(presT); endIntro(); buzz('light');
   if(ui.en){ setEn(false); setFine(true, true); }
-  else if(ui.fine){ D.c = false; setFine(false); }
+  else if(ui.fine){ D.c = false; setFine(false); setCz(true, true); }
+  else if(ui.cz){ setCz(false); }
   else if(!ui.pres){ P.p = D.when ? PKEY.indexOf(D.when) - 1 : 0; setPres(true, true); }
   paint(); temp.focus({preventScroll:true}); });
 $('presBtn').addEventListener('click', () => { cancelAnimationFrame(anim); P.p = D.when ? PKEY.indexOf(D.when) - 1 : 0; setPres(true); temp.focus({preventScroll:true}); });
 $('pScale').addEventListener('pointerdown', e => { if(e.target.closest('button')) e.stopPropagation(); });
 $('pScale').addEventListener('click', e => { const b = e.target.closest('button'); if(b && ui.pres){ ui.fineT = true; settleP(+b.dataset.pt, () => { presT = setTimeout(toMood, 700); }); } });
 $('backBtn').addEventListener('click', () => { cancelAnimationFrame(anim); D.h = 0; D.w = 0; D.c = false; setEn(false); setFine(false); showHint(); paint(); temp.focus({preventScroll:true}); });
-temp.addEventListener('pointerdown', e => { endIntro(); if(ui.fine){ drag = null; return; } cancelAnimationFrame(anim); goal = hGoal = wGoal = eGoal = null; clearTimeout(keyT); clearTimeout(presT); drag = {x:e.clientX, y:e.clientY, v:D.v, h:D.h, w:D.w, e:D.e, pp:P.p, moved:false}; try{ temp.setPointerCapture(e.pointerId); }catch(_){} });
+temp.addEventListener('pointerdown', e => { endIntro(); if(ui.fine || ui.cz){ drag = null; return; } cancelAnimationFrame(anim); goal = hGoal = wGoal = eGoal = null; clearTimeout(keyT); clearTimeout(presT); drag = {x:e.clientX, y:e.clientY, v:D.v, h:D.h, w:D.w, e:D.e, pp:P.p, moved:false}; try{ temp.setPointerCapture(e.pointerId); }catch(_){} });
 temp.addEventListener('pointermove', e => {
   if(!drag) return; const x = e.clientX, y = e.clientY;
   if(ui.pres){ if(!drag.moved){ if(Math.abs(x - drag.x) < 5) return; drag.moved = true; ui.drag = true; drag.x = x; }
@@ -1990,20 +2176,21 @@ temp.addEventListener('pointermove', e => {
 const endDrag = () => { if(!drag) return; const d = drag; drag = null; ui.drag = false;
   if(ui.pres){ settleP(P.p, () => { buzz('medium'); presT = setTimeout(toMood, d.moved ? 700 : 0); }); return; }   /* letting go picks it; after a beat the mood step follows. A plain tap keeps what is showing. */
   if(!d.moved && ui.noticed) return;      /* a tap while a check-in is open does nothing */
-  D.touched = true; if(ui.en) settleE(D.e, () => { buzz('success'); commit(); }); else if(ui.fine){} else settle(D.v, () => { buzz('medium'); toFine(); }); };
+  D.touched = true; if(ui.en) settleE(D.e, () => { buzz('success'); commit(); }); else if(ui.fine){} else settle(D.v, () => { buzz('medium'); toCz(); }); };
 temp.addEventListener('pointerup', endDrag); temp.addEventListener('pointercancel', endDrag);
-temp.addEventListener('wheel', e => { e.preventDefault(); if(ui.fine) return; endIntro(); cancelAnimationFrame(anim); goal = hGoal = wGoal = eGoal = null; ui.drag = true; reopen();
+temp.addEventListener('wheel', e => { e.preventDefault(); if(ui.fine || ui.cz) return; endIntro(); cancelAnimationFrame(anim); goal = hGoal = wGoal = eGoal = null; ui.drag = true; reopen();
   if(ui.pres){ ui.drag = false; clearTimeout(presT); const dd = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; P.p = Math.max(-1, Math.min(1, P.p + dd*.004)); ui.fineT = true; paint(); clearTimeout(wheelT); wheelT = setTimeout(() => settleP(P.p, () => { presT = setTimeout(toMood, 700); }), 300); return; }
   if(ui.en){ ui.fineT = true; D.e = Math.max(0, Math.min(4, D.e - e.deltaY*0.01)); }
   else if(!ui.fine) D.v = Math.max(0, Math.min(600, D.v - e.deltaY*0.5));
   else { const lv = lvOf(D.v), [a, b] = hRange(lv); ui.fineT = true; D.h = Math.max(a, Math.min(b, D.h + e.deltaX*0.012)); D.w = coreAt(lv, D.h) ? Math.max(-2, Math.min(2, D.w - e.deltaY*0.012)) : 0; }
   D.touched = true; paint();
-  clearTimeout(wheelT); wheelT = setTimeout(() => { ui.drag = false; if(ui.en) settleE(D.e); else settle(D.v, ui.fine ? null : toFine); }, 420); }, {passive:false});
+  clearTimeout(wheelT); wheelT = setTimeout(() => { ui.drag = false; if(ui.en) settleE(D.e); else settle(D.v, ui.fine ? null : toCz); }, 420); }, {passive:false});
 temp.addEventListener('keydown', e => {
   if(e.target !== temp) return;
   const up = {ArrowUp:1, ArrowDown:-1, PageUp:2, PageDown:-2}[e.key], side = {ArrowRight:1, ArrowLeft:-1}[e.key];
   if(!up && !side && !['Home','End','Enter','Escape'].includes(e.key)) return;
   e.preventDefault(); clearTimeout(keyT); clearTimeout(presT);
+  if(ui.cz){ endIntro(); const b = $('czg').querySelector('button'); if(b) b.focus(); return; }
   if(ui.pres){ ui.fineT = true; const cur = pGoal != null ? pGoal : Math.round(P.p);
     if(side) settleP(cur + side, () => { presT = setTimeout(toMood, 1100); }); else if(e.key === 'Enter' || up) settleP(cur, toMood); else if(e.key === 'Home') settleP(-1); else if(e.key === 'End') settleP(1);
     return; }
@@ -2019,9 +2206,9 @@ temp.addEventListener('keydown', e => {
     return; }
   /* step one: the mood. A short pause, or Enter, moves on to the pad. */
   const base = goal != null ? goal : Math.round(D.v/100)*100;
-  if(e.key === 'Enter'){ settle(base, toFine); return; }
+  if(e.key === 'Enter'){ settle(base, toCz); return; }
   if(e.key === 'Escape') return;
-  settle(e.key === 'Home' ? 0 : e.key === 'End' ? 600 : base + (up || side)*100); keyT = setTimeout(toFine, 900);
+  settle(e.key === 'Home' ? 0 : e.key === 'End' ? 600 : base + (up || side)*100); keyT = setTimeout(toCz, 900);
 });
 /* leaving the app mid-way still keeps what was picked so far */
 document.addEventListener('visibilitychange', () => { if(document.hidden && (ui.fine || ui.en) && !ui.noticed && !drag) commit(); });
@@ -2165,7 +2352,7 @@ const dist = (a,b) => { const k = Math.cos(a.lat*Math.PI/180), dx = (a.lng-b.lng
 function realize(){
   if(ui.noticed) return; buzz('success');
   const lv = lvOf(D.v);
-  const rec = {id:'l' + Date.now().toString(36) + Math.random().toString(36).slice(2,5), t:Date.now(), v:lv, core:D.c ? coreAt(lv, D.h) : '', word:D.c ? wordAt(lv, D.h, D.w) : '', when:D.when || '', en:Math.max(0, Math.min(4, Math.round(D.e))), note:'', place:'', geo:null, af:store.logs.filter(l => !l.ex).length % AFFIRM.length};
+  const rec = {id:'l' + Date.now().toString(36) + Math.random().toString(36).slice(2,5), t:Date.now(), v:lv, core:D.c ? coreAt(lv, D.h) : '', word:D.c ? wordAt(lv, D.h, D.w) : '', when:D.when || '', cause:D.cz || '', cs:D.czs || 0, en:Math.max(0, Math.min(4, Math.round(D.e))), note:'', place:'', geo:null, af:store.logs.filter(l => !l.ex).length % AFFIRM.length};
   store.logs.push(rec); save();
   notifOn(false);
   /* the place is added by itself when the device shares its location: a named spot within 200 m is recognised */
@@ -2227,6 +2414,8 @@ function openSheet(kind, T, back, flow){
     actions = `<div class="sh-actions"><button type="button" class="btn g" data-a="del">Delete</button><button type="button" class="btn w" data-a="close">Done</button></div>`;
   } else if(kind === 'cause'){
     body = `<div class="sh-top">${X}<span style="width:38px"></span></div><div class="czwrap" id="shCz"></div>`;
+  } else if(kind === 'pins'){
+    body = `<div class="sh-top">${X}<span style="width:38px"></span></div><div id="shPins" style="display:grid;gap:4px"></div>`;
   } else if(kind === 'marks'){
     body = `<div class="sh-top">${X}<div class="mkseg" role="group" aria-label="Which collection">${['crown','skull'].map(m => `<button type="button" data-mk="${m}" aria-pressed="${(ui.mkTab === 'skull' ? 'skull' : 'crown') === m}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${MK[m]}"/></svg>${m === 'crown' ? 'Highlights' : 'Low points'}</button>`).join('')}</div><span style="width:38px"></span></div><div id="shMk" style="display:grid;gap:14px"></div>`;
   } else {   /* places map */
@@ -2234,12 +2423,13 @@ function openSheet(kind, T, back, flow){
       <h2>where you felt what</h2><div class="mapcard"><div class="map" id="shMap"></div></div><p class="sec-h" style="opacity:1;color:var(--muted);font-family:var(--font-display)">exact spots</p><div class="spots" id="shSpots"></div>`;
     actions = `<div class="sh-actions"><button type="button" class="btn w" data-a="close">Done</button></div>`;
   }
-  sh.innerHTML = `<div class="sh${kind === 'map' ? ' plain' : ''}${kind === 'chat' ? ' chat' : ''}${kind === 'wrap' ? ' wrapsh' : ''}" id="shBox" role="dialog" aria-modal="true" style="--g1:${g[0]};--g2:${g[1]};${shInk.css()}">${body}${actions}</div>`;
+  sh.innerHTML = `<div class="sh${kind === 'pins' ? ' pinsh' : ''}${kind === 'map' ? ' plain' : ''}${kind === 'chat' ? ' chat' : ''}${kind === 'wrap' ? ' wrapsh' : ''}" id="shBox" role="dialog" aria-modal="true" style="--g1:${g[0]};--g2:${g[1]};${shInk.css()}">${body}${actions}</div>`;
   sh.hidden = false;
   if(kind === 'wheel') drawWheel();
   if(kind === 'chat') drawChat(false);
   if(kind === 'cause'){ SH.step = T.cause ? 'say' : 'pick'; drawCause(); }
   if(kind === 'marks') drawMarks();
+  if(kind === 'pins') drawPins();
   if($('shPlaces')) drawPlaces();
   if($('shMap')) drawMap();
 }
@@ -2294,6 +2484,7 @@ const CZ = [
   {k:'money', name:'Money', sub:'spending, earning, worrying', ic:'<ellipse cx="32" cy="17" rx="20" ry="8.5"/><path d="M12 17v10c0 4.700 9 8.500 20 8.500s20-3.800 20-8.500V17M12 27v10c0 4.700 9 8.500 20 8.500s20-3.800 20-8.500V27M12 37v10c0 4.700 9 8.500 20 8.500s20-3.800 20-8.500V37"/>'},
   {k:'time', name:'Time', sub:'the past, the future, this moment', ic:'<circle cx="32" cy="35" r="21"/><path d="M32 22v13l9 6M25 6h14M32 6v8"/>'},
   {k:'knowledge', name:'Knowledge', sub:'something I learned or figured out', ic:'<path d="M32 6a17 17 0 0 0-10 30.800c2 1.600 3 3.400 3 5.200v2h14v-2c0-1.800 1-3.600 3-5.200A17 17 0 0 0 32 6zM25 51h14M28 57h8"/>'},
+  {k:'context', name:'Context', sub:'where I was, what was around me', ic:'<path d="M8 56h48M14 56V30l18-15 18 15v26M26 56V40h12v16"/>'},
 ].map(c => ({...c, ic:c.ic.replace(/\.(\d)00/g, '.$1')}));
 const CZ_ART = {
   energy:'<path class="d" d="M66 6 26 62h22L38 108l50-62H64z" transform="translate(7 7)"/><path class="s zz" d="M66 6 26 62h22L38 108l50-62H64z"/><path class="l" d="M12 30l11 6M8 58h13M100 80l11 6M100 54h13M20 94l9-9M96 22l8-9"/>',
@@ -2302,6 +2493,7 @@ const CZ_ART = {
   time:'<g transform="rotate(12 60 60)"><path class="d" d="M30 10h60v10L67 60l23 40v10H30v-10l23-40-23-40z" transform="translate(7 7)"/><path class="s" d="M30 10h60v10L67 60l23 40v10H30v-10l23-40-23-40z"/><path class="k" d="M40 22h40L60 52z"/><path class="k sand" d="M58 56h4v24h-4z"/><path class="k" d="M38 104l22-20 22 20z"/></g><path class="l" d="M6 40l9 4M104 90l9 4M6 70h9M102 20l8-5"/>',
   knowledge:'<path class="d" d="M60 8 88 22l8 28-16 24v12H40V74L24 50l8-28z" transform="translate(7 7)"/><path class="s" d="M60 8 88 22l8 28-16 24v12H40V74L24 50l8-28z"/><path class="kl" d="M44 44l8 13 8-12 8 12 8-13M52 86V60M68 86V60"/><path class="s" d="M42 92h36v8H42zM48 104h24v7H48z"/><path class="l zz" d="M8 18l9 6M112 18l-9 6M2 50h11M118 50h-11M60 0v-4"/>',
 };
+CZ_ART.context = '<path class="d" d="M16 104V56L62 18l46 38v48z" transform="translate(7 7)"/><path class="s" d="M16 104V56L62 18l46 38v48z"/><path class="k" d="M48 104V72h28v32z"/><path class="l zz" d="M4 112h118"/>';
 const czArt = c => `<svg class="cza" viewBox="0 0 126 126" aria-hidden="true">${CZ_ART[c.k]}</svg>`;
 const czOf = k => CZ.find(c => c.k === k);
 const czIcon = c => `<svg class="czi" viewBox="0 0 64 64" aria-hidden="true">${c.ic}</svg>`;
@@ -2525,8 +2717,8 @@ function buildWrap(k, keepI){
   const hAll = [], lAll = []; for(let d = 0; d < 30; d++) logsFor(addDays(k, -d)).forEach(l => { if(l.mark === 'crown') hAll.push(l); else if(l.mark === 'skull') lAll.push(l); });
   const Hs = hAll.some(l => !l.ex) ? hAll.filter(l => !l.ex) : hAll, Ls = lAll.some(l => !l.ex) ? lAll.filter(l => !l.ex) : lAll, binOf = l => Math.min(3, Math.floor(dm(l.t)/360));
   const hc = topOf(Hs.map(l => l.cause), 2), hb = Hs.length >= 3 ? topOf(Hs.map(binOf), 2) : null, hp = topOf(Hs.map(l => (placeOf(l.place) || {}).name), 2), lc = topOf(Ls.map(l => l.cause), 2), lb = Ls.length >= 3 ? topOf(Ls.map(binOf), 2) : null;
-  const DO = {energy:'move your body or protect your sleep', people:'make room for someone you like', money:'spend a little on something that matters to you', time:'give yourself one unhurried hour', knowledge:'learn or figure out one small thing'};
-  const WATCH = {energy:'your energy', people:'the people around you', money:'money worries', time:'where your mind wanders', knowledge:'the things you don’t know yet'};
+  const DO = {energy:'move your body or protect your sleep', people:'make room for someone you like', money:'spend a little on something that matters to you', context:'spend time somewhere that inspires you', time:'give yourself one unhurried hour', knowledge:'learn or figure out one small thing'};
+  const WATCH = {energy:'your energy', people:'the people around you', money:'money worries', time:'where your mind wanders', knowledge:'the things you don’t know yet', context:'your surroundings'};
   const qv = hc ? DO[hc[0]] + (hb ? ` in the ${BINS[hb[0]].slice(0, -1)}` : '') : Hs.length ? 'notice what your next highlight has in common with the last' : 'crown one moment as it happens';
   const q = `${isT ? 'Tomorrow' : 'Next time'}, ${qv}.`;
   const why = hc ? `${hc[1]} of your last ${Hs.length} highlights came from ${czOf(hc[0]).name.toLowerCase()}${hp ? `, often at ${esc(hp[0])}` : ''}.` : Hs.length ? 'Your highlights don’t share a cause yet. Add what caused them and this gets sharper.' : 'No highlights marked yet. The crown on a check-in starts the collection.';
@@ -2665,6 +2857,7 @@ sheet.addEventListener('keydown', e => { if(!SH) return; if(e.key === 'Escape') 
 $('palBtn').addEventListener('click', () => { const R = noticedRec(); if(R) openSheet('wheel', R, null, true); });
 $('noteBtn').addEventListener('click', () => { const R = noticedRec(); if(R) openSheet('cause', R, null, true); });
 $('mkBtn').addEventListener('click', () => openSheet('marks', null));
+$('colBtn').addEventListener('click', () => openSheet('pins', null));
 $('okBtn').addEventListener('click', ending);
 $('noted').addEventListener('click', e => { const go = e.target.closest('#ndWrap'); endDone(); if(go) setTimeout(() => openWrap(TODAY()), reduced() ? 30 : 580); });
 $('wrapBtn').addEventListener('click', () => openWrap(ui.day));
@@ -2681,17 +2874,17 @@ $('prev').addEventListener('click', () => go(-1));
 $('next').addEventListener('click', () => go(1));
 $('dayLabel').addEventListener('click', () => { ui.day = TODAY(); ui.scope = 'day'; renderChart(); });
 $('exNote').addEventListener('click', () => { store.logs = store.logs.filter(l => !l.ex); const used = new Set(store.logs.map(l => l.place)); store.places = store.places.filter(p => !p.ex || used.has(p.id)); if(!realPlace(D.place)) D.place = ''; save(); paintDraft(); renderChart(); toast('examples cleared · the thread is yours'); });
-let rs; window.addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(renderChart, 120); });
+let rs; window.addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { renderChart(); if(ui.fine) sizeMx(); }, 120); });
 setInterval(() => { if($('sheet').hidden) renderChart(); }, 60000);
 
 { const SV = (d, w) => `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="${w || 2}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-  $('viTop').innerHTML = tinyFace('done', 6, 0); $('viBot').innerHTML = tinyFace('done', 0, 1);
-  const bat = f => SV(`<path d="M10 2.5h4"/><rect x="6.5" y="4.5" width="11" height="17" rx="3"/>${f ? '<rect x="9" y="7.5" width="6" height="11" rx="1.2" fill="#fff" stroke="none"/>' : '<path d="M9.5 18.5h5" stroke-width="1.6" opacity=".6"/>'}`);
+  $('viTop').innerHTML = SV('<circle cx="12" cy="12" r="9.5"/><circle cx="8.8" cy="9.8" r=".9" fill="#fff"/><circle cx="15.2" cy="9.8" r=".9" fill="#fff"/><path d="M7.8 13.6q4.2 4.2 8.4 0"/>', 1.6); $('viBot').innerHTML = SV('<circle cx="12" cy="12" r="9.5"/><circle cx="8.8" cy="9.8" r=".9" fill="#fff"/><circle cx="15.2" cy="9.8" r=".9" fill="#fff"/><path d="M7.8 17q4.2-4.2 8.4 0"/>', 1.6);
+  const bat = f => SV(`<path d="M10 2.5h4"/><rect x="6.5" y="4.5" width="11" height="17" rx="2.5"/>${f ? '<rect x="9" y="7.2" width="6" height="11.6" rx="1" fill="#fff" stroke="none"/>' : ''}`, 1.6);
   $('eiTop').innerHTML = bat(true); $('eiBot').innerHTML = bat(false);
   const sun = SV(`<circle cx="12" cy="12" r="4" fill="#fff"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>`);
   const halo = SV(`<circle cx="12" cy="12" r="7.5" stroke-width="3" opacity=".45"/><circle cx="12" cy="12" r="7.5" stroke-width="1.4" stroke-dasharray="1.5 3"/>`);
   $('piL').innerHTML = sun; $('piR').innerHTML = halo;
-  const icons = [SV('<path d="M7 3h10M7 21h10M8 3c0 6 4 6 4 9s-4 3-4 9M16 3c0 6-4 6-4 9s4 3 4 9"/>'), SV('<circle cx="12" cy="12" r="9"/><path d="M8.5 14q3.5 3 7 0"/><circle cx="9" cy="10" r=".6" fill="#fff"/><circle cx="15" cy="10" r=".6" fill="#fff"/>'), SV('<path d="M3 8h11l5 4-5 4H3z"/><circle cx="14" cy="12" r="1" fill="#fff"/>'), SV('<path d="M10 2.5h4"/><rect x="6.5" y="4.5" width="11" height="17" rx="3"/><path d="M12.5 8 10 13h3l-1.5 4"/>')];
+  const icons = [SV('<path d="M7 3h10M7 21h10M8 3c0 6 4 6 4 9s-4 3-4 9M16 3c0 6-4 6-4 9s4 3 4 9"/>'), SV('<circle cx="12" cy="12" r="9"/><path d="M8.5 14q3.5 3 7 0"/><circle cx="9" cy="10" r=".6" fill="#fff"/><circle cx="15" cy="10" r=".6" fill="#fff"/>'), SV('<circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="1.6"/><circle cx="19.5" cy="5" r="1.6"/><circle cx="4.5" cy="19" r="1.6"/><circle cx="19.5" cy="19" r="1.6"/><path d="M6 6.4 9.8 10M18 6.4 14.2 10M6 17.6 9.8 14M18 17.6 14.2 14"/>'), SV('<path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.800-6.500 11-6.500 11z"/><circle cx="12" cy="10.5" r="2.3"/>'.replace(/\.(\d)00/g, '.$1')), SV('<path d="M10 2.5h4"/><rect x="6.5" y="4.5" width="11" height="17" rx="3"/><path d="M12.5 8 10 13h3l-1.5 4"/>')];
   $('steps').innerHTML = icons.map(ic => `<div><i></i>${ic}</div>`).join(''); }
 /* the first time, three lines say what this is for */
 if(store.onb) $('onb').remove();
