@@ -1341,6 +1341,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 .ia-spark{opacity:0;animation:iaSpark .7s ease-out .4s}
 @keyframes iaSpark{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
 .ia-boltin{opacity:0;animation:upIn .4s ease 1.2s forwards}
+/* a question replaces the selector at once: no fading copy of it underneath */
+.app.introOn .facewrap,.app.introOn .vscale,.app.introOn .pscale,.app.introOn .mx,.app.introOn .czs,.app.introOn .steps ~ .stepback{transition:none!important}
+.app.introOn .facewrap,.app.introOn .vscale,.app.introOn .pscale,.app.introOn .mx,.app.introOn .czs{transition:none!important;opacity:0!important}
 @font-face {
   font-family: 'Figtree';
   font-style: normal;
@@ -1602,7 +1605,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
         <svg id="pic" viewBox="-110 -110 220 220" aria-hidden="true"><defs><filter id="pblur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur id="pbl" stdDeviation="0"/></filter></defs>
           <path id="pHalo" fill="#fff" fill-rule="evenodd" filter="url(#pblur)"/><path id="pRing" fill="#fff" fill-rule="evenodd" filter="url(#pblur)"/><circle id="pPing" fill="none" stroke="#fff" stroke-width="2"/><circle id="pDot" fill="#fff"/></svg>
         <div class="plab" aria-hidden="true"><b data-i="0">past</b><b data-i="1">present</b><b data-i="2">future</b></div>
-        <div class="psay" aria-live="polite"><p data-i="0">My thoughts are in the past</p><p data-i="1">Fully present, here and now</p><p data-i="2">I think about the future <i>(that may or may not happen…)</i></p></div>
+        <div class="psay" aria-live="polite"><p data-i="0">My thoughts are in the past</p><p data-i="1">Fully here and now</p><p data-i="2">I think about the future <i>(that may or may not happen…)</i></p></div>
       </div>
       <svg id="batt" viewBox="-100 -100 200 200" aria-hidden="true">
         <defs><clipPath id="bClip"><path id="bClipP"/></clipPath></defs>
