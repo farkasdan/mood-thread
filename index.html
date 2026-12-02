@@ -244,8 +244,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 /* after "Feeling noticed": the blob steps back and the affirmation takes the stage */
 #face{transition:width .5s cubic-bezier(.3,.7,.2,1),height .5s cubic-bezier(.3,.7,.2,1)}
 #batt{width:min(220px,54vw,29vh);height:min(220px,54vw,29vh);overflow:visible;display:none;color:#fff}
-#batt .bf ellipse{fill:var(--g1)}
-#batt .bf path{fill:none;stroke:var(--g1);stroke-width:5;stroke-linecap:round}
 .app.energy #batt{display:block}
 .app.energy #face{display:none}
 .app.energy .backb{display:block}
@@ -830,6 +828,71 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 @keyframes onbDrift{0%{transform:translate(-6px,2px);opacity:.9}60%,100%{transform:translate(10px,-4px);opacity:.25}}
 @keyframes onbGrow{from{transform:scaleY(0)}}
 @media (max-height:620px){.onb-row{grid-template-columns:minmax(0,1fr) 70px;gap:16px}.onb-ill{width:70px;height:70px}.onb-row p{font-size:18px}}
+/* ---- the check-in, step by step ---- */
+.hint,.hscale,.wscale,.wlab,.backb,.presb{display:none!important}
+/* progress across the four steps */
+.steps{position:absolute;top:6px;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,44px);gap:7px;pointer-events:none;transition:opacity .3s;z-index:3}
+.steps div{display:grid;justify-items:center;gap:6px}
+.steps i{display:block;width:100%;height:4px;border-radius:2px;background:rgba(255,255,255,.28);transition:background .3s}
+.steps svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.4;transition:opacity .3s,transform .3s}
+.steps .done i{background:rgba(255,255,255,.85)}.steps .done svg{opacity:.75}
+.steps .cur i{background:#fff;box-shadow:0 0 8px rgba(255,255,255,.7)}.steps .cur svg{opacity:1;transform:scale(1.15)}
+.app.noticed .steps,.app.dashOpen .steps{opacity:0}
+/* back one step */
+.stepback{position:absolute;top:2px;left:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:4;transition:opacity .25s}
+.stepback svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.app[data-step="0"] .stepback,.app.noticed .stepback,.app.dashOpen .stepback{opacity:0;pointer-events:none}
+/* the question that opens each step */
+.intro{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;padding:0 30px;text-align:center;pointer-events:none;opacity:0;transition:opacity .3s}
+.intro p{margin:0;font-family:var(--font-mood);font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 0;font-size:clamp(30px,8.6vw,38px);line-height:1.12;text-wrap:balance}
+.intro-ic svg{width:min(130px,34vw);height:min(130px,34vw);overflow:visible;color:#fff}
+.app.introOn .intro{opacity:1}
+.app.introOn .intro-ic{animation:introPop .55s cubic-bezier(.3,1.5,.5,1)}
+.app.introOn .intro p{animation:upIn .5s ease .08s backwards}
+@keyframes introPop{from{opacity:0;transform:scale(.6)}}
+.facewrap,.vscale,.pscale,.mx{transition:opacity .35s ease}
+.app.introOn .facewrap,.app.introOn .vscale,.app.introOn .pscale,.app.introOn .mx{opacity:0!important;pointer-events:none}
+/* the pills: a ball sliding inside, with small signs at the ends */
+.vscale{right:12px!important;width:46px!important;top:13%!important;bottom:13%!important;opacity:1!important}
+.vpill{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:9px 0;gap:4px;border:1.5px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12);border-radius:999px}
+.vscale .vs-line{position:relative;flex:1;width:100%;margin:15px 0;background:none;display:block}
+.vscale .vs-line::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.3);border-radius:1px}
+.vscale .vs-line b{position:absolute;left:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.22)}
+.vi{display:grid;place-items:center;width:26px;height:26px;color:#fff}
+.vi svg{width:24px;height:24px;overflow:visible}
+.escale{display:none}
+.app.energy .escale{display:block}
+.app.pres .vscale,.app.fine .vscale,.app.energy .vscale:not(.escale),.app.noticed .vscale,.app.dashOpen .vscale{opacity:0!important;pointer-events:none}
+.facewrap{right:62px}
+.app.pres .facewrap{right:0}
+.hpill{display:flex;align-items:center;gap:6px;height:48px;padding:0 9px;border:1.5px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12);border-radius:999px}
+.hi{display:grid;place-items:center;width:28px;height:28px;flex:none}
+.hi svg{width:26px;height:26px;overflow:visible}
+.pscale .ptrack{flex:1;height:100%;margin:0 15px;background:none}
+.pscale .ptrack::before{content:"";position:absolute;top:50%;left:0;right:0;height:2px;margin-top:-1px;background:rgba(255,255,255,.3);border-radius:1px}
+.pscale .ptrack b{width:32px;height:32px;margin:-16px 0 0 -16px;box-shadow:0 4px 12px rgba(0,0,0,.22)}
+.pscale{left:26px!important;right:26px!important;bottom:6px!important}
+.pends{margin:6px 0 0!important}
+.pends button:first-child{padding-left:12px}.pends button:last-child{padding-right:12px}
+/* a nudge of the ball shows which way to swipe */
+.app.nudge #pKnob{animation:nudgeX 1s ease-in-out 2}
+.app.nudge #mark,.app.nudge #eKnob{animation:nudgeY 1s ease-in-out 2}
+@keyframes nudgeX{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+@keyframes nudgeY{25%{transform:translateY(-9px)}75%{transform:translateY(9px)}}
+/* naming the feeling: a matrix in the lower half */
+.app.fine .facewrap{top:calc(25% + 22px);right:0}
+.app.fine #face{width:min(130px,34vw,16vh);height:min(130px,34vw,16vh)}
+.app.fine .word{font-size:34px}
+.mx{display:none;position:absolute;left:12px;right:12px;bottom:6px;top:50%;flex-direction:column;justify-content:flex-end;gap:8px;touch-action:none}
+.app.fine .mx{display:flex}
+.mxg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:6px}
+.mxc{display:grid;gap:6px;align-content:end}
+.mx button{border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.1);color:#fff;border-radius:14px;padding:10px 1px;font:inherit;font-weight:400;font-size:min(3.3vw,14px);line-height:1.15;cursor:pointer;white-space:nowrap;letter-spacing:-.01em;transition:background .15s,color .15s,transform .15s;-webkit-user-select:none;user-select:none}
+.mx button.core{font-weight:600;background:rgba(255,255,255,.2)}
+.mx button.on{background:#fff;color:var(--g1);border-color:#fff;transform:scale(1.06)}
+.mx .mxskip{align-self:center;border:0;background:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;padding:6px 10px}
+.app.fine .defn{opacity:.95!important;min-height:2.8em}
+@media (max-height:640px){.mx button{padding:7px 1px}.app.fine .facewrap{top:calc(24% + 20px)}.app.fine #face{width:13vh;height:13vh}.app.fine .word{font-size:27px}.app.fine .defn{font-size:12.5px}}
 @font-face {
   font-family: 'Figtree';
   font-style: normal;
@@ -1086,12 +1149,15 @@ input,textarea{-webkit-user-select:text;user-select:text}
         <div class="psay" aria-live="polite"><p data-i="0">I’m thinking about what happened <i>(but I can’t change it).</i></p><p data-i="1">I’m in the present, with the past’s experience, building the future. <i>But fully immersed in the now.</i></p><p data-i="2">I worry about the future <i>(that might not happen).</i></p></div>
       </div>
       <svg id="batt" viewBox="-100 -100 200 200" aria-hidden="true">
-        <defs><clipPath id="bClip"><rect x="-40" y="-58" width="80" height="128" rx="16"/></clipPath></defs>
-        <g id="bAll"><rect x="-17" y="-81" width="34" height="18" rx="7" fill="currentColor" fill-opacity=".92"/>
-          <rect x="-47" y="-65" width="94" height="142" rx="23" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="5"/>
-          <g clip-path="url(#bClip)"><path id="bLiq" fill="currentColor" fill-opacity=".66"/><circle id="bB1" r="3.6" fill="currentColor"/><circle id="bB2" r="2.6" fill="currentColor"/><circle id="bB3" r="3" fill="currentColor"/></g>
-          <g class="bf"><ellipse id="bEL" cx="-15" cy="2" rx="5.2"/><ellipse id="bER" cx="15" cy="2" rx="5.2"/><path id="bM"/></g></g>
-        <g fill="currentColor" font-family="Outfit,sans-serif"><path id="bK1" d="M4 -24l-13 19h9l-6 17 17 -23h-9z"/><path id="bK2" d="M4 -24l-13 19h9l-6 17 17 -23h-9z"/>
+        <defs><clipPath id="bClip"><path id="bClipP"/></clipPath></defs>
+        <g id="bAll">
+          <path d="M-15 -86h30a7 7 0 0 1 7 7v9h-44v-9a7 7 0 0 1 7-7z" fill="#fff" fill-opacity=".34"/>
+          <path id="bBody" fill="#fff" fill-opacity=".2"/><path id="bBody2" fill="#fff" fill-opacity=".16" transform="translate(3 3)"/>
+          <g clip-path="url(#bClip)"><path id="bLiq"/><path id="bLiqH" fill="#fff" fill-opacity=".22"/><circle id="bB1" r="3.6" fill="#fff"/><circle id="bB2" r="2.6" fill="#fff"/><circle id="bB3" r="3" fill="#fff"/></g>
+          <circle id="bCL" cx="-30" cy="22" r="9" fill="#fff" fill-opacity=".28"/><circle id="bCR" cx="30" cy="22" r="9" fill="#fff" fill-opacity=".28"/>
+          <ellipse id="bEL" cx="-17" cy="4" rx="7" fill="#fff"/><ellipse id="bER" cx="17" cy="4" rx="7" fill="#fff"/>
+          <path id="bM" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></g>
+        <g fill="#fff" font-family="Outfit,sans-serif"><path id="bK1" d="M4 -24l-13 19h9l-6 17 17 -23h-9z"/><path id="bK2" d="M4 -24l-13 19h9l-6 17 17 -23h-9z"/>
           <path id="bS1" d="M0 -9Q0 0 9 0Q0 0 0 9Q0 0 -9 0Q0 0 0 -9Z"/><path id="bS2" d="M0 -9Q0 0 9 0Q0 0 0 9Q0 0 -9 0Q0 0 0 -9Z"/><text id="bZ1" font-size="24" font-weight="700">z</text><text id="bZ2" font-size="16" font-weight="700">z</text></g>
       </svg>
       <svg id="face" viewBox="-100 -100 200 200" aria-hidden="true">
@@ -1127,10 +1193,15 @@ input,textarea{-webkit-user-select:text;user-select:text}
         <p class="am" id="amText"></p>
       </div>
     </div>
-    <div class="vscale" aria-hidden="true"><div class="vs-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b id="mark"></b></div></div>
+    <div class="vscale" aria-hidden="true"><div class="vpill"><span class="vi" id="viTop"></span><div class="vs-line"><b id="mark"></b></div><span class="vi" id="viBot"></span></div></div>
+    <div class="vscale escale" aria-hidden="true"><div class="vpill"><span class="vi" id="eiTop"></span><div class="vs-line"><b id="eKnob"></b></div><span class="vi" id="eiBot"></span></div></div>
+    <div class="steps" id="steps" aria-hidden="true"></div>
+    <button type="button" class="stepback" id="stepBack" aria-label="Back to the previous step"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
+    <div class="intro" id="intro" aria-live="polite"><div class="intro-ic" id="introIc"></div><p id="introT"></p></div>
+    <div class="mx" id="mx"></div>
     <button type="button" class="backb" id="backBtn">‹ change mood</button>
     <button type="button" class="backb presb" id="presBtn"></button>
-    <div class="pscale" id="pScale"><div class="ptrack"><i style="left:0"></i><i style="left:50%"></i><i style="left:100%"></i><b id="pKnob"></b></div><div class="pends"><button type="button" data-pt="-1">past</button><button type="button" data-pt="0">present</button><button type="button" data-pt="1">future</button></div></div>
+    <div class="pscale" id="pScale"><div class="hpill"><span class="hi" id="piL"></span><div class="ptrack"><b id="pKnob"></b></div><span class="hi" id="piR"></span></div><div class="pends"><button type="button" data-pt="-1">past</button><button type="button" data-pt="0">present</button><button type="button" data-pt="1">future</button></div></div>
     <div class="wscale" id="wscale" aria-hidden="true"><div class="vs-line"><i></i><i></i><i class="mid"></i><i></i><i></i><b id="wMark"></b></div></div>
     <span class="wlab" id="wU" aria-hidden="true"></span><span class="wlab" id="wD" aria-hidden="true"></span>
     <div class="hscale" id="hscale" aria-hidden="true"><span id="hL"></span><div class="hs-line" id="hsLine"></div><span id="hR"></span></div>
@@ -1602,17 +1673,27 @@ function drawFace(ts){
 }
 /* energy: a battery that fills as you swipe up. Flat, it slumps and dozes; full, it fizzes. */
 const EN = ['drained','low','steady','charged','buzzing'];
+const BATC = ['#FF3B3B', '#FF6A1E', '#FF9A1E', '#B4E01E', '#3EE06A'];
+const battCol = e => { const i = Math.min(3, Math.floor(e)), t = e - i; return mixRGB(BATC[i], BATC[i + 1], t); };
+const softBox = (a, b2, sd, T) => { let d = ''; for(let i = 0; i <= 64; i++){ const th = i/64*6.2832, c = Math.cos(th), sn = Math.sin(th), r = Math.pow(Math.pow(Math.abs(c)/a, 4) + Math.pow(Math.abs(sn)/b2, 4), -.25)*(1 + .025*Math.sin(3*th + sd + T/900) + .018*Math.sin(5*th + sd*1.7 - T/1300)); d += (i ? 'L' : 'M') + (r*c).toFixed(1) + ' ' + (8 + r*sn).toFixed(1); } return d + 'Z'; };
 function drawBatt(ts){
-  const e = Math.max(0, Math.min(4, D.e)), f = .06 + e/4*.88, top = 69 - f*126, amp = 1.6 + e*1.1, cl = x => Math.max(0, Math.min(1, x)), set = (id, k, v) => $(id).setAttribute(k, v), op = (id, v) => $(id).style.opacity = cl(v).toFixed(2);
-  let d = `M-41 72L-41 ${top.toFixed(1)}`; for(let x = -41; x <= 41; x += 6.8) d += `L${x.toFixed(1)} ${(top + amp*Math.sin(x/11 + ts/260) + amp*.5*Math.sin(x/6 - ts/170)).toFixed(1)}`; set('bLiq', 'd', d + 'L41 72Z');
-  [['bB1',-20,0],['bB2',6,.4],['bB3',24,.75]].forEach(([id, x, o]) => { const p = (ts/(2700 - e*400) + o) % 1; set(id, 'cx', (x + 3*Math.sin(ts/300 + o*9)).toFixed(1)); set(id, 'cy', (68 - p*(66 - top)).toFixed(1)); op(id, e < .5 ? 0 : .95*Math.sin(Math.PI*p)); });
-  const low = cl(1 - e/1.2), hi = cl((e - 2.7)/1.3), blink = (ts % 3600) > 3480 ? .15 : 1, ry = Math.max(.9, (1.1 + 1.55*e)*blink*(1 - .5*low*(.5 + .5*Math.sin(ts/1300))));
-  set('bEL', 'ry', ry.toFixed(2)); set('bER', 'ry', ry.toFixed(2)); set('bM', 'd', `M-11 20Q0 ${(15.5 + 3.4*e).toFixed(1)} 11 20`);
-  for(const [id, o, x, y] of [['bZ1',0,56,-44],['bZ2',.45,70,-62]]){ const p = (ts/2600 + o) % 1; set(id, 'transform', `translate(${(x + 12*p).toFixed(1)} ${(y - 22*p).toFixed(1)})`); op(id, low*Math.sin(Math.PI*p)); }
-  for(const [id, x, y, ph] of [['bK1',-76,-22,0],['bK2',78,22,2.1]]){ set(id, 'transform', `translate(${x} ${y}) scale(${(1 + .14*Math.sin(ts/110 + ph)).toFixed(2)})`); op(id, hi*(Math.sin(ts/150 + ph) > -.35 ? 1 : .2)); }
-  for(const [id, x, y, ph] of [['bS1',-70,40,0],['bS2',72,-48,1.6]]){ const k = .5 + .5*Math.sin(ts/280 + ph); set(id, 'transform', `translate(${x} ${y}) scale(${(.5 + .7*k).toFixed(2)}) rotate(${(ts/20 + ph*40).toFixed(0)})`); op(id, cl((e - 1.8)/1.2)*k); }
-  op('bAll', 1 - low*.3*(.5 + .5*Math.sin(ts/420)));
-  $('batt').style.transform = `translate(${(hi*1.3*Math.sin(ts/40)).toFixed(1)}px, ${(Math.sin(ts/900)*3 - hi*6*Math.abs(Math.sin(ts/210)) + low*5).toFixed(1)}px) rotate(${(-8*low + hi*1.5*Math.sin(ts/260)).toFixed(2)}deg)`;
+  const e = Math.max(0, Math.min(4, D.e)), k = e/4, still = reduced(), T = still ? 0 : ts, cl = x => Math.max(0, Math.min(1, x)), set = (id, a, v) => $(id).setAttribute(a, v), op = (id, v) => $(id).style.opacity = cl(v).toFixed(2);
+  set('bBody', 'd', softBox(52, 74, 1, T)); set('bBody2', 'd', softBox(44, 66, 3.3, T)); set('bClipP', 'd', softBox(50, 72, 1, T));
+  /* the charge: nothing at all when drained, to the brim when full */
+  const bot = 86, topY = -72, lvl = bot - k*(bot - topY), amp = k > .02 && k < .98 ? 2 + 2.5*Math.min(k, 1 - k)*2 : 0, col = battCol(e);
+  let d = `M-60 ${bot + 10}L-60 ${lvl.toFixed(1)}`; for(let x = -60; x <= 60; x += 6) d += `L${x} ${(lvl + amp*Math.sin(x/12 + T/280) + amp*.5*Math.sin(x/6 - T/170)).toFixed(1)}`;
+  set('bLiq', 'd', d + `L60 ${bot + 10}Z`); $('bLiq').setAttribute('fill', col);
+  let h = `M-60 ${(lvl + 4).toFixed(1)}`; for(let x = -60; x <= 60; x += 6) h += `L${x} ${(lvl + amp*Math.sin(x/12 + T/280) + amp*.5*Math.sin(x/6 - T/170)).toFixed(1)}`; set('bLiqH', 'd', h + `L60 ${(lvl + 9).toFixed(1)}L-60 ${(lvl + 9).toFixed(1)}Z`); op('bLiqH', k > .02 && k < .98 ? 1 : 0);
+  [['bB1',-24,0],['bB2',6,.4],['bB3',26,.75]].forEach(([id, x, o]) => { const p = (T/(2600 - e*350) + o) % 1; set(id, 'cx', (x + 3*Math.sin(T/300 + o*9)).toFixed(1)); set(id, 'cy', (bot - 4 - p*(bot - lvl)).toFixed(1)); op(id, k < .08 ? 0 : .7*Math.sin(Math.PI*p)); });
+  /* the face: sleepy and droopy when empty, wide awake and grinning when full */
+  const low = cl(1 - e/1.4), hi = cl((e - 2.6)/1.4), blink = (T % 3600) > 3480 ? .15 : 1, ry = Math.max(1.2, (2.4 + 2.2*e)*blink*(1 - .5*low*(.5 + .5*Math.sin(T/1300))));
+  set('bEL', 'ry', ry.toFixed(2)); set('bER', 'ry', ry.toFixed(2)); set('bEL', 'cy', (4 + 3*low).toFixed(1)); set('bER', 'cy', (4 + 3*low).toFixed(1));
+  const c = -9 + e*6.5; set('bM', 'd', `M-15 ${(30 - c*.2).toFixed(1)}Q0 ${(30 + c).toFixed(1)} 15 ${(30 - c*.2).toFixed(1)}`);
+  op('bCL', .1 + .3*cl(e/4)); op('bCR', .1 + .3*cl(e/4));
+  for(const [id, o, x, y] of [['bZ1',0,58,-50],['bZ2',.45,72,-68]]){ const p = (T/2600 + o) % 1; set(id, 'transform', `translate(${(x + 12*p).toFixed(1)} ${(y - 22*p).toFixed(1)})`); op(id, low*Math.sin(Math.PI*p)); }
+  for(const [id, x, y, ph] of [['bK1',-80,-22,0],['bK2',82,24,2.1]]){ set(id, 'transform', `translate(${x} ${y}) scale(${(1 + .14*Math.sin(T/110 + ph)).toFixed(2)})`); op(id, hi*(Math.sin(T/150 + ph) > -.35 ? 1 : .2)); }
+  for(const [id, x, y, ph] of [['bS1',-74,44,0],['bS2',76,-52,1.6]]){ const q = .5 + .5*Math.sin(T/280 + ph); set(id, 'transform', `translate(${x} ${y}) scale(${(.5 + .7*q).toFixed(2)}) rotate(${(T/20 + ph*40).toFixed(0)})`); op(id, cl((e - 2)/1.2)*q); }
+  $('batt').style.transform = still ? '' : `translate(${(hi*1.3*Math.sin(ts/40)).toFixed(1)}px, ${(Math.sin(ts/900)*3 - hi*6*Math.abs(Math.sin(ts/210)) + low*5).toFixed(1)}px) rotate(${(-7*low + hi*1.5*Math.sin(ts/260)).toFixed(2)}deg)`;
 }
 /* step one of a check-in: where the mind is. One white ring in three lives: a spiky sun for the past, a fine ring around a live point for the present, a soft diffuse halo for the future. */
 const P = {p:0}, PCOL = [['#9A5A00','#F2B01E'], ['#0A8A34','#8CE40E'], ['#2A1090','#9A3CF0']], PNAME = ['Past','Present','Future'], PKEY = ['past','now','future'];
@@ -1649,7 +1730,8 @@ function paint(){
   $('mark').style.top = ((600 - D.v)/600*100).toFixed(2) + '%';
   const core = D.c ? coreAt(lv, D.h) : '', wd = D.c ? wordAt(lv, D.h, D.w) : '', nm = ui.en ? EN[Math.max(0, Math.min(4, Math.round(D.e)))] : (wd || core || LV[lv].name).toLowerCase(); if($('word').textContent !== nm) $('word').textContent = nm;
   if(!ui.noticed){ const sub = ui.en ? 'your energy' : ''; if($('detail').textContent !== sub) $('detail').textContent = sub; }
-  { const df = DEF[wd || core] || '', el = $('defn'); if(el.dataset.k !== df){ el.dataset.k = df; el.classList.remove('on'); clearTimeout(defT); defT = setTimeout(() => { el.textContent = df; el.classList.add('on'); }, 1000); } }   /* the definition waits a second, so it only shows for a feeling you rest on */
+  { const df = ui.fine && !D.c ? 'touch the closest feeling' : DEF[wd || core] || '', el = $('defn'); if(el.dataset.k !== df){ el.dataset.k = df; el.textContent = df; el.classList.toggle('on', !!df); }
+    if(ui.fine){ const on = D.c ? D.h + '/' + Math.round(D.w) : ''; $('mx').querySelectorAll('[data-h]').forEach(b => b.classList.toggle('on', b.dataset.h + '/' + b.dataset.w === on)); } }
   /* the up/down scale of the fine-tuning pad: the core feeling in the middle, two exact words above and two below */
   { app.classList.toggle('cored', !!core); $('wMark').style.top = ((2 - Math.max(-2, Math.min(2, D.w)))/4*100).toFixed(1) + '%';
     const wr = Math.round(D.w), wn = k => !core || k < -2 || k > 2 ? '' : k === 0 ? core : wordsOf(lv, core)[WI[k]], u = wn(wr + 1), d = wn(wr - 1);
@@ -1662,6 +1744,12 @@ function paint(){
     const l = nameAt(hr - 1), r = nameAt(hr + 1); if($('hL').textContent !== l) $('hL').textContent = l; if($('hR').textContent !== r) $('hR').textContent = r; }
   if(ui.pres){ t.setAttribute('aria-valuetext', 'Where your mind is: ' + PNAME[Math.round(Math.max(-1, Math.min(1, P.p))) + 1]); }
   { const m1 = !ui.pres && !ui.fine && !ui.en && !ui.noticed; app.classList.toggle('mood1', m1); if(m1){ const tx = '‹ ' + (D.when ? PNAME[PKEY.indexOf(D.when)].toLowerCase() : 'time'); if($('presBtn').textContent !== tx) $('presBtn').textContent = tx; } }
+  { const st = curStep(); if(st !== ui.step){ if(ui.step != null && st > ui.step && st > 0) buzz('medium'); ui.step = st; app.dataset.step = st;
+      $('steps').querySelectorAll('div').forEach((el, i) => { el.classList.toggle('done', st >= 0 && i < st); el.classList.toggle('cur', i === st); }); }
+    $('eKnob').style.top = ((4 - Math.max(0, Math.min(4, D.e)))/4*100).toFixed(2) + '%';
+    /* a tick for every new choice while the finger moves */
+    const k = st === 0 ? 'p' + Math.round(P.p) : st === 1 ? 'm' + lvOf(D.v) : st === 3 ? 'e' + Math.round(D.e) : '';
+    if(k && k !== ui.tickK){ if(ui.tickK && ui.tickK[0] === k[0] && ui.drag) buzz('tick'); ui.tickK = k; } }
   $('hint').style.opacity = ui.hint && !(ui.fine || ui.en || ui.pres ? ui.fineT : D.touched) ? .8 : 0;
   $('actions').classList.toggle('show', !!ui.noticed && !ui.drag);
   const g = $('ghost'), gl = $('ghostL');
@@ -1740,7 +1828,7 @@ function ending(){
 function endDone(){
   const el = $('noted'); clearTimeout(endT); if(el.hidden || el.classList.contains('bye')) return;
   el.classList.add('bye');
-  setTimeout(() => { el.hidden = true; showHint(); paint(); el.classList.remove('go', 'bye'); cancelAnimationFrame(fxRaf); drawChecks(endPop); if(endRec) notify(endRec);
+  setTimeout(() => { el.hidden = true; startIntro(); paint(); el.classList.remove('go', 'bye'); cancelAnimationFrame(fxRaf); drawChecks(endPop); if(endRec) notify(endRec);
     if(!dashOpen && !reduced()){ const tb = $('dashTab'); tb.classList.remove('bump'); void tb.offsetWidth; tb.classList.add('bump'); } }, reduced() ? 0 : 520);
 }
 function notifOn(on){ $('notif').classList.toggle('show', on); app.classList.toggle('notifOn', on); }
@@ -1756,23 +1844,73 @@ const RH = 96, RW = 76, RG = 64, RE = 62;
 let drag = null, anim = null, wheelT = null, goal = null, hGoal = null, wGoal = null, eGoal = null, pGoal = null;   /* goals: where a running glide is heading, so quick key presses add up */
 const facePop = () => { if(!reduced()) document.querySelector('.facewrap').animate([{transform:'translateY(-50%) scale(1)'}, {transform:'translateY(-50%) scale(1.09)'}, {transform:'translateY(-50%) scale(1)'}], {duration:360, easing:'ease-out'}); };
 /* step two: the fine-tuning pad. Sideways is the core feeling, up and down its exact word. */
-function setFine(on){
+function setFine(on, quiet){
   on = !!on; if(!!ui.fine === on) return; ui.fine = on; ui.fineT = false; app.classList.toggle('fine', on);
-  if(on){ D.c = true; facePop(); showHint(); }
-  paint();
+  if(on){ drawMx(); ui.mxSel = {c:D.c, h:D.h, w:D.w}; facePop(); }
+  paint(); if(on && !quiet) startIntro();
+}
+/* step three: the feelings that belong to this mood, one column per core feeling */
+let mxDrag = false, mxKey = '';
+function drawMx(){
+  const lv = lvOf(D.v), [a, b] = hRange(lv), cols = [];
+  for(let h = a; h <= b; h++){ const core = HPOS[lv][h]; if(!core) continue;
+    cols.push(`<button type="button" class="core" data-h="${h}" data-w="0">${esc(core.toLowerCase())}</button>${wordsOf(lv, core).map((w, i) => `<button type="button" data-h="${h}" data-w="${WV[i]}">${esc(w.toLowerCase())}</button>`).join('')}`); }
+  $('mx').innerHTML = `<div class="mxg" style="--n:${cols.length}">${cols.join('')}</div><button type="button" class="mxskip" data-skip="1">skip</button>`; mxKey = '';
+}
+function mxPreview(b){
+  const k = b.dataset.h + '/' + b.dataset.w; if(k === mxKey) return; mxKey = k;
+  D.c = true; D.h = +b.dataset.h; D.w = +b.dataset.w; ui.fineT = true; buzz('tick'); paint();
+}
+function mxPick(){ if(!D.c) return; buzz('medium'); ui.mxSel = {c:D.c, h:D.h, w:D.w}; setTimeout(toEn, reduced() ? 0 : 380); }
+{ const mx = $('mx'), at = e => { const el = document.elementFromPoint(e.clientX, e.clientY); return el && el.closest ? el.closest('#mx [data-h]') : null; };
+  mx.addEventListener('pointerdown', e => { e.stopPropagation(); endIntro(); const b = e.target.closest('[data-h]'); if(!b) return; mxDrag = true; try{ mx.setPointerCapture(e.pointerId); }catch(_){} mxPreview(b); });
+  mx.addEventListener('pointermove', e => { if(!mxDrag) return; const b = at(e); if(b) mxPreview(b); });
+  mx.addEventListener('pointerup', e => { e.stopPropagation(); if(!mxDrag) return; mxDrag = false; const b = at(e);
+    /* lifting the thumb on a feeling picks it; lifting it anywhere else puts back what was there */
+    if(b){ mxPreview(b); mxPick(); } else { const m = ui.mxSel || {c:false, h:0, w:0}; D.c = m.c; D.h = m.h; D.w = m.w; mxKey = ''; paint(); } });
+  mx.addEventListener('pointercancel', () => { mxDrag = false; });
+  mx.addEventListener('click', e => { if(e.target.closest('[data-skip]')){ D.c = false; buzz('medium'); toEn(); return; }
+    if(e.detail !== 0) return; const b = e.target.closest('[data-h]'); if(b){ mxPreview(b); mxPick(); } });   /* keyboard */
 }
 /* step three: energy. The blob steps aside for a battery, and up/down fills it. */
 function setEn(on){
   on = !!on; if(!!ui.en === on) return; ui.en = on; ui.fineT = false; app.classList.toggle('energy', on);
-  if(on){ facePop(); drawBatt(performance.now()); showHint(); }
-  paint();
+  if(on){ facePop(); drawBatt(performance.now()); }
+  paint(); if(on) startIntro();
 }
 /* the arrows that show which way to swipe leave after two seconds */
 let hintT = null;
 function showHint(){ ui.hint = true; clearTimeout(hintT); hintT = setTimeout(() => { ui.hint = false; paint(); }, 2000); }
+/* a light tap of the phone for every choice: a vibration on Android, the Taptic Engine inside the iOS app */
+let lastBuzz = 0;
+function buzz(kind){
+  const n = performance.now(); if(n - lastBuzz < 40) return; lastBuzz = n;
+  try{ if(window.webkit && webkit.messageHandlers && webkit.messageHandlers.native) webkit.messageHandlers.native.postMessage({type:'haptic', kind});
+    else if(navigator.vibrate) navigator.vibrate(kind === 'tick' ? 8 : kind === 'success' ? [14, 60, 22] : 16); }catch(_){}
+}
+const curStep = () => ui.noticed ? -1 : ui.pres ? 0 : ui.en ? 3 : ui.fine ? 2 : 1;
+/* each step opens with its question for a second, then the question gives way to the selector */
+const IL = (d, w) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w || 5}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const INTRO = [
+  ['Where is your mind now?', () => `<svg viewBox="-60 -60 120 120">${IL('M-26 -44H26M-26 44H26')}${IL('M-21 -44C-21 -12 -4 -8 -4 0C-4 8 -21 12 -21 44M21 -44C21 -12 4 -8 4 0C4 8 21 12 21 44', 4.5)}<path d="M-12 -20H12L0 -6Z" fill="#fff" fill-opacity=".8"/><path d="M-16 40C-10 26 10 26 16 40Z" fill="#fff"/><path d="M0 0V30" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 4" stroke-linecap="round"/></svg>`],
+  ['How do you feel?', () => miniFace('', 4, 2)],
+  ['Name the feeling', () => `<svg viewBox="-60 -60 120 120">${IL('M-44 -24H16L44 0 16 24H-44a8 8 0 0 1-8-8V-16a8 8 0 0 1 8-8z')}<circle cx="18" cy="0" r="6" fill="#fff"/>${IL('M-38 -6H-4M-38 8H-14', 4)}</svg>`],
+  ['Energy level?', () => `<svg viewBox="-60 -60 120 120">${IL('M-12 -52H12')}<rect x="-30" y="-44" width="60" height="96" rx="16" fill="none" stroke="#fff" stroke-width="5"/><path d="M5 -26-12 4H2L-4 32 14 0H0z" fill="#fff"/></svg>`],
+];
+let introT = null, nudgeT = null;
+function startIntro(st){
+  st = st == null ? curStep() : st; if(st < 0 || !INTRO[st]) return; clearTimeout(introT);
+  $('introT').textContent = INTRO[st][0]; $('introIc').innerHTML = INTRO[st][1]();
+  app.classList.remove('introOn', 'nudge'); void app.offsetWidth; app.classList.add('introOn');
+  introT = setTimeout(endIntro, 1000);
+}
+function endIntro(){
+  clearTimeout(introT); if(!app.classList.contains('introOn')) return; app.classList.remove('introOn');
+  app.classList.add('nudge'); clearTimeout(nudgeT); nudgeT = setTimeout(() => app.classList.remove('nudge'), 2100);
+}
 /* step one on and off */
 let presT = null;
-function setPres(on){ on = !!on; clearTimeout(presT); if(!!ui.pres === on) return; ui.pres = on; ui.fineT = false; app.classList.toggle('pres', on); temp.setAttribute('aria-orientation', on ? 'horizontal' : 'vertical'); if(on) drawPres(performance.now()); else facePop(); showHint(); paint(); }
+function setPres(on, quiet){ on = !!on; clearTimeout(presT); if(!!ui.pres === on) return; ui.pres = on; ui.fineT = false; app.classList.toggle('pres', on); temp.setAttribute('aria-orientation', on ? 'horizontal' : 'vertical'); if(on) drawPres(performance.now()); else facePop(); paint(); if(!quiet) startIntro(); }
 function settleP(to, then){
   cancelAnimationFrame(anim); to = Math.max(-1, Math.min(1, Math.round(to))); pGoal = to;
   const done = () => { pGoal = null; P.p = to; paint(); if(then) then(); };
@@ -1785,7 +1923,7 @@ function settleP(to, then){
 const toMood = () => { if(!ui.pres || drag) return; D.when = PKEY[Math.round(Math.max(-1, Math.min(1, P.p))) + 1]; setPres(false); };
 const lastEn = () => { const l = store.logs.filter(x => !x.ex && x.en != null).sort((a, b) => b.t - a.t)[0]; return l ? l.en : 2; };
 /* opens the pad again on a check-in that is still showing */
-function reopen(){ if(!ui.noticed) return; const R = noticedRec(); unNotice(); if(R){ D.v = R.v*100; D.h = hOf(R.v, R.core); D.w = wOf(R.v, R.core, R.word); D.e = R.en != null ? R.en : 2; D.c = true; setFine(true); } }
+function reopen(){ if(!ui.noticed) return; const R = noticedRec(); unNotice(); if(R){ D.v = R.v*100; D.h = hOf(R.v, R.core); D.w = wOf(R.v, R.core, R.word); D.e = R.en != null ? R.en : 2; D.c = false; } }   /* a correction starts again from the mood */
 /* glides to the nearest mood, and on the pad to the nearest feeling and word */
 function settle(to, then, hTo, wTo){
   cancelAnimationFrame(anim);
@@ -1818,16 +1956,22 @@ function commit(){
     ui.day = TODAY(); ui.noticed = A.id; paintDraft(); renderChart(); return; }
   realize();
 }
-const toFine = () => { if(!ui.noticed && !drag){ if(!ui.adjust){ D.h = 0; D.w = 0; } setFine(true); } };
+const toFine = () => { if(ui.noticed || drag) return; const A = ui.adjust ? logById(ui.adjust) : null; if(A && A.core && A.v === lvOf(D.v)){ D.h = hOf(A.v, A.core); D.w = wOf(A.v, A.core, A.word); D.c = true; } else { D.h = 0; D.w = 0; D.c = false; } setFine(true); };
 const toEn = () => { if(ui.noticed || drag) return; if(!ui.adjust) D.e = lastEn(); app.classList.remove('fine'); ui.fine = false; setEn(true); };
 const temp = $('temp');
 $('backBtn').addEventListener('pointerdown', e => e.stopPropagation());
 $('presBtn').addEventListener('pointerdown', e => e.stopPropagation());
+$('stepBack').addEventListener('pointerdown', e => e.stopPropagation());
+$('stepBack').addEventListener('click', () => { cancelAnimationFrame(anim); clearTimeout(keyT); clearTimeout(presT); endIntro(); buzz('light');
+  if(ui.en){ setEn(false); setFine(true, true); }
+  else if(ui.fine){ D.c = false; setFine(false); }
+  else if(!ui.pres){ P.p = D.when ? PKEY.indexOf(D.when) - 1 : 0; setPres(true, true); }
+  paint(); temp.focus({preventScroll:true}); });
 $('presBtn').addEventListener('click', () => { cancelAnimationFrame(anim); P.p = D.when ? PKEY.indexOf(D.when) - 1 : 0; setPres(true); temp.focus({preventScroll:true}); });
 $('pScale').addEventListener('pointerdown', e => { if(e.target.closest('button')) e.stopPropagation(); });
 $('pScale').addEventListener('click', e => { const b = e.target.closest('button'); if(b && ui.pres){ ui.fineT = true; settleP(+b.dataset.pt, () => { presT = setTimeout(toMood, 700); }); } });
 $('backBtn').addEventListener('click', () => { cancelAnimationFrame(anim); D.h = 0; D.w = 0; D.c = false; setEn(false); setFine(false); showHint(); paint(); temp.focus({preventScroll:true}); });
-temp.addEventListener('pointerdown', e => { cancelAnimationFrame(anim); goal = hGoal = wGoal = eGoal = null; clearTimeout(keyT); clearTimeout(presT); drag = {x:e.clientX, y:e.clientY, v:D.v, h:D.h, w:D.w, e:D.e, pp:P.p, moved:false}; try{ temp.setPointerCapture(e.pointerId); }catch(_){} });
+temp.addEventListener('pointerdown', e => { endIntro(); if(ui.fine){ drag = null; return; } cancelAnimationFrame(anim); goal = hGoal = wGoal = eGoal = null; clearTimeout(keyT); clearTimeout(presT); drag = {x:e.clientX, y:e.clientY, v:D.v, h:D.h, w:D.w, e:D.e, pp:P.p, moved:false}; try{ temp.setPointerCapture(e.pointerId); }catch(_){} });
 temp.addEventListener('pointermove', e => {
   if(!drag) return; const x = e.clientX, y = e.clientY;
   if(ui.pres){ if(!drag.moved){ if(Math.abs(x - drag.x) < 5) return; drag.moved = true; ui.drag = true; drag.x = x; }
@@ -1836,7 +1980,7 @@ temp.addEventListener('pointermove', e => {
     drag.moved = true; ui.drag = true; reopen();
     drag.x = x; drag.y = y; drag.v = D.v = ui.fine || ui.en ? Math.round(D.v/100)*100 : D.v; drag.h = D.h; drag.w = D.w; drag.e = D.e = ui.en ? Math.round(D.e) : D.e; }
   if(ui.en){ ui.fineT = true; D.e = Math.max(0, Math.min(4, drag.e + (drag.y - y)/RE)); }
-  else if(!ui.fine) D.v = Math.max(0, Math.min(600, drag.v + (drag.y - y)*(100/RH)));
+  else if(!ui.fine){ D.v = Math.max(0, Math.min(600, drag.v + (drag.y - y)*(100/RH))); }
   else { const lv = lvOf(D.v), [a, b] = hRange(lv); ui.fineT = true;
     D.h = Math.max(a - .2, Math.min(b + .2, drag.h + (x - drag.x)/RW));
     /* the plain mood in the middle has no words of its own, so up/down only starts once a feeling is picked */
@@ -1844,11 +1988,11 @@ temp.addEventListener('pointermove', e => {
   D.touched = true; paint();
 });
 const endDrag = () => { if(!drag) return; const d = drag; drag = null; ui.drag = false;
-  if(ui.pres){ settleP(P.p, () => { presT = setTimeout(toMood, d.moved ? 700 : 0); }); return; }   /* letting go picks it; after a beat the mood step follows. A plain tap keeps what is showing. */
+  if(ui.pres){ settleP(P.p, () => { buzz('medium'); presT = setTimeout(toMood, d.moved ? 700 : 0); }); return; }   /* letting go picks it; after a beat the mood step follows. A plain tap keeps what is showing. */
   if(!d.moved && ui.noticed) return;      /* a tap while a check-in is open does nothing */
-  D.touched = true; if(ui.en) settleE(D.e, commit); else if(ui.fine) settle(D.v, toEn); else settle(D.v, toFine); };
+  D.touched = true; if(ui.en) settleE(D.e, () => { buzz('success'); commit(); }); else if(ui.fine){} else settle(D.v, () => { buzz('medium'); toFine(); }); };
 temp.addEventListener('pointerup', endDrag); temp.addEventListener('pointercancel', endDrag);
-temp.addEventListener('wheel', e => { e.preventDefault(); cancelAnimationFrame(anim); goal = hGoal = wGoal = eGoal = null; ui.drag = true; reopen();
+temp.addEventListener('wheel', e => { e.preventDefault(); if(ui.fine) return; endIntro(); cancelAnimationFrame(anim); goal = hGoal = wGoal = eGoal = null; ui.drag = true; reopen();
   if(ui.pres){ ui.drag = false; clearTimeout(presT); const dd = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; P.p = Math.max(-1, Math.min(1, P.p + dd*.004)); ui.fineT = true; paint(); clearTimeout(wheelT); wheelT = setTimeout(() => settleP(P.p, () => { presT = setTimeout(toMood, 700); }), 300); return; }
   if(ui.en){ ui.fineT = true; D.e = Math.max(0, Math.min(4, D.e - e.deltaY*0.01)); }
   else if(!ui.fine) D.v = Math.max(0, Math.min(600, D.v - e.deltaY*0.5));
@@ -1867,7 +2011,8 @@ temp.addEventListener('keydown', e => {
   if(ui.en){ ui.fineT = true; const cur = eGoal != null ? eGoal : Math.round(D.e);
     if(up || side) settleE(cur + Math.sign(up || side)); else if(e.key === 'Enter') settleE(cur, commit); else if(e.key === 'Escape') $('backBtn').click();
     return; }
-  if(ui.fine){ ui.fineT = true; const lv = goal != null ? goal : D.v, h = hGoal != null ? hGoal : Math.round(D.h), w = wGoal != null ? wGoal : Math.round(D.w);
+  endIntro();
+  if(ui.fine){ ui.fineT = true; D.c = true; const lv = goal != null ? goal : D.v, h = hGoal != null ? hGoal : Math.round(D.h), w = wGoal != null ? wGoal : Math.round(D.w);
     if(side) settle(lv, null, h + side, w); else if(up) settle(lv, null, h, w + Math.sign(up));
     else if(e.key === 'Enter') settle(lv, toEn, h, w);
     else if(e.key === 'Escape') $('backBtn').click();
@@ -2018,7 +2163,7 @@ function locate(){
 }
 const dist = (a,b) => { const k = Math.cos(a.lat*Math.PI/180), dx = (a.lng-b.lng)*k, dy = a.lat-b.lat; return Math.hypot(dx,dy)*111320; };
 function realize(){
-  if(ui.noticed) return;
+  if(ui.noticed) return; buzz('success');
   const lv = lvOf(D.v);
   const rec = {id:'l' + Date.now().toString(36) + Math.random().toString(36).slice(2,5), t:Date.now(), v:lv, core:D.c ? coreAt(lv, D.h) : '', word:D.c ? wordAt(lv, D.h, D.w) : '', when:D.when || '', en:Math.max(0, Math.min(4, Math.round(D.e))), note:'', place:'', geo:null, af:store.logs.filter(l => !l.ex).length % AFFIRM.length};
   store.logs.push(rec); save();
@@ -2539,6 +2684,15 @@ $('exNote').addEventListener('click', () => { store.logs = store.logs.filter(l =
 let rs; window.addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(renderChart, 120); });
 setInterval(() => { if($('sheet').hidden) renderChart(); }, 60000);
 
+{ const SV = (d, w) => `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="${w || 2}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  $('viTop').innerHTML = tinyFace('done', 6, 0); $('viBot').innerHTML = tinyFace('done', 0, 1);
+  const bat = f => SV(`<path d="M10 2.5h4"/><rect x="6.5" y="4.5" width="11" height="17" rx="3"/>${f ? '<rect x="9" y="7.5" width="6" height="11" rx="1.2" fill="#fff" stroke="none"/>' : '<path d="M9.5 18.5h5" stroke-width="1.6" opacity=".6"/>'}`);
+  $('eiTop').innerHTML = bat(true); $('eiBot').innerHTML = bat(false);
+  const sun = SV(`<circle cx="12" cy="12" r="4" fill="#fff"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>`);
+  const halo = SV(`<circle cx="12" cy="12" r="7.5" stroke-width="3" opacity=".45"/><circle cx="12" cy="12" r="7.5" stroke-width="1.4" stroke-dasharray="1.5 3"/>`);
+  $('piL').innerHTML = sun; $('piR').innerHTML = halo;
+  const icons = [SV('<path d="M7 3h10M7 21h10M8 3c0 6 4 6 4 9s-4 3-4 9M16 3c0 6-4 6-4 9s4 3 4 9"/>'), SV('<circle cx="12" cy="12" r="9"/><path d="M8.5 14q3.5 3 7 0"/><circle cx="9" cy="10" r=".6" fill="#fff"/><circle cx="15" cy="10" r=".6" fill="#fff"/>'), SV('<path d="M3 8h11l5 4-5 4H3z"/><circle cx="14" cy="12" r="1" fill="#fff"/>'), SV('<path d="M10 2.5h4"/><rect x="6.5" y="4.5" width="11" height="17" rx="3"/><path d="M12.5 8 10 13h3l-1.5 4"/>')];
+  $('steps').innerHTML = icons.map(ic => `<div><i></i>${ic}</div>`).join(''); }
 /* the first time, three lines say what this is for */
 if(store.onb) $('onb').remove();
 else {
@@ -2550,10 +2704,10 @@ else {
   $('onbB').innerHTML = `<svg viewBox="0 0 88 88"><g class="os" style="transform-box:view-box;transform-origin:26px 26px">${L('M26 6v6M26 40v6M6 26h6M40 26h6M12 12l4 4M36 36l4 4M12 40l4-4M36 16l4-4', 3)}</g><circle cx="26" cy="26" r="8" fill="none" stroke="#fff" stroke-width="3.6"/><g class="oc">${L('M46 78h28a10 10 0 0 0 0-20a14 14 0 0 0-26-3a11 11 0 0 0-2 23z')}</g></svg>`;
   /* more good days: a line going up */
   $('onbC').innerHTML = `<svg viewBox="0 0 88 88">${L('M10 70 32 50 46 58 76 24', 4, 'ol" pathLength="1')}${L('M58 24h18v18', 4)}</svg>`;
-  $('onbGo').addEventListener('click', () => { store.onb = 1; save(); const el = $('onb'); el.classList.add('bye'); setTimeout(() => el.remove(), 480); showHint(); paint(); temp.focus({preventScroll:true}); });
+  $('onbGo').addEventListener('click', () => { store.onb = 1; save(); const el = $('onb'); el.classList.add('bye'); setTimeout(() => el.remove(), 480); startIntro(); paint(); temp.focus({preventScroll:true}); });
 }
 setPres(true); paintDraft(); renderChart(); drawFace(0);
-{ const sp = $('splash'), bye = () => { if(sp.classList.contains('bye')) return; showHint(); paint(); sp.classList.add('bye'); setTimeout(() => sp.remove(), 540); }, cy = store.carry && store.carry.from === addDays(TODAY(), -1) ? store.carry.text.replace(/^Tomorrow, /, 'Today, ') : '';
+{ const sp = $('splash'), bye = () => { if(sp.classList.contains('bye')) return; if(!$('onb')) startIntro(); paint(); sp.classList.add('bye'); setTimeout(() => sp.remove(), 540); }, cy = store.carry && store.carry.from === addDays(TODAY(), -1) ? store.carry.text.replace(/^Tomorrow, /, 'Today, ') : '';
   if(cy){ const n = document.createElement('small'); n.textContent = cy; sp.querySelector('.lg').appendChild(n); }
   sp.addEventListener('click', bye); setTimeout(bye, cy ? 4800 : reduced() ? 1400 : 3000); }
 if(store.dash) setDash(true, true);
