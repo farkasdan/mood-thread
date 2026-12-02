@@ -775,13 +775,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 .plab{position:relative;height:52px;width:100%;margin-top:10px}
 .plab b{position:absolute;inset:0;display:grid;place-items:center;text-transform:uppercase;line-height:1;will-change:opacity,transform}
 .plab b[data-i="0"]{font-family:"Cinzel","Times New Roman",serif;font-weight:700;font-size:clamp(40px,12.5vw,52px);letter-spacing:.1em;padding-left:.1em}
-.plab b[data-i="1"]{font-family:"Sora","Outfit",system-ui,sans-serif;font-weight:700;font-size:clamp(34px,10.5vw,44px);letter-spacing:-.01em}
+.plab b[data-i="1"]{font-family:"Sora","Outfit",system-ui,sans-serif;font-weight:300;font-size:clamp(32px,10vw,42px);letter-spacing:.14em;padding-left:.14em}
 .plab b[data-i="2"]{font-family:"Orbitron","Outfit",system-ui,sans-serif;font-weight:600;font-size:clamp(28px,9vw,38px);letter-spacing:.16em;padding-left:.16em;text-shadow:0 0 14px rgba(255,255,255,.75)}
 .psay{position:relative;width:100%;max-width:310px;height:86px;margin-top:2px}
 .psay p{position:absolute;inset:0;margin:0;text-align:center;text-wrap:balance;will-change:opacity,transform}
 .psay p i{font-style:normal;opacity:.78}
 .psay p[data-i="0"]{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:21px;line-height:1.3}
-.psay p[data-i="1"]{font-family:"Sora","Outfit",system-ui,sans-serif;font-weight:300;font-size:15.5px;line-height:1.5}
+.psay p[data-i="1"]{font-family:"Sora","Outfit",system-ui,sans-serif;font-weight:300;font-size:17px;line-height:1.5;letter-spacing:.02em}
 .psay p[data-i="2"]{font-family:"Space Grotesk","Outfit",system-ui,sans-serif;font-weight:300;font-size:16.5px;line-height:1.45;letter-spacing:.02em}
 .pscale{display:none;position:absolute;left:34px;right:64px;bottom:0}
 .app.pres .pscale{display:block}
@@ -1886,6 +1886,70 @@ svg.leaflet-image-layer.leaflet-interactive path {
 @keyframes grLeaf{from{transform:scale(0)}}
 .gr-bud{animation:grLeaf .7s cubic-bezier(.3,1.6,.5,1) 1.6s backwards,raBob 2.4s ease-in-out 2.4s infinite}
 .wr-tm{margin:0;font-family:var(--font-mood);font-weight:800;font-size:19px;line-height:1.25}
+/* ---- the cheer between steps ---- */
+.cheer{position:absolute;inset:0;display:grid;place-items:center;padding:0 34px;text-align:center;pointer-events:none;opacity:0;transition:opacity .3s}
+.cheer p{margin:0;font-family:var(--font-mood);font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 0;font-size:clamp(24px,7vw,30px);line-height:1.2;text-wrap:balance;max-width:320px}
+.ch-sp{display:block;font-size:22px;margin-bottom:10px;opacity:.9}
+.app.cheerOn .cheer{opacity:1}
+.app.cheerOn .cheer p{animation:upIn .5s cubic-bezier(.3,1.3,.5,1)}
+.app.cheerOn .ch-sp{animation:lgTw 1.2s ease-in-out infinite}
+.app.cheerOn .facewrap,.app.cheerOn .vscale,.app.cheerOn .pscale,.app.cheerOn .mx,.app.cheerOn .czs{opacity:0!important;pointer-events:none}
+/* ---- the cause wheel: a floating cloud of questions on top ---- */
+.czs{justify-content:flex-start!important;gap:6px!important}
+.wh-tags{position:relative;display:block!important;flex:none;width:100%;max-width:340px;height:clamp(110px,17vh,150px);margin-top:26px}
+.wh-tags span{position:absolute;transform:translate(-50%,0) rotate(var(--r)) scale(var(--s));padding:0!important;border:0!important;background:none!important;animation:whTag .45s cubic-bezier(.3,1.4,.5,1) var(--d) backwards}
+.wh-tags span em{display:block;font-style:normal;white-space:nowrap;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);font-weight:400;font-size:14px;animation:whFloat var(--f) ease-in-out infinite}
+.wh-tags span:first-child em{background:#fff;color:var(--g1);font-weight:600;font-size:15px}
+@keyframes whFloat{50%{transform:translateY(-5px)}}
+@keyframes whTag{from{opacity:0;transform:translate(-50%,10px) rotate(var(--r)) scale(calc(var(--s) * .85))}}
+.wheel{margin-top:4px}
+@media (max-height:700px){.wh-tags{height:100px;margin-top:20px}.wh-tags span em{font-size:12.5px;padding:5px 11px}}
+/* ---- intros ---- */
+.ia-rot{animation:iaSpin 3.2s linear infinite}
+.ia-pulse{transform-box:fill-box;transform-origin:center;animation:iaPulse 2s ease-out infinite}
+@keyframes iaPulse{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
+.ia-orbit2{animation:iaSpin 20s linear infinite}
+.ia-q{animation:lgTw 2s ease-in-out infinite}
+.ia-bub{animation:iaBub 1.6s ease-in infinite}
+@keyframes iaBub{from{transform:translateY(0);opacity:.8}to{transform:translateY(-70px);opacity:0}}
+.ia-bolt{stroke-dasharray:90;animation:iaBolt 1.2s ease 1s backwards}
+@keyframes iaBolt{from{stroke-dashoffset:90;opacity:0}}
+.ia-fill{transform-box:fill-box;transform-origin:50% 100%;animation:iaFill 1.8s cubic-bezier(.3,.8,.3,1) backwards}
+/* ---- the feedback screen summary ---- */
+.app.noticed .detail{display:none}
+.am{animation:none!important}
+.sum{display:grid;gap:9px;width:100%;max-width:300px;margin:4px auto 0;text-align:left}
+.sum-r{display:grid;grid-template-columns:28px 62px minmax(0,1fr);gap:10px;align-items:center;padding-bottom:9px;border-bottom:1px solid rgba(255,255,255,.18);animation:upIn .55s ease var(--d) backwards}
+.sum-r:last-child{border-bottom:0;padding-bottom:0}
+.sum-i{display:grid;place-items:center;width:28px;height:28px;color:#fff}
+.sum-i svg{width:26px;height:26px;overflow:visible}
+.sum-r u{text-decoration:none;font-weight:300;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+.sum-r b{font-weight:500;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app.noticed .affirm{padding-top:12px!important}
+@media (max-height:700px){.sum{gap:6px}.sum-r{padding-bottom:6px}.sum-r b{font-size:14px}}
+/* ---- there's gold here ---- */
+.wr-p.sm{font-size:15px}
+.gold{display:grid;gap:12px;width:100%;max-width:320px;text-align:left}
+.gold-it{display:grid;gap:7px}
+.gold-h{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.gold-h svg{width:20px;height:20px}
+.gold-h b{font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+.gold-h span{opacity:.85;font-weight:300}
+.gold-in{display:flex;gap:8px;align-items:flex-end}
+.gold-ta{flex:1;min-width:0;border:0;border-radius:16px;padding:11px 14px;background:rgba(255,255,255,.2);color:#fff;font:inherit;font-size:15px;font-weight:300;line-height:1.4;resize:none}
+.gold-ta::placeholder{color:rgba(255,255,255,.7)}
+.gold-ta:focus{outline:2px solid #fff;background:rgba(255,255,255,.26)}
+.gold-mic{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#7A4A00;display:grid;place-items:center;cursor:pointer}
+.gold-mic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gold-mic.rec{background:#FF4B55;color:#fff;animation:ckWait 1s ease-in-out infinite}
+/* ---- the zen send-off ---- */
+.wr-zen svg{width:min(220px,58vw,30vh);height:auto;overflow:visible}
+.zen-enso{stroke-dasharray:1;animation:ndDraw 1.8s cubic-bezier(.5,0,.3,1) .3s backwards}
+.zen-enso2{stroke-dasharray:1;animation:ndDraw 2s cubic-bezier(.5,0,.3,1) .5s backwards}
+.zen-s{transform-box:fill-box;transform-origin:center;animation:zenS .7s cubic-bezier(.3,1.4,.5,1) var(--d) backwards}
+@keyframes zenS{from{opacity:0;transform:translateY(-18px)}}
+.zen-p{opacity:0;animation:zenP 4s ease-in var(--d) infinite}
+@keyframes zenP{0%{opacity:0;transform:translateY(0)}20%{opacity:.8}100%{opacity:0;transform:translateY(-80px)}}
 @font-face {
   font-family: 'Figtree';
   font-style: normal;
@@ -2150,7 +2214,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
         <svg id="pic" viewBox="-110 -110 220 220" aria-hidden="true"><defs><filter id="pblur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur id="pbl" stdDeviation="0"/></filter></defs>
           <path id="pHalo" fill="#fff" fill-rule="evenodd" filter="url(#pblur)"/><path id="pRing" fill="#fff" fill-rule="evenodd" filter="url(#pblur)"/><circle id="pPing" fill="none" stroke="#fff" stroke-width="2"/><circle id="pDot" fill="#fff"/></svg>
         <div class="plab" aria-hidden="true"><b data-i="0">past</b><b data-i="1">present</b><b data-i="2">future</b></div>
-        <div class="psay" aria-live="polite"><p data-i="0">I’m thinking about what happened <i>(but I can’t change it).</i></p><p data-i="1">I’m in the present, with the past’s experience, building the future. <i>But fully immersed in the now.</i></p><p data-i="2">I worry about the future <i>(that might not happen).</i></p></div>
+        <div class="psay" aria-live="polite"><p data-i="0">My thoughts are in the past</p><p data-i="1">Fully present, here and now</p><p data-i="2">I think about the future <i>(that may or may not happen…)</i></p></div>
       </div>
       <svg id="batt" viewBox="-100 -100 200 200" aria-hidden="true">
         <defs><clipPath id="bClip"><path id="bClipP"/></clipPath></defs>
@@ -2203,7 +2267,8 @@ input,textarea{-webkit-user-select:text;user-select:text}
     <button type="button" class="stepback" id="stepBack" aria-label="Back to the previous step"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
     <div class="intro" id="intro" aria-live="polite"><div class="intro-ic" id="introIc"></div><p id="introT"></p></div>
     <div class="mx" id="mx"></div>
-    <div class="czs" id="czs"><p class="czs-k">what caused it?</p><div class="wh-tags" id="whLab" aria-live="polite"></div><div class="wheel" id="wheel"><i class="wh-mark" aria-hidden="true"></i><div id="whRing"></div><button type="button" class="wh-hub" id="whHub" aria-label="Choose"><span class="wh-ic" id="whIc"></span><b id="whName"></b></button></div><p class="wh-hint">turn the wheel · tap the centre</p><button type="button" class="mxskip" id="czSkip">skip</button></div>
+    <div class="cheer" id="cheer" aria-live="polite"></div>
+    <div class="czs" id="czs"><p class="czs-k">what caused it?</p><div class="wh-tags" id="whLab" aria-live="polite"></div><div class="wheel" id="wheel"><i class="wh-mark" aria-hidden="true"></i><div id="whRing"></div><button type="button" class="wh-hub" id="whHub" aria-label="Choose"><span class="wh-ic" id="whIc"></span><b id="whName"></b></button></div><p class="wh-hint">turn the wheel and let go</p><button type="button" class="mxskip" id="czSkip">skip</button></div>
     <button type="button" class="backb" id="backBtn">‹ change mood</button>
     <button type="button" class="backb presb" id="presBtn"></button>
     <div class="pscale" id="pScale"><div class="hpill"><span class="hi" id="piL"></span><span class="hi" id="piC"></span><div class="ptrack"><b id="pKnob"></b></div><span class="hi" id="piR"></span></div><div class="pends"><button type="button" data-pt="-1">past</button><button type="button" data-pt="0">present</button><button type="button" data-pt="1">future</button></div></div>
@@ -2779,13 +2844,28 @@ function paint(){
 }
 const noticedRec = () => ui.noticed ? logById(ui.noticed) : null;
 function unNotice(){ notifOn(false); if(ui.noticed){ ui.adjust = ui.noticed; ui.noticed = null; paintDraft(); } }
+/* the five answers of a check-in, side by side */
+function presIcon(k){
+  if(k === 'past'){ let d = ''; for(let i = 0; i < 32; i++){ const r = i % 2 ? 6.2 : (i % 4 ? 10.5 : 11.5), g = i/32*6.2832 - 1.5708; d += (i ? 'L' : 'M') + (12 + r*Math.cos(g)).toFixed(2) + ' ' + (12 + r*Math.sin(g)).toFixed(2); } return `<svg viewBox="0 0 24 24"><path d="${d}Z" fill="#fff"/></svg>`; }
+  if(k === 'future') return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3.4"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="1.5 2.2"/></svg>';
+  return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="2.6" fill="#fff"/></svg>';
+}
+function sumHTML(R){
+  const rows = [], good = R.v >= 3, row = (ic, k, v) => rows.push(`<div class="sum-r" style="--d:${(.9 + rows.length*.14).toFixed(2)}s"><span class="sum-i">${ic}</span><u>${k}</u><b>${v}</b></div>`);
+  if(R.when) row(presIcon(R.when), 'mind', {past:'in the past', now:'present', future:'in the future'}[R.when]);
+  row(miniFace('', R.v, 1), 'mood', LV[R.v].name.toLowerCase());
+  if(R.cause && CZTAGS[R.cause]) row(ricon(R.cause), 'cause', `${CZNAME[R.cause].toLowerCase()} · ${CZTAGS[R.cause][(R.cs || (good ? 1 : -1)) > 0 ? 0 : 1][0]}`);
+  if(R.core) row(miniFace(R.word || R.core, R.v, 2), 'feeling', (R.word || R.core).toLowerCase());
+  if(R.en != null) row(`<svg viewBox="0 0 24 24"><path d="M10 2.500h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><rect x="6.500" y="4.500" width="11" height="17" rx="2.500" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="8.700" y="${(6.700 + 12.6*(1 - R.en/4)).toFixed(1)}" width="6.600" height="${Math.max(.6, 12.6*R.en/4).toFixed(1)}" rx="1" fill="${battCol(R.en)}"/></svg>`.replace(/(\d)\.(\d)00/g, '$1.$2'), 'energy', EN[R.en]);
+  return `<span class="sum">${rows.join('')}</span>`;
+}
 function paintDraft(){
   const R = noticedRec(); if(ui.noticed && !R) ui.noticed = null;
   if(R && !drag && R.v === lvOf(D.v)){ D.h = hOf(R.v, R.core); D.w = wOf(R.v, R.core, R.word); D.c = !!R.core; }   /* a feeling picked in the list shows on the blob too */
   $('actions').classList.toggle('noticed', !!R); app.classList.toggle('noticed', !!R);
   const bits = []; if(R){ if(R.core) bits.push((R.word ? LV[R.v].name + ' › ' + R.core : LV[R.v].name).toLowerCase()); if(R.cause) bits.push(czOf(R.cause).name.toLowerCase()); if(R.note) bits.push('“' + noteLine(R.note) + '”'); }
   $('detail').textContent = bits.join('  ·  ');
-  if(R){ const tx = AFFIRM[(R.af || 0) % AFFIRM.length]; if($('amText').textContent !== tx) $('amText').textContent = tx; }
+  if(R){ const key = [R.id, R.when, R.v, R.cause, R.core, R.word, R.en].join('|'); if($('amText').dataset.k !== key){ $('amText').dataset.k = key; $('amText').innerHTML = sumHTML(R); } }
   $('crownBtn').setAttribute('aria-pressed', !!(R && R.mark === 'crown')); $('skullBtn').setAttribute('aria-pressed', !!(R && R.mark === 'skull'));
   $('crownBtn').hidden = !(R && canMark(R, 'crown')); $('skullBtn').hidden = !(R && canMark(R, 'skull'));
   const low = !!(R && R.v <= 2); $('helpBtn').hidden = !low; $('tune').classList.toggle('hashelp', low);
@@ -2937,7 +3017,15 @@ function mxPreview(b){
 }
 function mxPick(){ if(!D.c) return; ui.mxSel = {c:D.c, h:D.h, w:D.w};
   const lv = lvOf(D.v), name = wordAt(lv, D.h, D.w) || coreAt(lv, D.h);
-  if(!spotted().has(name)){ buzz('success'); setTimeout(() => showSpotted(name, lv), reduced() ? 0 : 300); } else { buzz('medium'); setTimeout(toEn, reduced() ? 0 : 380); } }
+  if(!spotted().has(name)){ buzz('success'); setTimeout(() => showSpotted(name, lv), reduced() ? 0 : 300); } else { buzz('medium'); setTimeout(() => cheer(pick(CH.spot), toEn), reduced() ? 0 : 300); } }
+/* dictation: the browser's speech recognition where there is one; otherwise the keyboard's own microphone does it */
+function dictate(btn){
+  const ta = btn.parentElement.querySelector('textarea'), SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ ta.focus(); toast('tap the microphone on your keyboard to dictate'); return; }
+  try{ const rec = new SR(); rec.lang = navigator.language || 'en-US'; rec.interimResults = false; btn.classList.add('rec'); buzz('light');
+    rec.onresult = ev => { const t = ev.results[0][0].transcript; ta.value = (ta.value.trim() ? ta.value.trim() + ' ' : '') + t; ta.dispatchEvent(new Event('input', {bubbles:true})); };
+    rec.onend = rec.onerror = () => btn.classList.remove('rec'); rec.start(); }catch(_){ btn.classList.remove('rec'); ta.focus(); }
+}
 /* the collection: every feeling on the wheel; the ones you have named in a check-in */
 const spotted = () => new Set(store.logs.filter(l => !l.ex).map(l => l.word || l.core).filter(Boolean));
 const ALLFEEL = (() => { const out = []; WHEEL.forEach((cs, lv) => cs.forEach(([core, ws]) => { out.push({name:core, lv, core, isCore:true}); ws.forEach(w => out.push({name:w, lv, core, isCore:false})); })); return out; })();
@@ -2994,18 +3082,27 @@ function buzz(kind){
 const curStep = () => ui.noticed ? -1 : ui.pres ? 0 : ui.en ? 4 : ui.fine ? 3 : ui.cz ? 2 : 1;
 /* each step opens with its question for a second, then the question gives way to the selector */
 const IL = (d, w) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w || 5}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const IFACE = (n, lv, sd, w) => miniFace(n, lv, sd).replace('<svg ', `<svg x="${-w/2}" y="${-w/2}" width="${w}" height="${w}" `);
+const IDEF = '<defs><radialGradient id="iaHalo"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="iaLiq" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF5A5A"/><stop offset=".5" stop-color="#FFB02E"/><stop offset="1" stop-color="#5BE38A"/></linearGradient></defs>';
 const INTRO = [
-  ['Where is your mind now?', () => `<svg viewBox="-60 -60 120 120"><rect x="-36" y="-54" width="72" height="9" rx="4.5" fill="#fff"/><rect x="-36" y="45" width="72" height="9" rx="4.5" fill="#fff"/>
-    <path d="M-28 -45C-28 -16 -6 -10 -6 0C-6 10 -28 16 -28 45H28C28 16 6 10 6 0C6 -10 28 -16 28 -45Z" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
-    <path class="ia-sand" d="M-19 -34H19C17 -18 6 -10 0 -4C-6 -10 -17 -18 -19 -34Z" fill="#fff" fill-opacity=".9"/><path class="ia-stream" d="M0 -4V38" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-    <path class="ia-pile" d="M-22 44C-16 28 16 28 22 44Z" fill="#fff"/><circle class="ia-tw" cx="40" cy="-30" r="2.6" fill="#fff"/><circle class="ia-tw" style="animation-delay:.6s" cx="-42" cy="18" r="2" fill="#fff"/></svg>`],
-  ['How do you feel?', () => `<svg viewBox="-60 -60 120 120"><g class="ia-cyc" style="animation-delay:0s">${miniFace('Sad', 1, 3).replace('<svg ', '<svg x="-46" y="-46" width="92" height="92" ')}</g><g class="ia-cyc" style="animation-delay:1s">${miniFace('', 3, 2).replace('<svg ', '<svg x="-46" y="-46" width="92" height="92" ')}</g><g class="ia-cyc" style="animation-delay:2s">${miniFace('Joyful', 6, 1).replace('<svg ', '<svg x="-46" y="-46" width="92" height="92" ')}</g>
-    <path d="M56 -40V40" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/><circle class="ia-lvl" cx="56" cy="0" r="5" fill="#fff"/></svg>`],
-  ['What caused it?', () => `<svg viewBox="-60 -60 120 120"><g class="ia-orbit">${[0, 60, 120, 180, 240, 300].map((g, i) => { const r = g*Math.PI/180, x = (46*Math.cos(r)).toFixed(1), y = (46*Math.sin(r)).toFixed(1); return `<path d="M0 0L${x} ${y}" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 4" opacity=".6"/><circle cx="${x}" cy="${y}" r="${i % 2 ? 6 : 8}" fill="#fff" fill-opacity="${i % 2 ? .55 : .9}"/>`; }).join('')}</g><g transform="scale(.56)">${miniFace('Curious', 4, 2).replace('<svg ', '<svg x="-50" y="-50" width="100" height="100" ')}</g></svg>`],
-  ['Spot the feeling', () => `<svg viewBox="-60 -60 120 120"><circle r="44" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-width="2.4"/><circle r="31" fill="none" stroke="#fff" stroke-width="2.4"/><circle r="18" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-width="2.4"/><circle r="6" fill="#fff"/>
-    <circle class="ia-hit" r="6" fill="none" stroke="#fff" stroke-width="2"/><g class="ia-arrow"><g class="ia-wob"><path d="M0 0L40 -40" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M0 0l3 -12 9 9z" fill="#fff"/><path d="M34 -40l8 -8M40 -34l8 -8M30 -44l4 4M44 -30l4 4" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g></g></svg>`],
-  ['Energy level?', () => `<svg viewBox="-60 -60 120 120"><rect x="-14" y="-54" width="28" height="9" rx="3" fill="#fff" fill-opacity=".6"/><rect x="-30" y="-46" width="60" height="100" rx="13" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-width="3"/>
-    <rect class="ia-fill" x="-23" y="-39" width="46" height="86" rx="8" fill="#5BE38A"/><path d="M6 -24-12 6H1L-5 34 14 2H1z" fill="#fff"/></svg>`],
+  /* where is your mind: a quiet centre, and a comet of moments circling it */
+  ['Where is your mind now?', () => `<svg viewBox="-60 -60 120 120">${IDEF}<circle r="56" fill="url(#iaHalo)"/><circle r="44" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/><circle r="30" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1"/>
+    <g class="ia-rot">${Array.from({length:14}, (_, i) => { const g = (-90 - i*7)*Math.PI/180; return `<circle cx="${(44*Math.cos(g)).toFixed(1)}" cy="${(44*Math.sin(g)).toFixed(1)}" r="${(3.6 - i*.22).toFixed(2)}" fill="#fff" fill-opacity="${(1 - i/14).toFixed(2)}"/>`; }).join('')}</g>
+    <circle class="ia-pulse" r="7" fill="none" stroke="#fff" stroke-width="1.4"/><circle r="5" fill="#fff"/></svg>`],
+  /* how do you feel: one face, many weathers, in a soft halo */
+  ['How do you feel?', () => `<svg viewBox="-60 -60 120 120">${IDEF}<circle r="58" fill="url(#iaHalo)"/><g class="ia-cyc" style="animation-delay:0s">${IFACE('Sad', 1, 3, 86)}</g><g class="ia-cyc" style="animation-delay:1s">${IFACE('', 3, 2, 86)}</g><g class="ia-cyc" style="animation-delay:2s">${IFACE('Joyful', 6, 1, 86)}</g>
+    <path d="M54 -36V36" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".5"/><circle class="ia-lvl" cx="54" cy="0" r="3.6" fill="#fff"/></svg>`],
+  /* what caused it: the six resources circling a question */
+  ['What caused it?', () => `<svg viewBox="-60 -60 120 120">${IDEF}<circle r="58" fill="url(#iaHalo)"/><circle r="42" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1"/>
+    <g class="ia-orbit2">${CZORD.map((k, i) => { const g = (i*60 - 90)*Math.PI/180; return `<g transform="translate(${(42*Math.cos(g) - 10).toFixed(1)} ${(42*Math.sin(g) - 10).toFixed(1)})"><svg width="20" height="20" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" style="color:#fff">${RIC[k].replace(/\.(\d)00/g, '.$1')}</svg></g>`; }).join('')}</g>
+    <text class="ia-q" y="13" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="38" fill="#fff">?</text></svg>`],
+  /* spot the feeling: an arrow finds the centre */
+  ['Spot the feeling', () => `<svg viewBox="-60 -60 120 120">${IDEF}<circle r="58" fill="url(#iaHalo)"/><circle r="44" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><circle r="31" fill="#fff" fill-opacity=".06" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/><circle r="18" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-width="1.4"/><circle r="5.5" fill="#fff"/>
+    <circle class="ia-hit" r="6" fill="none" stroke="#fff" stroke-width="1.4"/><g class="ia-arrow"><g class="ia-wob"><path d="M0 0L42 -42" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M0 0l2.400 -9.500 7.100 7.100z" fill="#fff"/><path d="M36 -42l7 -7M42 -36l7 -7M33 -45l3 3M45 -33l3 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g></g></svg>`.replace(/(\d)\.(\d)00/g, '$1.$2')],
+  /* how is your energy: a slim battery filling, red to green */
+  ['How is your energy?', () => `<svg viewBox="-60 -60 120 120">${IDEF}<circle r="58" fill="url(#iaHalo)"/><rect x="-10" y="-50" width="20" height="6" rx="2.5" fill="#fff" fill-opacity=".7"/><rect x="-25" y="-43" width="50" height="92" rx="12" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-width="1.8"/>
+    <clipPath id="iaBc"><rect x="-20" y="-38" width="40" height="82" rx="8"/></clipPath><g clip-path="url(#iaBc)"><rect class="ia-fill" x="-20" y="-38" width="40" height="82" fill="url(#iaLiq)"/><circle class="ia-bub" cx="-8" cy="40" r="2" fill="#fff" fill-opacity=".7"/><circle class="ia-bub" style="animation-delay:.6s" cx="7" cy="40" r="1.6" fill="#fff" fill-opacity=".7"/></g>
+    <path class="ia-bolt" d="M4 -16-9 6H1L-3 24 10 2H0z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>`],
 ];
 let introT = null, nudgeT = null;
 function startIntro(st){
@@ -3072,32 +3169,48 @@ function whLayout(quiet){
 function whLabel(){
   const k = CZORD[ui.czI], good = lvOf(D.v) >= 3, el = $('whLab');
   $('whName').textContent = CZNAME[k];
-  el.innerHTML = CZTAGS[k][good ? 0 : 1].map((t, i) => `<span style="--d:${i*.06}s">${t}</span>`).join('');
+  const SL = [[50,6,-3,1.18],[20,42,4,1],[78,40,-5,.98],[46,76,2,.92]];
+  el.innerHTML = CZTAGS[k][good ? 0 : 1].map((t, i) => { const [x, y, r, sc] = SL[(i + ui.czI) % 4 === 0 && i ? i : i]; return `<span style="left:${x}%;top:${y}%;--r:${r}deg;--s:${sc};--d:${(i*.07).toFixed(2)}s;--f:${(3.2 + i*.7).toFixed(1)}s"><em>${t}?</em></span>`; }).join('');
   $('whHub').setAttribute('aria-label', `Choose ${CZNAME[k]}: ${CZL[k][good ? 0 : 1]}`);
 }
 let whA = null;
-function whAnim(to){
+function whAnim(to, then){
   cancelAnimationFrame(whA); const from = ui.whRot, t0 = performance.now();
-  if(reduced()){ ui.whRot = to; whLayout(); return; }
-  const st = now => { const q = Math.min(1, (now - t0)/280), k = 1 - Math.pow(1 - q, 3); ui.whRot = from + (to - from)*k; whLayout(); if(q < 1) whA = requestAnimationFrame(st); };
+  if(reduced()){ ui.whRot = to; whLayout(); if(then) then(); return; }
+  const st = now => { const q = Math.min(1, (now - t0)/280), k = 1 - Math.pow(1 - q, 3); ui.whRot = from + (to - from)*k; whLayout(); if(q < 1) whA = requestAnimationFrame(st); else if(then) then(); };
   whA = requestAnimationFrame(st);
 }
 function whStep(d){ $('czs').classList.add('used'); whAnim(Math.round(ui.whRot/60)*60 - d*60); }
-function whPick(){ cancelAnimationFrame(whA); ui.whRot = Math.round(ui.whRot/60)*60; whLayout(true); D.cz = CZORD[ui.czI]; D.czs = lvOf(D.v) >= 3 ? 1 : -1; buzz('medium'); $('whHub').classList.add('press'); setTimeout(() => { $('whHub').classList.remove('press'); setCz(false, true); toFine(); }, reduced() ? 0 : 260); }
+function whPick(){ cancelAnimationFrame(whA); ui.whRot = Math.round(ui.whRot/60)*60; whLayout(true); D.cz = CZORD[ui.czI]; D.czs = lvOf(D.v) >= 3 ? 1 : -1; buzz('medium'); $('whHub').classList.add('press'); setTimeout(() => { $('whHub').classList.remove('press'); cheer(pick(CH.cz), () => { setCz(false, true); toFine(); }); }, reduced() ? 0 : 260); }
 { const wh = $('wheel'), ang = e => { const r = wh.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height/2, e.clientX - r.left - r.width/2)*180/Math.PI; };
   let wd = null;
   wh.addEventListener('pointerdown', e => { e.stopPropagation(); endIntro(); $('czs').classList.add('used'); if(e.target.closest('#whHub')) return; cancelAnimationFrame(whA); wd = {a:ang(e), moved:0, it:e.target.closest('.wh-it')}; try{ wh.setPointerCapture(e.pointerId); }catch(_){} });
   wh.addEventListener('pointermove', e => { if(!wd) return; const a = ang(e); let d = a - wd.a; if(d > 180) d -= 360; if(d < -180) d += 360; wd.a = a; wd.moved += Math.abs(d); ui.whRot += d; whLayout(); });
   const up = () => { if(!wd) return; const w = wd; wd = null;
-    if(w.moved < 6 && w.it){ const i = +w.it.dataset.wi; whAnim(ui.whRot - angDist(i*60 + ui.whRot)); }
-    else whAnim(Math.round(ui.whRot/60)*60); };
+    /* lifting the finger chooses: the wheel settles, then the choice is made */
+    if(w.moved < 6 && w.it){ const i = +w.it.dataset.wi; whAnim(ui.whRot - angDist(i*60 + ui.whRot), () => setTimeout(whPick, 220)); }
+    else if(w.moved >= 6) whAnim(Math.round(ui.whRot/60)*60, () => setTimeout(whPick, 260)); };
   wh.addEventListener('pointerup', up); wh.addEventListener('pointercancel', up);
   $('whHub').addEventListener('click', () => { endIntro(); whPick(); });
 }
 function setCz(on, quiet){ on = !!on; if(!!ui.cz === on) return; ui.cz = on; app.classList.toggle('czstep', on); if(on) drawCz(); paint(); if(on && !quiet) startIntro(); }
-const toCz = () => { if(ui.noticed || drag) return; const A = ui.adjust ? logById(ui.adjust) : null; if(A && A.cause && !D.cz){ D.cz = A.cause; D.czs = A.cs || 0; } setCz(true); };
+const toCz = () => { if(ui.noticed || drag || cheering() || ui.cz) return; const A = ui.adjust ? logById(ui.adjust) : null; if(A && A.cause && !D.cz){ D.cz = A.cause; D.czs = A.cs || 0; } cheer(CH.mood[lvOf(D.v)], () => setCz(true)); };
 $('czSkip').addEventListener('click', () => { D.cz = ''; D.czs = 0; buzz('light'); setCz(false, true); toFine(); });
 $('czs').addEventListener('pointerdown', e => { e.stopPropagation(); endIntro(); });
+/* after each choice, one warm line before the next question */
+const CH = {
+  pres:{past:'Noticing where your mind went is already a step back into now.', now:'Lovely. Here is where life actually happens.', future:'Good catch. The future can wait a minute.'},
+  mood:['Thank you for being honest. That takes courage.', 'Thank you for being honest. That takes courage.', 'Noticed. Low moments pass too.', 'Okay is a perfectly good place to be.', 'Nice. Let’s see what’s behind it.', 'Love that. Let’s find out why.', 'Wonderful! Let’s remember what did this.'],
+  cz:['Knowing the why is half the work.', 'Good detective work.', 'Now you know where it came from.'],
+  spot:['Naming it tames it.', 'That’s precise. Nice.', 'Exactly the right word.']};
+let cheerT = null;
+const cheering = () => app.classList.contains('cheerOn');
+function cheer(text, then){
+  if(reduced()){ then(); return; } clearTimeout(cheerT);
+  $('cheer').innerHTML = `<p><span class="ch-sp" aria-hidden="true">✦</span>${text}</p>`; app.classList.remove('cheerOn'); void app.offsetWidth; app.classList.add('cheerOn');
+  cheerT = setTimeout(() => { app.classList.remove('cheerOn'); then(); }, 1500);
+}
+const pick = arr => arr[(store.logs.length + Math.floor(Date.now()/60000)) % arr.length];
 /* step one on and off */
 let presT = null;
 function setPres(on, quiet){ on = !!on; clearTimeout(presT); if(!!ui.pres === on) return; ui.pres = on; ui.fineT = false; app.classList.toggle('pres', on); temp.setAttribute('aria-orientation', on ? 'horizontal' : 'vertical'); if(on) drawPres(performance.now()); else facePop(); paint(); if(!quiet) startIntro(); }
@@ -3110,7 +3223,7 @@ function settleP(to, then){
   anim = requestAnimationFrame(step);
 }
 /* the answer is kept for the check-in, and the mood comes next */
-const toMood = () => { if(!ui.pres || drag) return; D.when = PKEY[Math.round(Math.max(-1, Math.min(1, P.p))) + 1]; setPres(false); };
+const toMood = () => { if(!ui.pres || drag || cheering()) return; D.when = PKEY[Math.round(Math.max(-1, Math.min(1, P.p))) + 1]; cheer(CH.pres[D.when], () => setPres(false)); };
 const lastEn = () => { const l = store.logs.filter(x => !x.ex && x.en != null).sort((a, b) => b.t - a.t)[0]; return l ? l.en : 2; };
 /* opens the pad again on a check-in that is still showing */
 function reopen(){ if(!ui.noticed) return; const R = noticedRec(); unNotice(); if(R){ D.v = R.v*100; D.h = hOf(R.v, R.core); D.w = wOf(R.v, R.core, R.word); D.e = R.en != null ? R.en : 2; D.c = false; } }   /* a correction starts again from the mood */
@@ -3162,7 +3275,7 @@ $('presBtn').addEventListener('click', () => { cancelAnimationFrame(anim); P.p =
 $('pScale').addEventListener('pointerdown', e => { if(e.target.closest('button')) e.stopPropagation(); });
 $('pScale').addEventListener('click', e => { const b = e.target.closest('button'); if(b && ui.pres){ ui.fineT = true; settleP(+b.dataset.pt, () => { presT = setTimeout(toMood, 700); }); } });
 $('backBtn').addEventListener('click', () => { cancelAnimationFrame(anim); D.h = 0; D.w = 0; D.c = false; setEn(false); setFine(false); showHint(); paint(); temp.focus({preventScroll:true}); });
-temp.addEventListener('pointerdown', e => { endIntro(); if(ui.fine || ui.cz){ drag = null; return; } cancelAnimationFrame(anim); goal = hGoal = wGoal = eGoal = null; clearTimeout(keyT); clearTimeout(presT); drag = {x:e.clientX, y:e.clientY, v:D.v, h:D.h, w:D.w, e:D.e, pp:P.p, moved:false}; try{ temp.setPointerCapture(e.pointerId); }catch(_){} });
+temp.addEventListener('pointerdown', e => { if(cheering()){ drag = null; return; } endIntro(); if(ui.fine || ui.cz){ drag = null; return; } cancelAnimationFrame(anim); goal = hGoal = wGoal = eGoal = null; clearTimeout(keyT); clearTimeout(presT); drag = {x:e.clientX, y:e.clientY, v:D.v, h:D.h, w:D.w, e:D.e, pp:P.p, moved:false}; try{ temp.setPointerCapture(e.pointerId); }catch(_){} });
 temp.addEventListener('pointermove', e => {
   if(!drag) return; const x = e.clientX, y = e.clientY;
   if(ui.pres){ if(!drag.moved){ if(Math.abs(x - drag.x) < 5) return; drag.moved = true; ui.drag = true; drag.x = x; }
@@ -3721,6 +3834,12 @@ function buildWrap(k, keepI){
     const blind = T.filter(j => !j.b.cause).length;
     cards.push({id:'turns', lv:aR, g:sharp ? [LV[Math.min(T[0].a.v, T[0].b.v)].c[0], LV[Math.max(T[0].a.v, T[0].b.v)].c[1]] : null, html:`<p class="wr-k">turning points · ${esc(dayWord)}</p><h3 class="wr-h small">${head}</h3>${viz}${T.length ? `<div class="wr-turns">${T.map(row).join('')}</div>` : `<p class="wr-p">${L.length < 2 ? 'Check in again and the day gets a shape.' : 'Every check-in stayed within one step of the last.'}</p>`}${blind ? `<p class="wr-ex">${blind === T.length ? 'no cause added yet · tap the moment on your curve to add it' : 'one turn has no cause yet'}</p>` : ''}${exNote(ex)}`}); }
 
+  /* highs and lows: write down (or dictate) what happened exactly */
+  { const mk = L.filter(l => l.mark), items = mk.sort((a, b2) => (a.mark === 'crown' ? 0 : 1) - (b2.mark === 'crown' ? 0 : 1)).slice(0, 2);
+    const MIC = '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M9 21h6"/></svg>'.replace(/(\d)\.(\d)00/g, '$1.$2');
+    const rows = items.map(l => `<div class="gold-it"><div class="gold-h"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="${MK[l.mark]}" fill="${l.mark === 'crown' ? '#FFD23C' : '#fff'}"/></svg><b>${l.mark === 'crown' ? 'highlight' : 'low point'}</b><span>${tOf(l)} · ${esc(labelOf(l).toLowerCase())}</span></div><div class="gold-in"><textarea class="gold-ta" data-id="${l.id}" rows="2" maxlength="280" placeholder="${l.mark === 'crown' ? 'What exactly made it good?' : 'What exactly happened?'}">${esc(noteLine(l.note))}</textarea><button type="button" class="gold-mic" data-mic="${l.id}" aria-label="Dictate">${MIC}</button></div></div>`).join('');
+    cards.push({id:'gold', hold:true, lv:aR, g:['#7A4A00','#D89A12'], html:`<p class="wr-k">highs &amp; lows</p><h3 class="wr-h small">There’s gold here</h3><p class="wr-p sm">Write down, or dictate, what happened exactly. Highlights are the goodies to do more of. Low points are the ones to take care of.</p>${items.length ? `<div class="gold">${rows}</div>` : `${LOCK}<p class="wr-p sm">Crown a highlight or mark a low point during a check-in, and its story goes here.</p>`}`}); }
+
   /* 3. what caused it: the resources behind the day, on their bright side and their hard side */
   { const sgn = l => l.cs || (l.v >= 3 ? 1 : -1), withC = L.filter(l => l.cause);
     const byC = CZORD.map(k2 => ({k:k2, pos:withC.filter(l => l.cause === k2 && sgn(l) > 0).length, neg:withC.filter(l => l.cause === k2 && sgn(l) < 0).length})).filter(x => x.pos + x.neg).sort((a, b2) => (b2.pos + b2.neg) - (a.pos + a.neg));
@@ -3766,14 +3885,13 @@ function buildWrap(k, keepI){
   const watch = lc || lb ? ` Keep an eye on ${[lc ? WATCH[lc[0]] : '', lb ? `the ${BINS[lb[0]]}` : ''].filter(Boolean).join(' in ')}: that’s where your low points gather.` : '';
 
   /* the send-off: what the practice gives, and a reason to come back */
-  { const sun = [0, 40, 80, 120, 160].map(g => { const r = g*2.25*Math.PI/180; return `M${(152 + 25*Math.cos(r)).toFixed(1)} ${(50 + 25*Math.sin(r)).toFixed(1)}L${(152 + 33*Math.cos(r)).toFixed(1)} ${(50 + 33*Math.sin(r)).toFixed(1)}`; }).join('');
-    const art = `<div class="wr-grow" aria-hidden="true"><svg viewBox="0 0 200 170"><g class="gr-sun"><circle cx="152" cy="50" r="18" fill="#fff" fill-opacity=".9"/><path d="${sun}" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></g>
-      <path d="M20 120H180" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M60 128H140M80 135H120" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
-      <path class="gr-stem" pathLength="1" d="M100 120C100 104 96 96 100 80" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-      <path class="gr-leaf" style="--d:1.1s;transform-origin:98px 100px" d="M98 100C86 98 78 90 76 80C88 80 96 88 98 100Z" fill="#fff"/><path class="gr-leaf" style="--d:1.35s;transform-origin:101px 92px" d="M101 92C112 90 120 82 122 72C110 72 102 80 101 92Z" fill="#fff"/>
-      <g class="gr-bud" style="transform-origin:100px 70px">${miniFace('Joyful', 6, 1).replace('<svg ', '<svg x="82" y="52" width="36" height="36" ')}</g>
-      <path class="ob-tw" d="M150 40q0 6 6 6q-6 0-6 6q0-6-6-6q6 0 6-6z" fill="#fff"/><path class="ob-tw" style="animation-delay:.6s" d="M46 56q0 5 5 5q-5 0-5 5q0-5-5-5q5 0 5-5z" fill="#fff"/></svg></div>`;
-    cards.push({id:'carry', lv:5, g:['#008A5C','#14DC98'], html:`${art}<h3 class="wr-h small">${L.length} moment${L.length === 1 ? '' : 's'} noticed. You’re getting to know yourself.</h3><p class="wr-p">Every check-in turns a passing feeling into something you understand. Come back tomorrow and see what it teaches you.</p><div class="wr-note"><p class="wr-tm">${q}</p></div>${isT ? `<label class="wr-greet"><input type="checkbox" id="wrGreet"${store.carryOff ? '' : ' checked'}><span>greet me with this tomorrow</span></label>` : ''}<button type="button" class="wr-done" data-a="close">Done</button>`}); }
+  { const art = `<div class="wr-zen" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" fill="#fff" fill-opacity=".05"/>
+      <path class="zen-enso" pathLength="1" d="M136 32C96 12 38 32 28 90c-8 50 30 88 76 86 48-2 78-40 70-86-3-18-12-32-24-42" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+      <path class="zen-enso2" pathLength="1" d="M134 38C98 20 44 38 35 92c-7 46 28 80 70 78 44-2 70-36 63-78" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M62 148H138" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+      <ellipse class="zen-s" style="--d:1.5s" cx="100" cy="137" rx="27" ry="10" fill="#fff" fill-opacity=".92"/><ellipse class="zen-s" style="--d:1.85s" cx="99" cy="119" rx="19" ry="8.5" fill="#fff" fill-opacity=".92"/><ellipse class="zen-s" style="--d:2.2s" cx="101" cy="103" rx="12" ry="6.5" fill="#fff" fill-opacity=".92"/>
+      ${[[70, 3], [128, 3.6], [86, 4.2], [116, 4.8]].map(([x, d], i) => `<circle class="zen-p" style="--d:${d}s" cx="${x}" cy="120" r="${1.6 + (i % 2)*.6}" fill="#fff"/>`).join('')}</svg></div>`;
+    cards.push({id:'carry', lv:5, g:['#0E5E54','#3FB08E'], html:`${art}<h3 class="wr-h small">Well done today.</h3><p class="wr-p">${L.length} moment${L.length === 1 ? '' : 's'} noticed.</p><button type="button" class="wr-done" data-a="close">See you tomorrow!</button>`}); }
   return {k, i:Math.min(keepI || 0, cards.length - 1), cards, q, isT, step};
 }
 function drawWrap(){
@@ -3782,10 +3900,10 @@ function drawWrap(){
   const rail = $('wrRail'), kids = [...rail.children], left = i => kids[i].offsetLeft - (rail.clientWidth - kids[i].offsetWidth)/2;
   const at = i => { WR.i = i; const c = WR.cards[i], g = (c.g || LV[c.lv].c).map(x => shade(x, -.55)); box.style.setProperty('--g1', g[0]); box.style.setProperty('--g2', g[1]);
     kids.forEach((k, j) => { k.classList.toggle('cur', j === i); if(j === i) k.classList.add('in'); });
-    const sg = $('wrSeg'); sg.innerHTML = WR.cards.map((c2, j) => `<i class="${j < i ? 'past' : j === i ? 'cur' + (c.guess || j === WR.cards.length - 1 || reduced() ? ' hold' : '') : ''}"><b></b></i>`).join(''); sg.setAttribute('aria-label', `Card ${i + 1} of ${WR.cards.length}`);
+    const sg = $('wrSeg'); sg.innerHTML = WR.cards.map((c2, j) => `<i class="${j < i ? 'past' : j === i ? 'cur' + (c.guess || c.hold || j === WR.cards.length - 1 || reduced() ? ' hold' : '') : ''}"><b></b></i>`).join(''); sg.setAttribute('aria-label', `Card ${i + 1} of ${WR.cards.length}`);
     /* like a story: the current line fills, then the next card follows on its own */
     const cur = sg.querySelector('.cur:not(.hold) b'); if(cur) cur.addEventListener('animationend', () => { if(WR && WR.i === i && WR.to) WR.to(i + 1); }, {once:true});
-    if(c.id === 'carry' && !(store.seen || {})[WR.k]){ store.seen = store.seen || {}; store.seen[WR.k] = 1; if(WR.isT && !store.carryOff) store.carry = {from:WR.k, text:WR.q}; save(); } };
+    if(c.id === 'carry' && !(store.seen || {})[WR.k]){ store.seen = store.seen || {}; store.seen[WR.k] = 1; delete store.carry; save(); } };
   rail.scrollLeft = left(WR.i); at(WR.i); rail.focus({preventScroll:true});
   rail.addEventListener('scroll', () => { const mid = rail.scrollLeft + rail.clientWidth/2; let best = 0, bd = 1e9; kids.forEach((k, j) => { const d = Math.abs(k.offsetLeft + k.offsetWidth/2 - mid); if(d < bd){ bd = d; best = j; } }); if(best !== WR.i) at(best); }, {passive:true});
   WR.to = i => { rail.scrollTo({left:left(i), behavior:reduced() ? 'auto' : 'smooth'}); if(reduced()) at(i); };
@@ -3872,6 +3990,7 @@ function drawSketch(){
 
 const sheet = $('sheet');
 sheet.addEventListener('click', e => {
+  { const mic = e.target.closest('[data-mic]'); if(mic){ dictate(mic); return; } if(e.target.closest('.gold-ta')) return; }
   { const pn = e.target.closest('.pin[data-def]'), old = document.getElementById('pinTip');
     if(old && (!pn || old.dataset.for === pn.dataset.nm)){ old.remove(); if(pn) return; }
     else if(old) old.remove();
@@ -3915,6 +4034,7 @@ sheet.addEventListener('click', e => {
 sheet.addEventListener('change', e => { if(e.target.id === 'tmR'){ tmPaint(true); return; } if(e.target.id === 'wrGreet' && WR){ store.carryOff = !e.target.checked; if(e.target.checked) store.carry = {from:WR.k, text:WR.q}; else delete store.carry; save(); } });
 sheet.addEventListener('input', e => {
   if(!SH) return;
+  if(e.target.classList.contains('gold-ta')){ const l = logById(e.target.dataset.id); if(l){ l.note = e.target.value.slice(0, 280); save(); } return; }
   if(e.target.id === 'tmR'){ tmPaint(false); return; }
   if(e.target.id === 'czSay'){ mine(); SH.T.note = e.target.value.trim(); $('czNudge').hidden = e.target.value.trim().length < 6; return; }
   if(e.target.id === 'shTime' && e.target.value){ const [h,m] = e.target.value.split(':').map(Number), cm = h*60+m, t = at(dk(SH.T.t), cm < DS ? cm + 1440 : cm); if(t <= Date.now() + 60000){ mine(); SH.T.t = t; } else toast('that time is still in the future'); }
@@ -3935,7 +4055,7 @@ sheet.addEventListener('submit', e => {
   if(!p){ p = {id:'p' + Date.now().toString(36), name}; store.places.push(p); save(); }
   setPlace(p.id);
 });
-sheet.addEventListener('keydown', e => { if(!SH) return; if(e.key === 'Escape') closeSheet(); else if(SH.kind === 'wrap' && (e.key === 'ArrowRight' || e.key === ' ')){ e.preventDefault(); wrapGo(1); } else if(SH.kind === 'wrap' && e.key === 'ArrowLeft') wrapGo(-1); });
+sheet.addEventListener('keydown', e => { if(!SH) return; if(e.target.matches && e.target.matches('textarea, input') && e.key !== 'Escape') return; if(e.key === 'Escape') closeSheet(); else if(SH.kind === 'wrap' && (e.key === 'ArrowRight' || e.key === ' ')){ e.preventDefault(); wrapGo(1); } else if(SH.kind === 'wrap' && e.key === 'ArrowLeft') wrapGo(-1); });
 
 /* ---------- wiring ---------- */
 $('palBtn').addEventListener('click', () => { const R = noticedRec(); if(R) openSheet('wheel', R, null, true); });
@@ -3961,6 +4081,7 @@ for(const [id, m] of [['crownBtn','crown'],['skullBtn','skull']]){ const b = $(i
   b.addEventListener('click', () => { const R = noticedRec(); if(!R) return; setMark(R, m); paintDraft(); renderChart();
     if(R.mark === m){ buzz('success'); markFly(b, m); } if(R.mark === m && !reduced()){ b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } }); }
 $('wkWraps').addEventListener('click', e => { const b = e.target.closest('[data-wrapday]'); if(b && !b.disabled) openWrap(b.dataset.wrapday); });
+$('amText').addEventListener('click', e => e.stopPropagation());
 $('helpBtn').addEventListener('click', () => { const R = noticedRec(); if(R) openSheet('calm', R); });
 $('notif').addEventListener('click', () => { const R = logById($('notif').dataset.id); notifOn(false); if(R) openSheet('place', R); });
 $('pinBtn').addEventListener('click', () => openSheet('map', null));
