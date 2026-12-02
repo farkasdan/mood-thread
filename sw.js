@@ -1,4 +1,4 @@
-const CACHE = 'howdy-8d5c70bdd6';
+const CACHE = 'howdy-b15996f14c';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'fonts/cinzel-700-latin.woff2', 'fonts/cormorantgaramond-500-latin.woff2', 'fonts/figtree-latin-1.woff2', 'fonts/figtree-latin-ext-0.woff2', 'fonts/fraunces-latin-1.woff2', 'fonts/fraunces-latin-ext-0.woff2', 'fonts/orbitron-600-latin.woff2', 'fonts/outfit-latin-1.woff2', 'fonts/outfit-latin-ext-0.woff2', 'fonts/sora-300-latin.woff2', 'fonts/sora-700-latin.woff2', 'fonts/spacegrotesk-300-latin.woff2', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/logo.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
