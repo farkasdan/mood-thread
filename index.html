@@ -1427,7 +1427,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 .ib-fing{animation:ibFing 2s ease-in-out infinite}
 @keyframes ibFing{0%{opacity:0}12%,88%{opacity:1}100%{opacity:0}}
 .ib-hx{animation:ibHx 3s cubic-bezier(.5,0,.3,1) infinite}
-@keyframes ibHx{0%,10%{transform:translateX(0)}30%,42%{transform:translateX(-32px)}62%,74%{transform:translateX(32px)}92%,100%{transform:translateX(0)}}
+@keyframes ibHx{0%,10%{transform:translateX(0)}30%,42%{transform:translateX(-34px)}62%,74%{transform:translateX(34px)}92%,100%{transform:translateX(0)}}
 .ib-hx .ib-fing{animation-duration:3s}
 .ib-p0,.ib-p1,.ib-p2{opacity:.45}
 .ib-p0{animation:ibP0 3s infinite}.ib-p1{animation:ibP1 3s infinite}.ib-p2{animation:ibP2 3s infinite}
@@ -1438,7 +1438,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 @keyframes ibRing{0%,10%,92%,100%{transform:scale(1);opacity:1}30%,42%{transform:scale(.7);opacity:.55}62%,74%{transform:scale(1.35);opacity:.55}}
 .ib-ring2{transform-box:fill-box;transform-origin:center;animation:iaSpin 8s linear infinite}
 .ib-vy{animation:ibVy 2s cubic-bezier(.5,0,.3,1) infinite}
-@keyframes ibVy{0%,12%{transform:translateY(28px)}45%,55%{transform:translateY(0)}85%,100%{transform:translateY(-28px)}}
+@keyframes ibVy{0%,12%{transform:translateY(30px)}45%,55%{transform:translateY(0)}85%,100%{transform:translateY(-30px)}}
 .ib-f1,.ib-f2,.ib-f3{opacity:0}
 .ib-f1{animation:ibF1 2s infinite}.ib-f2{animation:ibF2 2s infinite}.ib-f3{animation:ibF3 2s infinite}
 @keyframes ibF1{0%,30%{opacity:1}36%,100%{opacity:0}}
@@ -1449,13 +1449,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 .ib-hub{transform-box:fill-box;transform-origin:center;animation:ibHub 2s ease infinite}
 @keyframes ibHub{0%,80%{transform:scale(1)}88%{transform:scale(1.8)}100%{transform:scale(1)}}
 .ib-tap{animation:ibTap 2s cubic-bezier(.5,0,.3,1) infinite}
-@keyframes ibTap{0%{transform:translate(-36px,46px)}45%,100%{transform:translate(36px,8px)}}
+@keyframes ibTap{0%{transform:translate(-30px,46px)}45%,100%{transform:translate(26px,0)}}
 .ib-tap .ib-fing circle:last-child{transform-box:fill-box;transform-origin:center;animation:ibPress 2s ease infinite}
 @keyframes ibPress{0%,48%{transform:scale(1)}55%{transform:scale(.7)}64%,100%{transform:scale(1)}}
 .ib-rest{animation:ibRest 2s ease infinite}
 @keyframes ibRest{0%,50%{opacity:1}64%,100%{opacity:.55}}
 .ib-pick{transform-box:fill-box;transform-origin:center;animation:ibPick 2s cubic-bezier(.3,1.7,.5,1) infinite}
-@keyframes ibPick{0%,52%{transform:scale(1)}66%,100%{transform:scale(1.3)}}
+@keyframes ibPick{0%,52%{transform:scale(1)}66%,100%{transform:scale(1.4)}}
 .ib-sel{opacity:0;animation:ibSel 2s ease infinite}
 @keyframes ibSel{0%,54%{opacity:0}64%,100%{opacity:1}}
 .ib-liq{transform-box:fill-box;transform-origin:50% 100%;animation:ibLiq 2s cubic-bezier(.5,0,.3,1) infinite}
@@ -2665,35 +2665,31 @@ const IFACE = (n, lv, sd, w) => miniFace(n, lv, sd).replace('<svg ', `<svg x="${
 const IDEF = '<defs><radialGradient id="iaHalo"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="iaLiq" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF5A5A"/><stop offset=".5" stop-color="#FFB02E"/><stop offset="1" stop-color="#5BE38A"/></linearGradient></defs>';
 const NEST = (inner, x, y, w, vb) => `<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="${vb || '0 0 24 24'}" overflow="visible">${inner}</svg>`;
 const unwrap = svg => svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
-const FING = '<g class="ib-fing"><circle r="11" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/><circle r="6.5" fill="#fff" fill-opacity=".95"/></g>';
-const RICN = (k, x, y, w) => NEST(`<g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${unwrap(ricon(k))}</g>`, x, y, w, '0 0 64 64');
-const VPILL = (x, cls) => `<rect x="${x - 7}" y="-40" width="14" height="80" rx="7" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".45" stroke-width="1.2"/><g class="${cls}"><circle cx="${x}" cy="0" r="7.5" fill="#fff"/><g transform="translate(${x + 7} 9)">${FING}</g></g>`;
+/* the intros: each one a pared-down sketch of the control that follows, a soft touch showing the move */
+const FING = '<g class="ib-fing"><circle r="10" fill="#fff" fill-opacity=".22"/><circle r="10" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/></g>';
+const VPILL = (x, cls) => `<path d="M${x} -36V36" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/><g class="${cls}"><circle cx="${x}" r="5.5" fill="#fff"/><g transform="translate(${x} 0)">${FING}</g></g>`;
+const ISVG = inner => `<svg viewBox="-60 -60 120 120">${IDEF}<circle r="58" fill="url(#iaHalo)"/>${inner}</svg>`;
 const INTRO = [
-  /* where is your mind: the past · present · future slider, a finger sliding the knob across */
-  ['Where is your mind now?', () => `<svg viewBox="-60 -60 120 120">${IDEF}<circle r="58" fill="url(#iaHalo)"/>
-    <g transform="translate(0 -20)"><circle class="ib-ring" r="17" fill="none" stroke="#fff" stroke-width="3"/><circle class="ib-ring2" r="25" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="2 3"/><circle r="5" fill="#fff"/></g>
-    ${[['past', -32, 'ib-p0'], ['now', 0, 'ib-p1'], ['future', 32, 'ib-p2']].map(([k, x, c]) => `<g class="${c}">${NEST(unwrap(presIcon(k)), x - 7, 13, 14)}</g>`).join('')}
-    <rect x="-46" y="31" width="92" height="16" rx="8" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".45" stroke-width="1.2"/><path d="M-32 39H32" stroke="#fff" stroke-opacity=".4" stroke-width="1.5" stroke-linecap="round"/>
-    <g class="ib-hx"><circle cy="39" r="6.5" fill="#fff"/><g transform="translate(6 49)">${FING}</g></g></svg>`],
-  /* how do you feel: the face and its scale, a finger pushing the knob up while the face cheers up */
-  ['How do you feel?', () => `<svg viewBox="-60 -60 120 120">${IDEF}<circle r="58" fill="url(#iaHalo)"/>
-    <g transform="translate(-14 0)"><g class="ib-f1">${IFACE('Sad', 1, 3, 62)}</g><g class="ib-f2">${IFACE('', 3, 2, 62)}</g><g class="ib-f3">${IFACE('Joyful', 6, 1, 62)}</g></g>
-    ${VPILL(38, 'ib-vy')}</svg>`],
-  /* what caused it: the cause wheel, a finger turning it until a resource sits under the marker */
-  ['What caused it?', () => `<svg viewBox="-60 -60 120 120">${IDEF}<circle r="58" fill="url(#iaHalo)"/>
-    <circle r="46" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".4" stroke-width="1.2"/><circle r="14" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/><path d="M-5 -55h10l-5 7z" fill="#fff"/>
-    <g class="ib-wh">${CZORD.map((k, i) => { const g = (i*60 - 90)*Math.PI/180; return RICN(k, (31*Math.cos(g) - 10).toFixed(1), (31*Math.sin(g) - 10).toFixed(1), 20); }).join('')}<g transform="translate(${(46*Math.cos(-.35)).toFixed(1)} ${(46*Math.sin(-.35)).toFixed(1)})">${FING}</g></g>
-    <circle class="ib-hub" r="5" fill="#fff"/></svg>`],
-  /* spot the feeling: the grid of faces, a finger tapping the one that fits */
-  ['Spot the feeling', () => { const F = [['Proud', 5], ['Sad', 1], ['Curious', 4], ['Tired', 2], ['Happy', 5], ['Calm', 4], ['Bored', 3], ['Anxious', 1], ['Angry', 1]]; let faces = '';
-    F.forEach(([n, lv], i) => { const x = (i % 3 - 1)*30, y = (Math.floor(i/3) - 1)*30; faces += `<g transform="translate(${x} ${y})"><g class="${i === 5 ? 'ib-pick' : 'ib-rest'}">${i === 5 ? '<circle r="15" fill="none" stroke="#fff" stroke-width="2.2" class="ib-sel"/>' : ''}${IFACE(n, lv, i, 24)}</g></g>`; });
-    return `<svg viewBox="-60 -60 120 120">${IDEF}<circle r="58" fill="url(#iaHalo)"/>${faces}<g class="ib-tap">${FING}</g></svg>`; }],
-  /* how is your energy: the battery and its scale, a finger pushing the charge up */
-  ['How is your energy?', () => `<svg viewBox="-60 -60 120 120">${IDEF}<circle r="58" fill="url(#iaHalo)"/>
-    <g transform="translate(-14 4)"><rect x="-8" y="-44" width="16" height="6" rx="2.5" fill="#fff" fill-opacity=".7"/><rect x="-21" y="-38" width="42" height="76" rx="10" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-width="2.4"/>
-      <clipPath id="ibBc"><rect x="-16" y="-33" width="32" height="66" rx="6"/></clipPath><g clip-path="url(#ibBc)"><rect class="ib-liq" x="-16" y="-33" width="32" height="66" fill="url(#iaLiq)"/></g>
-      <path class="ib-bolt" d="M3 -12-8 4H0L-3 18 8 1H0z" fill="#fff"/></g>
-    ${VPILL(40, 'ib-vy')}</svg>`],
+  /* where is your mind: three points on a line, a dot gliding between them */
+  ['Where is your mind now?', () => ISVG(`<g transform="translate(0 -14)"><circle class="ib-ring" r="16" fill="none" stroke="#fff" stroke-width="2.4"/><circle class="ib-ring2" r="25" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="2 4"/><circle r="4" fill="#fff"/></g>
+    <path d="M-34 30H34" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>${[[-34, 'ib-p0'], [0, 'ib-p1'], [34, 'ib-p2']].map(([x, c]) => `<circle class="${c}" cx="${x}" cy="30" r="2.6" fill="#fff"/>`).join('')}
+    <g class="ib-hx"><circle cy="30" r="5.5" fill="#fff"/><g transform="translate(0 30)">${FING}</g></g>`)],
+  /* how do you feel: a single line bends from a frown into a smile as the dot climbs */
+  ['How do you feel?', () => ISVG(`<g transform="translate(-14 0)"><circle r="28" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.2"/>
+    <path fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" d="M-12 12Q0 2 12 12"><animate attributeName="d" dur="2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.12;.5;.85;1" keySplines=".5 0 .3 1;.5 0 .3 1;.5 0 .3 1;.5 0 .3 1" values="M-12 12Q0 2 12 12;M-12 12Q0 2 12 12;M-12 8Q0 8 12 8;M-12 5Q0 17 12 5;M-12 5Q0 17 12 5"/></path></g>
+    ${VPILL(36, 'ib-vy')}`)],
+  /* what caused it: a ring of six points turns under a marker */
+  ['What caused it?', () => ISVG(`<circle r="40" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/><path d="M-4.5 -52h9l-4.5 6z" fill="#fff"/>
+    <g class="ib-wh">${CZORD.map((k, i) => { const g = (i*60 - 90)*Math.PI/180; return `<circle cx="${(40*Math.cos(g)).toFixed(1)}" cy="${(40*Math.sin(g)).toFixed(1)}" r="${i ? 3.4 : 5}" fill="#fff" fill-opacity="${i ? .7 : 1}"/>`; }).join('')}<g transform="translate(${(40*Math.cos(-.5)).toFixed(1)} ${(40*Math.sin(-.5)).toFixed(1)})">${FING}</g></g>
+    <circle class="ib-hub" r="6" fill="#fff"/>`)],
+  /* spot the feeling: a grid of points, one of them tapped and lit */
+  ['Spot the feeling', () => { let d = ''; for(let i = 0; i < 9; i++){ const x = (i % 3 - 1)*26, y = (Math.floor(i/3) - 1)*26;
+      d += i === 5 ? `<g transform="translate(${x} ${y})"><g class="ib-pick"><circle r="12" fill="none" stroke="#fff" stroke-width="2" class="ib-sel"/><circle r="6" fill="#fff"/></g></g>` : `<circle class="ib-rest" cx="${x}" cy="${y}" r="6" fill="#fff" fill-opacity=".7"/>`; }
+    return ISVG(d + `<g class="ib-tap">${FING}</g>`); }],
+  /* how is your energy: a level rising inside an outline as the dot climbs */
+  ['How is your energy?', () => ISVG(`<g transform="translate(-12 0)"><path d="M-6 -41h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-opacity=".7"/><rect x="-19" y="-35" width="38" height="70" rx="10" fill="none" stroke="#fff" stroke-width="2.2"/>
+      <clipPath id="ibBc"><rect x="-14" y="-30" width="28" height="60" rx="6"/></clipPath><g clip-path="url(#ibBc)"><rect class="ib-liq" x="-14" y="-30" width="28" height="60" fill="#fff" fill-opacity=".85"/></g></g>
+    ${VPILL(34, 'ib-vy')}`)],
 ];
 let introT = null, nudgeT = null;
 function startIntro(st){
