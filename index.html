@@ -1344,6 +1344,82 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 /* a question replaces the selector at once: no fading copy of it underneath */
 .app.introOn .facewrap,.app.introOn .vscale,.app.introOn .pscale,.app.introOn .mx,.app.introOn .czs,.app.introOn .steps ~ .stepback{transition:none!important}
 .app.introOn .facewrap,.app.introOn .vscale,.app.introOn .pscale,.app.introOn .mx,.app.introOn .czs{transition:none!important;opacity:0!important}
+
+/* ---- the summary as one sentence ---- */
+.am{font-size:19px!important;line-height:1.75!important;text-wrap:pretty}
+.sumS{display:block;max-width:330px;margin:10px auto 0}
+.ss{animation:upIn .6s ease var(--d) backwards}
+.ss b{font-weight:600}
+.ss-i{display:inline-grid;place-items:center;width:1.7em;height:1.7em;margin:0 .08em;vertical-align:-.5em;border-radius:50%;background:rgba(0,0,0,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);color:#fff}
+.ss-i svg{width:1.2em;height:1.2em}
+.mkq{display:grid;justify-items:center;gap:10px;margin-top:20px;animation:upIn .6s ease var(--d) backwards}
+.mkq-k{font-weight:300;font-size:15px;opacity:.9}
+.mkq-b{display:flex;gap:12px}
+.mkqb{display:flex;align-items:center;gap:8px;padding:10px 18px 10px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:500;font-size:14px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.mkqb svg{width:22px;height:22px;fill:currentColor}
+.mkqb[aria-pressed="true"]{background:#fff;color:var(--g1);border-color:transparent;box-shadow:0 0 16px rgba(255,255,255,.55)}
+.mkqb.crown[aria-pressed="true"] svg{fill:#E8A800}
+.mkqb.pop svg{animation:fpop .5s cubic-bezier(.3,1.6,.5,1)}
+.app.noticed .mkb{display:none!important}
+.app.noticed .mkqb{pointer-events:auto;position:relative;z-index:4}
+.app.noticed .word,.app.noticed .detail{display:none!important}
+@media (max-height:700px){.am{font-size:16.5px!important;line-height:1.65!important}.mkq{margin-top:12px;gap:7px}.mkqb{padding:8px 15px 8px 10px}.sumS{margin-top:4px}}
+/* ---- the diamond: what happened? ---- */
+.gold{position:absolute;inset:0;z-index:33;display:grid;justify-items:center;align-items:start;padding:clamp(40px,12vh,110px) 20px 20px;background:rgba(8,6,30,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.gold.go{animation:ndIn .3s ease backwards}.gold.bye{opacity:0;transition:opacity .25s}
+.gdc{position:relative;display:grid;justify-items:center;gap:8px;width:100%;max-width:350px;padding:20px 22px 16px;border-radius:30px;color:#fff;text-align:center;
+  background:radial-gradient(90% 50% at 50% 0%,rgba(150,230,255,.35),transparent 70%),linear-gradient(165deg,#1B2A78,#3C1F8E 60%,#5A1C8A);box-shadow:0 24px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.25)}
+.gold.go .gdc{animation:gdIn .5s cubic-bezier(.3,1.4,.5,1) backwards}
+@keyframes gdIn{from{transform:translateY(24px) scale(.92);opacity:0}}
+.gd-ill{width:112px;height:112px;margin-top:-6px}
+.gd-ill svg{width:100%;height:100%;overflow:visible}
+.gd-gem{transform-box:fill-box;transform-origin:center;animation:gdFloat 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(80,200,255,.45))}
+.gold.go .gd-gem{animation:gdPop .7s cubic-bezier(.3,1.7,.5,1) backwards,gdFloat 3.2s ease-in-out .7s infinite}
+@keyframes gdPop{from{transform:scale(.2) rotate(-25deg);opacity:0}}
+@keyframes gdFloat{50%{transform:translateY(-5px) rotate(2deg)}}
+.gd-shine{animation:gdShine 2.6s ease-in-out infinite}
+@keyframes gdShine{0%,60%,100%{opacity:.2}75%{opacity:1}}
+.gd-sp{transform-box:fill-box;transform-origin:center;animation:gdSp 2s ease-in-out var(--d) infinite}
+@keyframes gdSp{0%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1}}
+.gdc h3{margin:2px 0 0;font-weight:600;font-size:21px;letter-spacing:.01em}
+.gd-p{margin:0 0 6px;font-weight:300;font-size:16px;opacity:.9}
+.gd-in{position:relative;width:100%}
+.gd-in textarea{display:block;box-sizing:border-box;width:100%;min-height:96px;border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:13px 52px 13px 16px;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:16px;font-weight:300;line-height:1.45;resize:none;text-align:left}
+.gd-in textarea::placeholder{color:rgba(255,255,255,.55)}
+.gd-in textarea:focus{outline:none;border-color:#fff;background:rgba(255,255,255,.14)}
+.gd-mic{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;cursor:pointer}
+.gd-mic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.gd-mic svg rect{fill:currentColor;stroke:none}
+.gd-mic.rec{background:#FF4B6E;animation:gdRec 1s ease-in-out infinite}
+@keyframes gdRec{50%{box-shadow:0 0 0 8px rgba(255,75,110,.25)}}
+.gd-go{margin-top:10px!important;width:100%;color:#3C1F8E!important;box-shadow:0 6px 0 rgba(0,0,0,.3)!important;padding:14px 20px!important}
+.gd-skip{border:0;background:none;color:#fff;opacity:.75;font:inherit;font-weight:300;font-size:14px;padding:8px 14px;cursor:pointer}
+/* ---- the wait: a dial counting down to the next check-in ---- */
+.wait{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 20px 10px;text-align:center;cursor:default;touch-action:auto}
+.wait.go > *{animation:upIn .6s ease backwards}.wait.go > :nth-child(2){animation-delay:.1s}.wait.go > :nth-child(3){animation-delay:.25s}.wait.go > :nth-child(4){animation-delay:.35s}.wait.go > :nth-child(5){animation-delay:.45s}
+.app.waitOn .temp > :not(.wait),.app.waitOn .temp > :not(.wait) *{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+.app.waitOn .actions{visibility:hidden}
+.wt-k{margin:0;font-weight:300;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.wt-dial{position:relative;width:min(62vw,240px,34vh);aspect-ratio:1}
+.wt-dial svg{width:100%;height:100%;overflow:visible}
+#wtArc{transition:stroke-dasharray 1s linear}
+#wtDot{filter:drop-shadow(0 0 8px rgba(255,255,255,.9))}
+.wt-in{position:absolute;inset:0;display:grid;place-content:center;gap:4px}
+.wt-in b{font-weight:600;font-size:clamp(34px,10vw,44px);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.wt-in span{font-weight:300;font-size:14px;opacity:.85}
+.wt-p{margin:4px 0 0;max-width:260px;font-weight:300;font-size:15px;line-height:1.45;opacity:.9}
+.wt-rem{margin-top:2px;border:0!important;padding:6px 10px!important;font-weight:400!important;font-size:14px!important;opacity:.9}
+.wt-rem.set{background:none!important;color:#fff!important;opacity:1}
+.wt-go{margin-top:4px;border:0;border-radius:999px;padding:13px 26px;background:#fff;color:var(--g1);box-shadow:0 6px 18px rgba(0,0,0,.18);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.wt-go:active{transform:scale(.97)}
+@media (max-height:700px){.wait{gap:8px;padding-top:34px}.wt-p{display:none}}
+/* ---- seven suggestions in the cause cloud: a loose, tilted cluster that never overlaps ---- */
+.wh-tags{display:flex!important;flex-wrap:wrap;justify-content:center;align-content:center;gap:9px 6px;padding:0 4px;box-sizing:border-box}
+.wh-tags span{position:relative!important;left:auto!important;top:auto!important;transform:rotate(var(--r)) scale(var(--s))!important}
+.wh-tags{height:clamp(160px,24vh,200px)!important;margin-top:34px!important}
+.wh-tags span em{font-size:13.5px!important;padding:6px 12px!important}
+.wh-tags span:first-child em{font-size:14.5px!important}
+@media (max-height:700px){.wh-tags{height:140px!important;margin-top:24px!important}.wh-tags span em{font-size:12px!important;padding:4px 10px!important}.wh-tags span:first-child em{font-size:12.5px!important}}
 @font-face {
   font-family: 'Figtree';
   font-style: normal;
@@ -1666,6 +1742,12 @@ input,textarea{-webkit-user-select:text;user-select:text}
     <div class="wscale" id="wscale" aria-hidden="true"><div class="vs-line"><i></i><i></i><i class="mid"></i><i></i><i></i><b id="wMark"></b></div></div>
     <span class="wlab" id="wU" aria-hidden="true"></span><span class="wlab" id="wD" aria-hidden="true"></span>
     <div class="hscale" id="hscale" aria-hidden="true"><span id="hL"></span><div class="hs-line" id="hsLine"></div><span id="hR"></span></div>
+    <div class="wait" id="wait" hidden aria-live="polite"><p class="wt-k">next check-in in</p>
+      <div class="wt-dial"><svg viewBox="-110 -110 220 220" aria-hidden="true"><circle r="96" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="10"/><circle id="wtArc" r="96" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" transform="rotate(-90)" pathLength="1000" stroke-dasharray="1000 1000"/><circle id="wtDot" r="9" fill="#fff"/></svg>
+        <div class="wt-in"><b id="wtT">4:00:00</b><span id="wtAt"></span></div></div>
+      <p class="wt-p" id="wtP">Go live a little. Howdy will be right here.</p>
+      <button type="button" class="aw-rem wt-rem" id="wtRem"></button>
+      <button type="button" class="wt-go" id="wtGo">Log a new one anyway</button></div>
     <div class="hint" id="hint" aria-hidden="true"><svg viewBox="-22 -22 44 44"><g class="hv"><path d="M-6 -12 0 -18 6 -12"/><path d="M-6 12 0 18 6 12"/></g><g class="hh"><path d="M-12 -6-18 0-12 6"/><path d="M12 -6 18 0 12 6"/></g><circle class="hd" r="3.4"/></svg></div>
   </main>
 
@@ -1699,6 +1781,15 @@ input,textarea{-webkit-user-select:text;user-select:text}
   </div>
   <div class="noted" id="noted" hidden aria-live="assertive"><div class="nd-rays" aria-hidden="true"></div><canvas id="ndFx" aria-hidden="true"></canvas>
     <div class="ndc"><div class="nd-hero" id="ndHero" aria-hidden="true"></div><p class="nd-k" id="ndK"></p><p class="nt" id="ndWord" aria-label="Noted!"></p><p class="nm" id="ndCheer"></p><div class="ndchecks" id="ndChecks"></div></div></div>
+  <div class="gold" id="gold" hidden role="dialog" aria-modal="true" aria-labelledby="gdH"><form class="gdc" id="gdForm" autocomplete="off">
+    <div class="gd-ill"><svg viewBox="-60 -60 120 120" aria-hidden="true"><g class="gd-gem" stroke="#fff" stroke-width="2.2" stroke-linejoin="round">
+<path d="M-44 -12 0 42-10 -12z" fill="#8EDFFF"/><path d="M-10 -12 0 42 10 -12z" fill="#DDF7FF"/><path d="M10 -12 0 42 44 -12z" fill="#5BC2F2"/>
+<path d="M-22 -32-10 -12H-44z" fill="#C4EEFF"/><path d="M22 -32 10 -12H44z" fill="#9BE2FF"/><path d="M-22 -32H22L10 -12H-10z" fill="#F4FDFF"/><path d="M-22 -32 0 -12-10 -12z M22 -32 0 -12 10 -12z" fill="#fff" fill-opacity=".55" stroke-width="1.4"/>
+<path class="gd-shine" d="M-30 -24-20 -16" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+<g fill="#fff"><path class="gd-sp" style="--d:0s" transform="translate(-46 -40) scale(.9)" d="M0 -9Q0 0 9 0Q0 0 0 9Q0 0 -9 0Q0 0 0 -9Z"/><path class="gd-sp" style="--d:.5s" transform="translate(44 -44) scale(1.2)" d="M0 -9Q0 0 9 0Q0 0 0 9Q0 0 -9 0Q0 0 0 -9Z"/><path class="gd-sp" style="--d:1s" transform="translate(40 22) scale(.7)" d="M0 -9Q0 0 9 0Q0 0 0 9Q0 0 -9 0Q0 0 0 -9Z"/><path class="gd-sp" style="--d:1.4s" transform="translate(-40 26) scale(.6)" d="M0 -9Q0 0 9 0Q0 0 0 9Q0 0 -9 0Q0 0 0 -9Z"/></g></svg></div>
+    <h3 id="gdH">The gold is in the details.</h3><p class="gd-p">Add what happened?</p>
+    <div class="gd-in"><textarea id="gdTa" rows="3" maxlength="400" placeholder="what happened…" aria-label="What happened"></textarea><button type="button" class="gd-mic" data-mic aria-label="Dictate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button></div>
+    <button type="submit" class="nd-go gd-go" id="gdGo">Save</button><button type="button" class="gd-skip" id="gdSkip">Not now</button></form></div>
   <div class="aware" id="aware" hidden role="dialog" aria-modal="true" aria-labelledby="awN"><div class="awc">
     <p class="aw-k">your awareness</p><div class="aw-big"><b id="awN"></b><span id="awNL"></span></div><div class="aw-bars" id="awBars" aria-hidden="true"></div>
     <p class="aw-p" id="awP"></p><div class="aw-chips" id="awChips"></div>
@@ -2233,13 +2324,18 @@ function presIcon(k){
   if(k === 'future') return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3.4"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="1.5 2.2"/></svg>';
   return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="2.6" fill="#fff"/></svg>';
 }
+const battSvg = en => `<svg viewBox="0 0 24 24"><path d="M10 2.5h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><rect x="6.5" y="4.5" width="11" height="17" rx="2.5" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="8.7" y="${(6.7 + 12.6*(1 - en/4)).toFixed(1)}" width="6.6" height="${Math.max(.6, 12.6*en/4).toFixed(1)}" rx="1" fill="${battCol(en)}"/></svg>`;
+/* the five answers told as one short story, each one carrying its own sign */
 function sumHTML(R){
-  const tiles = [], good = R.v >= 3, tile = (ic, k, v) => tiles.push(`<div class="sum-t" style="--d:${(.7 + tiles.length*.12).toFixed(2)}s"><span class="sum-i">${ic}</span><b>${v}</b><u>${k}</u></div>`);
-  if(R.when) tile(presIcon(R.when), 'mind', {past:'in the past', now:'present', future:'in the future'}[R.when]);
-  if(R.core) tile(miniFace(R.word || R.core, R.v, 2), 'feeling', (R.word || R.core).toLowerCase());
-  if(R.cause && CZTAGS[R.cause]) tile(ricon(R.cause), CZNAME[R.cause].toLowerCase(), CZTAGS[R.cause][(R.cs || (good ? 1 : -1)) > 0 ? 0 : 1][0]);
-  if(R.en != null) tile(`<svg viewBox="0 0 24 24"><path d="M10 2.500h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><rect x="6.500" y="4.500" width="11" height="17" rx="2.500" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="8.700" y="${(6.7 + 12.6*(1 - R.en/4)).toFixed(1)}" width="6.600" height="${Math.max(.6, 12.6*R.en/4).toFixed(1)}" rx="1" fill="${battCol(R.en)}"/></svg>`.replace(/(\d)\.(\d)00/g, '$1.$2'), 'energy', EN[R.en]);
-  return `<span class="sum2">${tiles.join('')}</span>`;
+  const good = (R.cs || (R.v >= 3 ? 1 : -1)) > 0, ic = x => `<span class="ss-i">${x}</span>`, parts = [];
+  const feel = (R.word || R.core || LV[R.v].name).toLowerCase();
+  if(R.when) parts.push({past:'With your mind in the past', now:'Here and now', future:'With your mind on the future'}[R.when] + ' ' + ic(presIcon(R.when)) + ',');
+  parts.push((R.when ? 'you’re feeling' : 'You’re feeling') + ' ' + ic(miniFace(R.word || R.core, R.v, 2)) + ' <b>' + esc(feel) + '</b>' + (R.cause || R.en != null ? '' : '.'));
+  if(R.cause && CZL[R.cause]) parts.push((good ? 'thanks to' : 'because of') + ' ' + ic(ricon(R.cause)) + ' <b>' + CZL[R.cause][good ? 0 : 1] + '</b>' + (R.en != null ? ',' : '.'));
+  if(R.en != null) parts.push('and your energy is ' + ic(battSvg(R.en)) + ' <b>' + EN[R.en] + '</b>.');
+  const q = ['crown','skull'].filter(m => canMark(R, m));
+  return `<span class="sumS">${parts.map((t, i) => `<span class="ss" style="--d:${(.55 + i*.32).toFixed(2)}s">${t}</span>`).join(' ')}</span>`
+    + `<span class="mkq" style="--d:${(.75 + parts.length*.32).toFixed(2)}s"><span class="mkq-k">Is it a notable ${q.length > 1 ? 'highlight or low point' : q[0] === 'crown' ? 'highlight' : 'low point'}?</span><span class="mkq-b">${q.map(m => `<button type="button" class="mkqb ${m}" data-mkq="${m}" aria-pressed="${R.mark === m}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${MK[m]}"/></svg><span>${m === 'crown' ? 'highlight' : 'low point'}</span></button>`).join('')}</span></span>`;
 }
 function paintDraft(){
   const R = noticedRec(); if(ui.noticed && !R) ui.noticed = null;
@@ -2249,6 +2345,7 @@ function paintDraft(){
   $('detail').textContent = bits.join('  ·  ');
   if(R){ const key = [R.id, R.when, R.v, R.cause, R.core, R.word, R.en].join('|'); if($('amText').dataset.k !== key){ $('amText').dataset.k = key; $('amText').innerHTML = sumHTML(R); } }
   $('crownBtn').setAttribute('aria-pressed', !!(R && R.mark === 'crown')); $('skullBtn').setAttribute('aria-pressed', !!(R && R.mark === 'skull'));
+  $('amText').querySelectorAll('[data-mkq]').forEach(b => b.setAttribute('aria-pressed', !!(R && R.mark === b.dataset.mkq)));
   $('crownBtn').hidden = !(R && canMark(R, 'crown')); $('skullBtn').hidden = !(R && canMark(R, 'skull'));
   const low = false; $('helpBtn').hidden = true; $('tune').classList.toggle('hashelp', low);
   $('palBtn').classList.toggle('set', !!(R && R.core)); $('noteBtn').classList.toggle('set', !!(R && (R.cause || R.note)));
@@ -2357,10 +2454,62 @@ $('awRem').addEventListener('click', () => {
 });
 $('awGo').addEventListener('click', () => { const el = $('aware'); el.classList.add('bye'); setTimeout(() => { el.hidden = true; el.classList.remove('bye', 'go'); startIntro(); paint(); }, reduced() ? 0 : 380); });
 armReminder();
+/* approving the summary: a diamond asks for the story behind it, typed or dictated */
+function openGold(){
+  const R = noticedRec(); if(!R) return; const el = $('gold');
+  $('gdTa').value = R.note || ''; gdBtn(); buzz('light');
+  el.hidden = false; el.classList.remove('go', 'bye'); void el.offsetWidth; el.classList.add('go');
+}
+const gdBtn = () => { $('gdGo').textContent = $('gdTa').value.trim() ? 'Save' : 'Done'; };
+function closeGold(keep){
+  const R = noticedRec(), el = $('gold'); if(el.hidden) return;
+  if(R && keep){ const t = $('gdTa').value.trim(); if(t !== (R.note || '')){ if(t) R.note = t; else delete R.note; save(); } }
+  $('gdTa').blur(); el.classList.add('bye'); setTimeout(() => { el.hidden = true; el.classList.remove('go', 'bye'); ending(); }, reduced() ? 0 : 260);
+}
+$('gdTa').addEventListener('input', gdBtn);
+$('gdForm').addEventListener('submit', e => { e.preventDefault(); closeGold(true); });
+$('gdSkip').addEventListener('click', () => closeGold(false));
+$('gold').addEventListener('click', e => { const mic = e.target.closest('[data-mic]'); if(mic) dictate(mic); });
+$('gold').addEventListener('pointerdown', e => e.stopPropagation());
+/* four hours between check-ins: a dial counts down to the next one, with a way to log one anyway */
+const WAITMS = 4*3600e3;
+let waitI = null;
+const lastReal = () => store.logs.filter(l => !l.ex).reduce((a, l) => !a || l.t > a.t ? l : a, null);
+function showWait(){
+  const L = lastReal(); if(!L || Date.now() - L.t >= WAITMS || store.waitSkip === L.id) return false;
+  const el = $('wait'), due = L.t + WAITMS, d = new Date(due), hh = hhmm(d.getHours()*60 + d.getMinutes());
+  $('wtAt').textContent = (dk(due) === TODAY() ? 'around ' : 'tomorrow, ') + hh;
+  const set = store.remind && Math.abs(store.remind.ts - due) < 6e4; $('wtRem').classList.toggle('set', !!set);
+  $('wtRem').innerHTML = `<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></svg><span>${set ? 'Reminder set for ' + hh : 'Remind me then'}</span>`;
+  el.dataset.id = L.id; el.dataset.due = due; el.dataset.hh = hh; el.hidden = false; app.classList.add('waitOn');
+  el.classList.remove('go'); void el.offsetWidth; el.classList.add('go'); clearTimeout(introT); app.classList.remove('introOn');
+  clearInterval(waitI); waitTick(); waitI = setInterval(waitTick, 1000); return true;
+}
+function waitTick(){
+  const el = $('wait'), left = +el.dataset.due - Date.now();
+  if(left <= 0){ hideWait(); startIntro(); paint(); return; }
+  const s = Math.ceil(left/1000), f = left/WAITMS, a = (f*360 - 90)*Math.PI/180;
+  $('wtT').textContent = `${Math.floor(s/3600)}:${String(Math.floor(s/60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  $('wtArc').setAttribute('stroke-dasharray', `${(f*1000).toFixed(1)} 1000`);
+  $('wtDot').setAttribute('cx', (96*Math.cos(a)).toFixed(1)); $('wtDot').setAttribute('cy', (96*Math.sin(a)).toFixed(1));
+}
+function hideWait(){ clearInterval(waitI); const el = $('wait'); el.hidden = true; el.classList.remove('go'); app.classList.remove('waitOn'); }
+$('wait').addEventListener('pointerdown', e => e.stopPropagation());
+$('wait').addEventListener('click', e => e.stopPropagation());
+$('wtGo').addEventListener('click', () => { store.waitSkip = $('wait').dataset.id; save(); buzz('medium'); hideWait(); startIntro(); paint(); temp.focus({preventScroll:true}); });
+$('wtRem').addEventListener('click', () => {
+  const el = $('wait'), due = +el.dataset.due, hh = el.dataset.hh;
+  const done = ok => { if(ok){ store.remind = {at:hh, ts:due}; save(); armReminder(); buzz('success'); $('wtRem').classList.add('set'); $('wtRem').lastChild.textContent = 'Reminder set for ' + hh; }
+    else $('wtRem').lastChild.textContent = 'Allow notifications to get reminders'; };
+  try{ if(window.webkit && webkit.messageHandlers && webkit.messageHandlers.native){ webkit.messageHandlers.native.postMessage({type:'remind', at:hh}); done(true); return; } }catch(_){}
+  if(!('Notification' in window)){ done(false); return; }
+  if(Notification.permission === 'granted') done(true); else Notification.requestPermission().then(p => done(p === 'granted'), () => done(false));
+});
+document.addEventListener('visibilitychange', () => { if(!document.hidden && !$('wait').hidden) waitTick(); });
 function endDone(skipAware){
   const el = $('noted'); clearTimeout(endT); if(el.hidden || el.classList.contains('bye')) return;
   el.classList.add('bye');
-  setTimeout(() => { el.hidden = true; if(skipAware) startIntro(); else showAware(); paint(); el.classList.remove('go', 'bye'); cancelAnimationFrame(fxRaf); drawChecks(endPop); if(endRec) notify(endRec);
+  setTimeout(() => { el.hidden = true; if(!showWait()) startIntro(); paint(); el.classList.remove('go', 'bye'); cancelAnimationFrame(fxRaf); drawChecks(endPop); if(endRec) notify(endRec);
     if(!dashOpen && !reduced()){ const tb = $('dashTab'); tb.classList.remove('bump'); void tb.offsetWidth; tb.classList.add('bump'); } }, reduced() ? 0 : 520);
 }
 function notifOn(on){ $('notif').classList.toggle('show', on); app.classList.toggle('notifOn', on); }
@@ -2528,12 +2677,12 @@ const RIC = {
 const ricon = k => `<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${RIC[k].replace(/\.(\d)00/g, '.$1')}</svg>`;
 const CZNAME = {time:'Time', people:'People', money:'Money', knowledge:'Skill', energy:'Energy', context:'Context'};
 /* what each resource looks like on a good day and on a hard one */
-const CZTAGS = {time:[['abundance of time','flow','no rush','calmness'],['lack of time','rushing','deadlines','waiting']],
-  people:[['good vibes','support','laughter','connection'],['draining people','conflict','loneliness','criticism']],
-  money:[['a good purchase','payday','a fair deal','saving up'],['spending anxiety','bills','a bad deal','debt']],
-  knowledge:[['competence','learning','mastery','a small win'],['lack of knowledge','confusion','a mistake','self-doubt']],
-  energy:[['high energy','good sleep','movement','a good meal'],['tiredness','poor sleep','hunger','feeling ill']],
-  context:[['inspiring place','nature','order','good weather'],['draining place','noise','clutter','bad weather']]};
+const CZTAGS = {time:[['abundance of time','flow','no rush','calmness','a free evening','a slow morning','being on time'],['lack of time','rushing','deadlines','waiting','overtime','a long commute','running late']],
+  people:[['good vibes','support','laughter','connection','a kind word','teamwork','family time'],['draining people','conflict','loneliness','criticism','being ignored','gossip','a tense talk']],
+  money:[['a good purchase','payday','a fair deal','saving up','a bargain','a gift','a raise'],['spending anxiety','bills','a bad deal','debt','a surprise bill','overspending','money worries']],
+  knowledge:[['competence','learning','mastery','a small win','a new idea','praise','figuring it out'],['lack of knowledge','confusion','a mistake','self-doubt','feeling stuck','falling behind','a hard task']],
+  energy:[['high energy','good sleep','movement','a good meal','fresh air','a good rest','a power nap'],['tiredness','poor sleep','hunger','feeling ill','stress','a heavy meal','too much screen']],
+  context:[['inspiring place','nature','order','good weather','a cozy corner','sunlight','quiet'],['draining place','noise','clutter','bad weather','crowds','a messy desk','traffic']]};
 /* the click wheel turns smoothly under the thumb; whatever sits at the top is the choice */
 function drawCz(){
   $('czs').classList.remove('used');
@@ -2556,8 +2705,8 @@ function whLayout(quiet){
 function whLabel(){
   const k = CZORD[ui.czI], good = lvOf(D.v) >= 3, el = $('whLab');
   $('whName').textContent = CZNAME[k];
-  const SL = [[50,6,-3,1.18],[20,42,4,1],[78,40,-5,.98],[46,76,2,.92]];
-  el.innerHTML = CZTAGS[k][good ? 0 : 1].map((t, i) => { const [x, y, r, sc] = SL[(i + ui.czI) % 4 === 0 && i ? i : i]; return `<span style="left:${x}%;top:${y}%;--r:${r}deg;--s:${sc};--d:${(i*.07).toFixed(2)}s;--f:${(3.2 + i*.7).toFixed(1)}s"><em>${t}?</em></span>`; }).join('');
+  const SL = [[0,0,-3,1.06],[0,0,4,1],[0,0,-4,.98],[0,0,-2,.96],[0,0,3,.96],[0,0,-3,.94],[0,0,2,.94]];
+  el.innerHTML = CZTAGS[k][good ? 0 : 1].map((t, i) => { const [x, y, r, sc] = SL[i % SL.length]; return `<span style="left:${x}%;top:${y}%;--r:${r}deg;--s:${sc};--d:${(i*.07).toFixed(2)}s;--f:${(3.2 + i*.7).toFixed(1)}s"><em>${t}?</em></span>`; }).join('');
   $('whHub').setAttribute('aria-label', `Choose ${CZNAME[k]}: ${CZL[k][good ? 0 : 1]}`);
 }
 let whA = null;
@@ -2964,7 +3113,7 @@ function closeSheet(){
   SH = null; $('sheet').hidden = true; $('sheet').innerHTML = '';
   paintDraft(); renderChart();
   /* back on the check-in: with both the exact feeling and the cause filled in there is nothing left to add, so it wraps up */
-  if(flow){ const R = noticedRec(); if(R && R.cause && (R.core || kind === 'cause')) ending(); }
+  if(flow){ const R = noticedRec(); if(R && R.cause && (R.core || kind === 'cause')) openGold(); }
 }
 /* the exact feeling: a row of little faces; pick one and its closer feelings branch out underneath. Picking one of those accepts it. */
 function drawWords(){
@@ -3451,7 +3600,7 @@ $('palBtn').addEventListener('click', () => { const R = noticedRec(); if(R) open
 $('noteBtn').addEventListener('click', () => { const R = noticedRec(); if(R) openSheet('cause', R, null, true); });
 $('mkBtn').addEventListener('click', () => openSheet('marks', null));
 $('colBtn').addEventListener('click', () => openSheet('pins', null));
-$('okBtn').addEventListener('click', ending);
+$('okBtn').addEventListener('click', openGold);
 $('noted').addEventListener('click', e => { const go = e.target.closest('#ndWrap'); endDone(!!go); if(go) setTimeout(() => openWrap(TODAY()), reduced() ? 30 : 580); });
 $('wrapBtn').addEventListener('click', () => openWrap(ui.day));
 /* a mark chosen on the feedback screen: a label appears and the sign flies up into the curve at the top */
@@ -3470,7 +3619,9 @@ for(const [id, m] of [['crownBtn','crown'],['skullBtn','skull']]){ const b = $(i
   b.addEventListener('click', () => { const R = noticedRec(); if(!R) return; setMark(R, m); paintDraft(); renderChart();
     if(R.mark === m){ buzz('success'); markFly(b, m); } if(R.mark === m && !reduced()){ b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } }); }
 $('wkWraps').addEventListener('click', e => { const b = e.target.closest('[data-wrapday]'); if(b && !b.disabled) openWrap(b.dataset.wrapday); });
-$('amText').addEventListener('click', e => e.stopPropagation());
+$('amText').addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('[data-mkq]'); if(!b) return; const R = noticedRec(), m = b.dataset.mkq; if(!R) return;
+  setMark(R, m); paintDraft(); renderChart(); if(R.mark === m){ buzz('success'); markFly(b, m); if(!reduced()){ b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } } else buzz('light'); });
+$('amText').addEventListener('pointerdown', e => e.stopPropagation());
 $('helpBtn').addEventListener('click', () => { const R = noticedRec(); if(R) openSheet('calm', R); });
 $('notif').addEventListener('click', () => { const R = logById($('notif').dataset.id); notifOn(false); if(R) openSheet('place', R); });
 $('pinBtn').addEventListener('click', () => openSheet('map', null));
@@ -3530,7 +3681,7 @@ else {
   $('onbGo').addEventListener('click', () => { store.onb = 1; save(); const el = $('onb'); el.classList.add('bye'); setTimeout(() => el.remove(), 480); startIntro(); paint(); temp.focus({preventScroll:true}); });
 }
 setPres(true); paintDraft(); renderChart(); drawFace(0);
-{ const sp = $('splash'), bye = () => { if(sp.classList.contains('bye')) return; if(!$('onb')) startIntro(); paint(); sp.classList.add('bye'); setTimeout(() => sp.remove(), 540); }, cy = store.carry && store.carry.from === addDays(TODAY(), -1) ? store.carry.text.replace(/^Tomorrow, /, 'Today, ') : '';
+{ const sp = $('splash'), bye = () => { if(sp.classList.contains('bye')) return; if(!$('onb') && !showWait()) startIntro(); paint(); sp.classList.add('bye'); setTimeout(() => sp.remove(), 540); }, cy = store.carry && store.carry.from === addDays(TODAY(), -1) ? store.carry.text.replace(/^Tomorrow, /, 'Today, ') : '';
   if(cy){ const n = document.createElement('small'); n.textContent = cy; sp.querySelector('.lg').appendChild(n); }
   sp.addEventListener('click', bye); setTimeout(bye, cy ? 4800 : reduced() ? 1400 : 3000); }
 if(store.dash) setDash(true, true);
