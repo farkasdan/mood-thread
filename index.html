@@ -1396,25 +1396,48 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 @keyframes gdRec{50%{box-shadow:0 0 0 8px rgba(255,75,110,.25)}}
 .gd-go{margin-top:10px!important;width:100%;color:#3C1F8E!important;box-shadow:0 6px 0 rgba(0,0,0,.3)!important;padding:14px 20px!important}
 .gd-skip{border:0;background:none;color:#fff;opacity:.75;font:inherit;font-weight:300;font-size:14px;padding:8px 14px;cursor:pointer}
-/* ---- the wait: a dial counting down to the next check-in ---- */
-.wait{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 20px 10px;text-align:center;cursor:default;touch-action:auto}
-.wait.go > *{animation:upIn .6s ease backwards}.wait.go > :nth-child(2){animation-delay:.1s}.wait.go > :nth-child(3){animation-delay:.25s}.wait.go > :nth-child(4){animation-delay:.35s}.wait.go > :nth-child(5){animation-delay:.45s}
+/* ---- the wait: a dial filling up towards the next hello ---- */
+.wait{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.4vh,20px);padding:clamp(24px,6vh,56px) 20px max(4px, env(safe-area-inset-bottom, 0px));text-align:center;cursor:default;touch-action:auto}
+.wait.go > *{animation:upIn .6s ease backwards}.wait.go > :nth-child(2){animation-delay:.12s}.wait.go > :nth-child(3){animation-delay:.3s}.wait.go > :nth-child(4){animation-delay:.45s}
 .app.waitOn .temp > :not(.wait),.app.waitOn .temp > :not(.wait) *{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
-.app.waitOn .actions{visibility:hidden}
-.wt-k{margin:0;font-weight:300;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
-.wt-dial{position:relative;width:min(62vw,240px,34vh);aspect-ratio:1}
+.app.waitOn .actions{display:none}
+.wt-k{margin:0;font-family:var(--font-mood);font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 0;font-size:clamp(23px,6.6vw,29px);line-height:1.18;text-wrap:balance}
+.wt-dial{position:relative;width:min(72vw,270px,36vh);aspect-ratio:1;margin-top:4px}
 .wt-dial svg{width:100%;height:100%;overflow:visible}
-#wtArc{transition:stroke-dasharray 1s linear}
-#wtDot{filter:drop-shadow(0 0 8px rgba(255,255,255,.9))}
-.wt-in{position:absolute;inset:0;display:grid;place-content:center;gap:4px}
-.wt-in b{font-weight:600;font-size:clamp(34px,10vw,44px);font-variant-numeric:tabular-nums;letter-spacing:.01em}
-.wt-in span{font-weight:300;font-size:14px;opacity:.85}
-.wt-p{margin:4px 0 0;max-width:260px;font-weight:300;font-size:15px;line-height:1.45;opacity:.9}
-.wt-rem{margin-top:2px;border:0!important;padding:6px 10px!important;font-weight:400!important;font-size:14px!important;opacity:.9}
-.wt-rem.set{background:none!important;color:#fff!important;opacity:1}
-.wt-go{margin-top:4px;border:0;border-radius:999px;padding:13px 26px;background:#fff;color:var(--g1);box-shadow:0 6px 18px rgba(0,0,0,.18);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
-.wt-go:active{transform:scale(.97)}
-@media (max-height:700px){.wait{gap:8px;padding-top:34px}.wt-p{display:none}}
+.wt-ticks{transform-origin:0 0;animation:iaSpin 60s linear infinite}
+#wtArc{transition:stroke-dasharray 1s linear;filter:drop-shadow(0 0 6px rgba(255,255,255,.5))}
+#wtHead{transition:transform 1s linear}
+.wt-glow{transform-box:fill-box;transform-origin:center;animation:wtGlow 1s ease-out infinite}
+@keyframes wtGlow{from{transform:scale(.6);opacity:1}to{transform:scale(1.7);opacity:0}}
+.wt-orb{transform-origin:0 0;animation:iaSpin 24s linear infinite}
+.wt-sp{transform-box:fill-box;transform-origin:center;animation:gdSp 2.1s ease-in-out var(--d) infinite}
+.wt-in{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px}
+#wtT{display:flex;align-items:baseline;font-family:var(--font-mood);font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 0;font-size:clamp(34px,10.4vw,46px);line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 4px 0 rgba(0,0,0,.12)}
+.wt-d{display:inline-block;width:.58em;height:1.1em;overflow:hidden;text-align:center}
+.wt-d em{display:block;font-style:normal;line-height:1.1}
+.wt-d em.roll{animation:wtRoll .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes wtRoll{from{transform:translateY(-100%);opacity:0}}
+.wt-c{display:inline-block;width:.26em;text-align:center}
+.wt-c em{font-style:normal;animation:wtBlink 1s steps(1) infinite}
+@keyframes wtBlink{50%{opacity:.35}}
+.wt-u{display:flex;gap:16px;font-weight:300;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+.wt-u i{font-style:normal}
+.wt-new{display:grid;justify-items:center;gap:8px;margin-top:4px}
+.wt-new span{font-weight:400;font-size:14px;letter-spacing:.02em;opacity:.92}
+.wt-plus{position:relative;display:grid;place-items:center;width:64px;height:64px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--g1);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.wt-plus::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;animation:wtRing 2.4s ease-out infinite}
+@keyframes wtRing{from{transform:scale(1);opacity:.7}to{transform:scale(1.6);opacity:0}}
+.wt-plus svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.wt-plus:active{transform:scale(.94)}
+.wt-bell{margin-top:auto;display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:#fff;font:inherit;font-weight:400;font-size:14px;padding:10px 14px;opacity:.9;cursor:pointer}
+.wt-bic{width:20px;height:20px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wt-swing{transform-box:view-box;transform-origin:12px 3px;animation:wtSwing 3s ease-in-out infinite}
+@keyframes wtSwing{0%,62%,100%{transform:rotate(0)}68%{transform:rotate(18deg)}74%{transform:rotate(-15deg)}80%{transform:rotate(10deg)}86%{transform:rotate(-6deg)}92%{transform:rotate(2deg)}}
+.wt-clap{animation:wtClap 3s ease-in-out infinite}
+@keyframes wtClap{0%,62%,100%{transform:none}70%{transform:translateX(-1.5px)}78%{transform:translateX(1.5px)}86%{transform:translateX(-1px)}}
+.wt-bell.set{opacity:1;font-weight:600}.wt-bell.set .wt-swing,.wt-bell.set .wt-clap{animation:none}.wt-bell.set .wt-bic path:first-child{fill:currentColor}
+@media (max-height:700px){.wait{padding-top:34px;gap:8px}.wt-plus{width:54px;height:54px}}
+@media (prefers-reduced-motion:reduce){.wt-ticks,.wt-glow,.wt-orb,.wt-sp,.wt-plus::before,.wt-swing,.wt-clap,.wt-c em,.wt-d em.roll{animation:none!important}}
 /* ---- seven suggestions in the cause cloud: a loose, tilted cluster that never overlaps ---- */
 .wh-tags{display:flex!important;flex-wrap:wrap;justify-content:center;align-content:center;gap:9px 6px;padding:0 4px;box-sizing:border-box}
 .wh-tags span{position:relative!important;left:auto!important;top:auto!important;transform:rotate(var(--r)) scale(var(--s))!important}
@@ -1785,12 +1808,18 @@ input,textarea{-webkit-user-select:text;user-select:text}
     <div class="wscale" id="wscale" aria-hidden="true"><div class="vs-line"><i></i><i></i><i class="mid"></i><i></i><i></i><b id="wMark"></b></div></div>
     <span class="wlab" id="wU" aria-hidden="true"></span><span class="wlab" id="wD" aria-hidden="true"></span>
     <div class="hscale" id="hscale" aria-hidden="true"><span id="hL"></span><div class="hs-line" id="hsLine"></div><span id="hR"></span></div>
-    <div class="wait" id="wait" hidden aria-live="polite"><p class="wt-k">next check-in in</p>
-      <div class="wt-dial"><svg viewBox="-110 -110 220 220" aria-hidden="true"><circle r="96" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="10"/><circle id="wtArc" r="96" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" transform="rotate(-90)" pathLength="1000" stroke-dasharray="1000 1000"/><circle id="wtDot" r="9" fill="#fff"/></svg>
-        <div class="wt-in"><b id="wtT">4:00:00</b><span id="wtAt"></span></div></div>
-      <p class="wt-p" id="wtP">Go live a little. Howdy will be right here.</p>
-      <button type="button" class="aw-rem wt-rem" id="wtRem"></button>
-      <button type="button" class="wt-go" id="wtGo">Log a new one anyway</button></div>
+    <div class="wait" id="wait" hidden aria-live="off">
+      <p class="wt-k">Now go, live a little<br>and say howdy in</p>
+      <div class="wt-dial"><svg viewBox="-115 -115 230 230" aria-hidden="true">
+        <g class="wt-ticks" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"><path d="M0 -104v6" transform="rotate(0)"/><path d="M0 -104v3" transform="rotate(6)"/><path d="M0 -104v3" transform="rotate(12)"/><path d="M0 -104v3" transform="rotate(18)"/><path d="M0 -104v3" transform="rotate(24)"/><path d="M0 -104v6" transform="rotate(30)"/><path d="M0 -104v3" transform="rotate(36)"/><path d="M0 -104v3" transform="rotate(42)"/><path d="M0 -104v3" transform="rotate(48)"/><path d="M0 -104v3" transform="rotate(54)"/><path d="M0 -104v6" transform="rotate(60)"/><path d="M0 -104v3" transform="rotate(66)"/><path d="M0 -104v3" transform="rotate(72)"/><path d="M0 -104v3" transform="rotate(78)"/><path d="M0 -104v3" transform="rotate(84)"/><path d="M0 -104v6" transform="rotate(90)"/><path d="M0 -104v3" transform="rotate(96)"/><path d="M0 -104v3" transform="rotate(102)"/><path d="M0 -104v3" transform="rotate(108)"/><path d="M0 -104v3" transform="rotate(114)"/><path d="M0 -104v6" transform="rotate(120)"/><path d="M0 -104v3" transform="rotate(126)"/><path d="M0 -104v3" transform="rotate(132)"/><path d="M0 -104v3" transform="rotate(138)"/><path d="M0 -104v3" transform="rotate(144)"/><path d="M0 -104v6" transform="rotate(150)"/><path d="M0 -104v3" transform="rotate(156)"/><path d="M0 -104v3" transform="rotate(162)"/><path d="M0 -104v3" transform="rotate(168)"/><path d="M0 -104v3" transform="rotate(174)"/><path d="M0 -104v6" transform="rotate(180)"/><path d="M0 -104v3" transform="rotate(186)"/><path d="M0 -104v3" transform="rotate(192)"/><path d="M0 -104v3" transform="rotate(198)"/><path d="M0 -104v3" transform="rotate(204)"/><path d="M0 -104v6" transform="rotate(210)"/><path d="M0 -104v3" transform="rotate(216)"/><path d="M0 -104v3" transform="rotate(222)"/><path d="M0 -104v3" transform="rotate(228)"/><path d="M0 -104v3" transform="rotate(234)"/><path d="M0 -104v6" transform="rotate(240)"/><path d="M0 -104v3" transform="rotate(246)"/><path d="M0 -104v3" transform="rotate(252)"/><path d="M0 -104v3" transform="rotate(258)"/><path d="M0 -104v3" transform="rotate(264)"/><path d="M0 -104v6" transform="rotate(270)"/><path d="M0 -104v3" transform="rotate(276)"/><path d="M0 -104v3" transform="rotate(282)"/><path d="M0 -104v3" transform="rotate(288)"/><path d="M0 -104v3" transform="rotate(294)"/><path d="M0 -104v6" transform="rotate(300)"/><path d="M0 -104v3" transform="rotate(306)"/><path d="M0 -104v3" transform="rotate(312)"/><path d="M0 -104v3" transform="rotate(318)"/><path d="M0 -104v3" transform="rotate(324)"/><path d="M0 -104v6" transform="rotate(330)"/><path d="M0 -104v3" transform="rotate(336)"/><path d="M0 -104v3" transform="rotate(342)"/><path d="M0 -104v3" transform="rotate(348)"/><path d="M0 -104v3" transform="rotate(354)"/></g>
+        <circle r="90" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".18" stroke-width="12"/>
+        <circle id="wtArc" r="90" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" transform="rotate(-90)" pathLength="1000" stroke-dasharray="0 1000"/>
+        <g id="wtHead"><circle class="wt-glow" r="15" fill="#fff" fill-opacity=".35"/><circle r="9" fill="#fff"/></g>
+        <g class="wt-orb" fill="#fff"><path class="wt-sp" style="--d:0s" transform="translate(0 -70) scale(.7)" d="M0 -9Q0 0 9 0Q0 0 0 9Q0 0 -9 0Q0 0 0 -9Z"/><path class="wt-sp" style="--d:.7s" transform="translate(62 34) scale(.5)" d="M0 -9Q0 0 9 0Q0 0 0 9Q0 0 -9 0Q0 0 0 -9Z"/><path class="wt-sp" style="--d:1.4s" transform="translate(-60 36) scale(.6)" d="M0 -9Q0 0 9 0Q0 0 0 9Q0 0 -9 0Q0 0 0 -9Z"/></g>
+      </svg>
+        <div class="wt-in"><b id="wtT" role="timer"></b></div></div>
+      <div class="wt-new"><button type="button" class="wt-plus" id="wtGo" aria-label="Log a new one anyway"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><span>log a new one</span></div>
+      <button type="button" class="wt-bell" id="wtRem"></button></div>
     <div class="hint" id="hint" aria-hidden="true"><svg viewBox="-22 -22 44 44"><g class="hv"><path d="M-6 -12 0 -18 6 -12"/><path d="M-6 12 0 18 6 12"/></g><g class="hh"><path d="M-12 -6-18 0-12 6"/><path d="M12 -6 18 0 12 6"/></g><circle class="hd" r="3.4"/></svg></div>
   </main>
 
@@ -2521,14 +2550,13 @@ $('gold').addEventListener('click', e => { const mic = e.target.closest('[data-m
 $('gold').addEventListener('pointerdown', e => e.stopPropagation());
 /* four hours between check-ins: a dial counts down to the next one, with a way to log one anyway */
 const WAITMS = 4*3600e3;
-let waitI = null;
+let waitI = null, wtPrev = '';
 const lastReal = () => store.logs.filter(l => !l.ex).reduce((a, l) => !a || l.t > a.t ? l : a, null);
 function showWait(){
   const L = lastReal(); if(!L || Date.now() - L.t >= WAITMS || store.waitSkip === L.id) return false;
   const el = $('wait'), due = L.t + WAITMS, d = new Date(due), hh = hhmm(d.getHours()*60 + d.getMinutes());
-  $('wtAt').textContent = (dk(due) === TODAY() ? 'around ' : 'tomorrow, ') + hh;
   const set = store.remind && Math.abs(store.remind.ts - due) < 6e4; $('wtRem').classList.toggle('set', !!set);
-  $('wtRem').innerHTML = `<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></svg><span>${set ? 'Reminder set for ' + hh : 'Remind me then'}</span>`;
+  $('wtRem').innerHTML = `<svg class="wt-bic" viewBox="0 0 24 24" aria-hidden="true"><g class="wt-swing"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path class="wt-clap" d="M10 21h4"/></g></svg><span>${set ? 'Reminder set for ' + hh : 'Set a reminder'}</span>`; $('wtT').innerHTML = ''; wtPrev = '';
   el.dataset.id = L.id; el.dataset.due = due; el.dataset.hh = hh; el.hidden = false; app.classList.add('waitOn');
   el.classList.remove('go'); void el.offsetWidth; el.classList.add('go'); clearTimeout(introT); app.classList.remove('introOn');
   clearInterval(waitI); waitTick(); waitI = setInterval(waitTick, 1000); return true;
@@ -2536,10 +2564,14 @@ function showWait(){
 function waitTick(){
   const el = $('wait'), left = +el.dataset.due - Date.now();
   if(left <= 0){ hideWait(); startIntro(); paint(); return; }
-  const s = Math.ceil(left/1000), f = left/WAITMS, a = (f*360 - 90)*Math.PI/180;
-  $('wtT').textContent = `${Math.floor(s/3600)}:${String(Math.floor(s/60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-  $('wtArc').setAttribute('stroke-dasharray', `${(f*1000).toFixed(1)} 1000`);
-  $('wtDot').setAttribute('cx', (96*Math.cos(a)).toFixed(1)); $('wtDot').setAttribute('cy', (96*Math.sin(a)).toFixed(1));
+  const s = Math.ceil(left/1000), g = 1 - left/WAITMS, a = (g*360 - 90)*Math.PI/180;
+  const t = `${Math.floor(s/3600)}:${String(Math.floor(s/60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`, T = $('wtT');
+  /* each digit that changes rolls in from above, like a departures board */
+  if(T.children.length !== t.length) T.innerHTML = [...t].map(c => `<span class="${c === ':' ? 'wt-c' : 'wt-d'}"><em>${c}</em></span>`).join('');
+  [...t].forEach((c, i) => { if(c !== wtPrev[i] && wtPrev){ const sp = T.children[i]; sp.innerHTML = `<em class="roll">${c}</em>`; } });
+  wtPrev = t; T.setAttribute('aria-label', `${Math.floor(s/3600)} hours ${Math.floor(s/60) % 60} minutes until your next check-in`);
+  $('wtArc').setAttribute('stroke-dasharray', `${(g*1000).toFixed(1)} 1000`);
+  $('wtHead').setAttribute('transform', `translate(${(90*Math.cos(a)).toFixed(1)} ${(90*Math.sin(a)).toFixed(1)})`);
 }
 function hideWait(){ clearInterval(waitI); const el = $('wait'); el.hidden = true; el.classList.remove('go'); app.classList.remove('waitOn'); }
 $('wait').addEventListener('pointerdown', e => e.stopPropagation());
@@ -2726,6 +2758,14 @@ const RIC = {
   context:'<path d="M6 54h52"/><path d="M12 54V32L30 18l18 14v22" fill="currentColor" fill-opacity=".16"/><path d="M12 54V32L30 18l18 14v22"/><rect class="ra-glow" x="24" y="38" width="12" height="16" rx="2" fill="currentColor" fill-opacity=".5" stroke="none"/><g class="ra-sway"><path d="M52 54V40"/><circle cx="52" cy="35" r="6.500" fill="currentColor" fill-opacity=".25"/></g>',
 };
 const ricon = k => `<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${RIC[k].replace(/\.(\d)00/g, '.$1')}</svg>`;
+/* the abstract signs for the rim of the wheel */
+const AIC = {time:'<circle cx="32" cy="32" r="22"/><path d="M32 18v14l9 7"/>',
+  people:'<circle cx="24" cy="32" r="14"/><circle cx="40" cy="32" r="14"/>',
+  money:'<ellipse cx="32" cy="20" rx="18" ry="7"/><path d="M14 20v12c0 4 8 7 18 7s18-3 18-7V20M14 32v12c0 4 8 7 18 7s18-3 18-7V32"/>',
+  knowledge:'<path d="M12 50h12V38h12V26h12V14"/><circle cx="48" cy="14" r="4" fill="currentColor"/>',
+  energy:'<path d="M36 8 18 36h14l-4 20 18-28H32z"/>',
+  context:'<path d="M12 50V30L32 14l20 16v20z"/><path d="M12 50h40"/>'};
+const aicon = k => `<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">${AIC[k]}</svg>`;
 const CZNAME = {time:'Time', people:'People', money:'Money', knowledge:'Skill', energy:'Energy', context:'Context'};
 /* what each resource looks like on a good day and on a hard one */
 const CZTAGS = {time:[['abundance of time','flow','no rush','calmness','a free evening','a slow morning','being on time'],['lack of time','rushing','deadlines','waiting','overtime','a long commute','running late']],
@@ -2738,7 +2778,7 @@ const CZTAGS = {time:[['abundance of time','flow','no rush','calmness','a free e
 function drawCz(){
   $('czs').classList.remove('used');
   ui.czI = Math.max(0, CZORD.indexOf(D.cz)); ui.whRot = -ui.czI*60;
-  $('whRing').innerHTML = CZORD.map((k, i) => `<button type="button" class="wh-it" data-wi="${i}" aria-label="${CZNAME[k]}">${ricon(k)}</button>`).join('');
+  $('whRing').innerHTML = CZORD.map((k, i) => `<button type="button" class="wh-it" data-wi="${i}" aria-label="${CZNAME[k]}">${aicon(k)}</button>`).join('');
   $('whIc').innerHTML = CZORD.map(k => `<span class="wh-icn">${ricon(k)}</span>`).join('');
   whLayout(true); whLabel();
 }
