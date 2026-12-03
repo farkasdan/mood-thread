@@ -2409,7 +2409,7 @@ function sumHTML(R){
   if(R.en != null) parts.push('and your energy is ' + ic(battSvg(R.en)) + ' <b>' + EN[R.en] + '</b>.');
   const q = ['crown','skull'].filter(m => canMark(R, m));
   return `<span class="sumS">${parts.map((t, i) => `<span class="ss" style="--d:${(.55 + i*.32).toFixed(2)}s">${t}</span>`).join(' ')}</span>`
-    + `<span class="mkq" style="--d:${(.75 + parts.length*.32).toFixed(2)}s"><span class="mkq-k">Was it a highlight or low point?</span><span class="mkq-b">${q.map(m => `<button type="button" class="mkqb ${m}" data-mkq="${m}" aria-pressed="${R.mark === m}" aria-label="${m === 'crown' ? 'A highlight' : 'A low point'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${MK[m]}"/></svg></button>`).join('')}</span></span>`;
+    + `<span class="mkq" style="--d:${(.75 + parts.length*.32).toFixed(2)}s"><span class="mkq-k">Was it ${q.length > 1 ? 'a highlight or low point' : q[0] === 'crown' ? 'a highlight' : 'a low point'}?</span><span class="mkq-b">${q.map(m => `<button type="button" class="mkqb ${m}" data-mkq="${m}" aria-pressed="${R.mark === m}" aria-label="${m === 'crown' ? 'A highlight' : 'A low point'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${MK[m]}"/></svg></button>`).join('')}</span></span>`;
 }
 function paintDraft(){
   const R = noticedRec(); if(ui.noticed && !R) ui.noticed = null;
