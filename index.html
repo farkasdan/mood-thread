@@ -944,7 +944,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 .czs .mxskip{border:0;background:none;color:#fff;font:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;padding:4px 10px;align-self:center;cursor:pointer}
 /* spot the feeling: faces instead of words */
 .mx{top:46%!important}
-.app.fine .actions,.app.czstep .actions{display:none}
+@media (max-height:700px){.app.czstep .wh-hint{display:none!important}.app.czstep #czSkip{position:absolute;top:-4px;right:0;margin:0}}
+/* the footer stays empty on these steps, but keeps room for Next */
+.app.fine .actions,.app.czstep .actions{display:block!important;visibility:hidden;flex:none;height:calc(64px + env(safe-area-inset-bottom, 0px));min-height:0;padding:0;overflow:hidden}
 .mxg{flex:none;grid-template-columns:repeat(var(--n),var(--fs,60px))!important;grid-template-rows:repeat(5,var(--fs,60px))!important;gap:4px 10px!important;justify-content:center}
 .mx button{border:0!important;background:none!important;padding:1px!important;border-radius:16px!important;display:grid;place-items:center;min-height:0;color:#fff}
 .mx button svg{width:var(--fs,60px);height:var(--fs,60px);overflow:visible}
@@ -1367,16 +1369,16 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 .app.noticed .word,.app.noticed .detail{display:none!important}
 @media (max-height:700px){.am{font-size:16.5px!important;line-height:1.65!important}.mkq{margin-top:24px;gap:9px}.mkqb{width:50px;height:50px}.sumS{margin-top:4px}}
 /* ---- the diamond: what happened? ---- */
-.gold{position:fixed;inset:0;z-index:80;display:grid;justify-items:center;align-items:start;padding:clamp(40px,12vh,110px) 20px 20px;background:rgba(8,6,30,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.gold.go{animation:ndIn .3s ease backwards}.gold.bye{opacity:0;transition:opacity .25s}
+.treasure{position:fixed;inset:0;z-index:80;display:grid;justify-items:center;align-items:start;padding:clamp(40px,12vh,110px) 20px 20px;background:rgba(8,6,30,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.treasure.go{animation:ndIn .3s ease backwards}.treasure.bye{opacity:0;transition:opacity .25s}
 .gdc{position:relative;display:grid;justify-items:center;gap:8px;width:100%;max-width:350px;padding:20px 22px 16px;border-radius:30px;color:#fff;text-align:center;
   background:radial-gradient(90% 50% at 50% 0%,rgba(150,230,255,.35),transparent 70%),linear-gradient(165deg,#1B2A78,#3C1F8E 60%,#5A1C8A);box-shadow:0 24px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.25)}
-.gold.go .gdc{animation:gdIn .5s cubic-bezier(.3,1.4,.5,1) backwards}
+.treasure.go .gdc{animation:gdIn .5s cubic-bezier(.3,1.4,.5,1) backwards}
 @keyframes gdIn{from{transform:translateY(24px) scale(.92);opacity:0}}
 .gd-ill{width:112px;height:112px;margin-top:-6px}
 .gd-ill svg{width:100%;height:100%;overflow:visible}
 .gd-gem{transform-box:fill-box;transform-origin:center;animation:gdFloat 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(80,200,255,.45))}
-.gold.go .gd-gem{animation:gdPop .7s cubic-bezier(.3,1.7,.5,1) backwards,gdFloat 3.2s ease-in-out .7s infinite}
+.treasure.go .gd-gem{animation:gdPop .7s cubic-bezier(.3,1.7,.5,1) backwards,gdFloat 3.2s ease-in-out .7s infinite}
 @keyframes gdPop{from{transform:scale(.2) rotate(-25deg);opacity:0}}
 @keyframes gdFloat{50%{transform:translateY(-5px) rotate(2deg)}}
 .gd-shine{animation:gdShine 2.6s ease-in-out infinite}
@@ -1509,6 +1511,28 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 @keyframes obSteer{0%,100%{transform:rotate(0)}30%{transform:rotate(-28deg)}60%{transform:rotate(18deg)}}
 @media (max-height:700px){.ob-s{gap:22px!important}.ob-s h2{font-size:clamp(19px,5.6vw,22px)!important}}
 @media (prefers-reduced-motion:reduce){.ob-wave,.ob-orb,.ob-fup,.ob-fdn{animation:none!important}.ob-wave{opacity:.3}}
+
+/* ---- treasure in the details: a layover that fills the app's column, sliding up over everything ---- */
+.treasure{position:fixed!important;inset:0!important;z-index:80!important;display:grid!important;justify-items:center!important;align-items:stretch!important;padding:0!important;background:rgba(6,4,24,.45)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.gdc{box-sizing:border-box;width:min(430px,100%)!important;max-width:none!important;height:100%;border-radius:0!important;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px!important;
+  padding:max(64px, calc(env(safe-area-inset-top, 0px) + 40px)) 26px calc(24px + env(safe-area-inset-bottom, 0px))!important;box-shadow:none!important;overflow-y:auto}
+.treasure.go .gdc{animation:gdUp .45s cubic-bezier(.2,.9,.3,1) backwards!important}
+@keyframes gdUp{from{transform:translateY(100%)}}
+.treasure[hidden]{display:none!important}
+.treasure.bye{opacity:1!important}.treasure.bye .gdc{transform:translateY(100%);transition:transform .3s cubic-bezier(.5,0,.8,.4)}
+.gd-ill{width:clamp(110px,20vh,150px)!important;height:clamp(110px,20vh,150px)!important;margin:0!important}
+.gdc h3{font-family:var(--font-mood);font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 0;font-size:clamp(24px,7vw,30px)!important;line-height:1.15;margin:4px 0 10px!important}
+.gd-in textarea{min-height:140px!important}
+.gd-go{margin-top:auto!important}
+
+/* ---- Next: appears once something is chosen on a step ---- */
+.nextb{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom, 0px));z-index:12;display:inline-flex;align-items:center;gap:6px;padding:14px 26px 14px 32px;border:0;border-radius:999px;background:#fff;color:var(--g1);font:inherit;font-weight:700;font-size:16px;letter-spacing:.04em;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.18);
+  opacity:0;pointer-events:none;transform:translate(-50%,14px) scale(.96);transition:opacity .25s ease,transform .3s cubic-bezier(.3,1.4,.5,1)}
+.nextb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.app.canNext .nextb{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.app.noticed .nextb,.app.introOn .nextb,.app.cheerOn .nextb,.app.waitOn .nextb{opacity:0!important;pointer-events:none!important}
+.nextb:active{transform:translate(-50%,2px) scale(.97)}
+#mx [data-h].sel{outline:2.5px solid #fff;outline-offset:2px;border-radius:50%;background:rgba(255,255,255,.22)}
 @font-face {
   font-family: 'Figtree';
   font-style: normal;
@@ -1824,7 +1848,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
     <div class="intro" id="intro" aria-live="polite"><div class="intro-ic" id="introIc"></div><p id="introT"></p></div>
     <div class="mx" id="mx"></div>
     <div class="cheer" id="cheer" aria-live="polite"></div>
-    <div class="czs" id="czs"><p class="czs-k">what caused it?</p><div class="wh-tags" id="whLab" aria-live="polite"></div><div class="wheel" id="wheel"><i class="wh-mark" aria-hidden="true"></i><div id="whRing"></div><button type="button" class="wh-hub" id="whHub" aria-label="Choose"><span class="wh-ic" id="whIc"></span><b id="whName"></b></button></div><p class="wh-hint">turn the wheel and let go</p><button type="button" class="mxskip" id="czSkip">skip</button></div>
+    <div class="czs" id="czs"><p class="czs-k">what caused it?</p><div class="wh-tags" id="whLab" aria-live="polite"></div><div class="wheel" id="wheel"><i class="wh-mark" aria-hidden="true"></i><div id="whRing"></div><button type="button" class="wh-hub" id="whHub" aria-label="Choose"><span class="wh-ic" id="whIc"></span><b id="whName"></b></button></div><p class="wh-hint">turn the wheel to choose</p><button type="button" class="mxskip" id="czSkip">skip</button></div>
     <button type="button" class="backb" id="backBtn">‹ change mood</button>
     <button type="button" class="backb presb" id="presBtn"></button>
     <div class="pscale" id="pScale"><div class="hpill"><span class="hi" id="piL"></span><span class="hi" id="piC"></span><div class="ptrack"><b id="pKnob"></b></div><span class="hi" id="piR"></span></div><div class="pends"><button type="button" data-pt="-1">past</button><button type="button" data-pt="0">present</button><button type="button" data-pt="1">future</button></div></div>
@@ -1856,6 +1880,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
       </div>
     </div>
   </footer>
+  <button type="button" class="nextb" id="nextBtn" aria-label="Next step">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button type="button" class="notif" id="notif" aria-live="polite"></button>
   <div class="splash" id="splash"><div class="lg">
     <svg class="lgm" viewBox="-100 -100 200 200" role="img" aria-label="Howdy"><g class="lgb"><path d="M81.8 0.0L81.6 8.6L79.5 16.9L75.6 24.5L70.3 31.3L64.2 37.1L58.0 42.1L51.9 46.7L46.3 51.4L40.9 56.3L35.5 61.5L29.8 66.8L23.3 71.8L16.1 75.8L8.2 78.5L-0.0 79.6L-8.3 79.1L-16.4 77.2L-24.1 74.3L-31.5 70.8L-38.6 66.8L-45.3 62.4L-51.8 57.5L-57.8 52.0L-62.9 45.7L-67.0 38.7L-69.7 31.0L-71.1 23.1L-71.4 15.2L-70.9 7.5L-70.2 -0.0L-69.6 -7.3L-69.2 -14.7L-69.0 -22.4L-68.6 -30.5L-67.4 -38.9L-65.0 -47.2L-61.0 -55.0L-55.4 -61.6L-48.4 -66.7L-40.5 -70.1L-32.1 -72.0L-23.7 -72.8L-15.5 -72.9L-7.6 -72.7L0.0 -72.4L7.6 -72.1L15.2 -71.5L22.8 -70.3L30.3 -68.1L37.4 -64.9L44.0 -60.6L49.9 -55.4L55.2 -49.7L60.0 -43.6L64.6 -37.3L69.1 -30.8L73.4 -23.9L77.3 -16.4L80.2 -8.4L81.8 0.0Z" fill="#fff" fill-opacity=".2"/><path d="M65.8 0.0L65.4 6.9L64.1 13.6L62.0 20.1L59.4 26.4L56.4 32.6L53.0 38.5L49.1 44.3L44.6 49.5L39.2 54.0L33.2 57.5L26.6 59.7L19.7 60.6L12.9 60.6L6.3 59.8L-0.0 58.8L-6.1 58.0L-12.2 57.5L-18.6 57.2L-25.3 56.8L-32.2 55.8L-39.2 53.9L-45.7 50.8L-51.4 46.3L-55.9 40.6L-59.1 34.1L-61.1 27.2L-62.0 20.2L-62.4 13.3L-62.4 6.6L-62.2 -0.0L-61.9 -6.5L-61.1 -13.0L-59.7 -19.4L-57.5 -25.6L-54.4 -31.4L-50.5 -36.7L-46.0 -41.4L-41.1 -45.6L-36.0 -49.5L-30.8 -53.4L-25.5 -57.3L-19.8 -61.1L-13.7 -64.6L-7.1 -67.5L0.0 -69.2L7.3 -69.3L14.4 -67.7L21.0 -64.6L26.8 -60.2L31.8 -55.0L36.0 -49.6L39.9 -44.3L43.7 -39.3L47.6 -34.6L51.7 -29.9L55.9 -24.9L59.7 -19.4L62.8 -13.3L64.9 -6.8L65.8 0.0Z" fill="#fff" fill-opacity=".2" transform="translate(3 2)"/>
@@ -1884,13 +1909,13 @@ input,textarea{-webkit-user-select:text;user-select:text}
   <div class="spotted" id="spotted" hidden aria-live="assertive"><div class="sp-rays" aria-hidden="true"></div><div class="spc"><p class="sp-k">well done</p><div class="sp-pin" id="spPin" aria-hidden="true"></div><h3 id="spName"></h3><p class="sp-p" id="spP"></p></div></div>
 </div>
 <div class="sheet" id="sheet" hidden></div>
-<div class="gold" id="gold" hidden role="dialog" aria-modal="true" aria-labelledby="gdH"><form class="gdc" id="gdForm" autocomplete="off">
+<div class="treasure" id="gold" hidden role="dialog" aria-modal="true" aria-labelledby="gdH"><form class="gdc" id="gdForm" autocomplete="off">
     <div class="gd-ill"><svg viewBox="-60 -60 120 120" aria-hidden="true"><g class="gd-gem" stroke="#fff" stroke-width="2.2" stroke-linejoin="round">
 <path d="M-44 -12 0 42-10 -12z" fill="#8EDFFF"/><path d="M-10 -12 0 42 10 -12z" fill="#DDF7FF"/><path d="M10 -12 0 42 44 -12z" fill="#5BC2F2"/>
 <path d="M-22 -32-10 -12H-44z" fill="#C4EEFF"/><path d="M22 -32 10 -12H44z" fill="#9BE2FF"/><path d="M-22 -32H22L10 -12H-10z" fill="#F4FDFF"/><path d="M-22 -32 0 -12-10 -12z M22 -32 0 -12 10 -12z" fill="#fff" fill-opacity=".55" stroke-width="1.4"/>
 <path class="gd-shine" d="M-30 -24-20 -16" stroke-width="3" stroke-linecap="round" fill="none"/></g>
 <g fill="#fff"><path class="gd-sp" style="--d:0s" transform="translate(-46 -40) scale(.9)" d="M0 -9Q0 0 9 0Q0 0 0 9Q0 0 -9 0Q0 0 0 -9Z"/><path class="gd-sp" style="--d:.5s" transform="translate(44 -44) scale(1.2)" d="M0 -9Q0 0 9 0Q0 0 0 9Q0 0 -9 0Q0 0 0 -9Z"/><path class="gd-sp" style="--d:1s" transform="translate(40 22) scale(.7)" d="M0 -9Q0 0 9 0Q0 0 0 9Q0 0 -9 0Q0 0 0 -9Z"/><path class="gd-sp" style="--d:1.4s" transform="translate(-40 26) scale(.6)" d="M0 -9Q0 0 9 0Q0 0 0 9Q0 0 -9 0Q0 0 0 -9Z"/></g></svg></div>
-    <h3 id="gdH">The gold is in the details.</h3><p class="gd-p" id="gdP">Add what happened?</p>
+    <h3 id="gdH">Treasure in the details.</h3>
     <div class="gd-in"><textarea id="gdTa" rows="3" maxlength="400" placeholder="what happened…" aria-label="What happened"></textarea><button type="button" class="gd-mic" data-mic aria-label="Dictate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button></div>
     <button type="submit" class="nd-go gd-go" id="gdGo">Save</button><button type="button" class="gd-skip" id="gdSkip">Not now</button></form></div>
 
@@ -2172,7 +2197,7 @@ const MK = {crown:'M2.6 8.2 7.2 11.8 12 4.6l4.8 7.2 4.6-3.6-1.7 9.3H4.3zM4.6 19h
 /* one crown and one skull per day: marking a feeling moves the sign there */
 const canMark = (l, m) => m === 'crown' ? l.v >= 3 : l.v <= 3;
 function setMark(l, m){ const k = dk(l.t); if(l.mark === m) delete l.mark; else if(!canMark(l, m)) return; else { store.logs.forEach(x => { if(x !== l && x.mark === m && dk(x.t) === k) delete x.mark; }); l.mark = m; } save(); }
-const mkIcon = (l, x, y, sz) => `<g class="mk" data-mk="${l.id}" tabindex="0" role="button" aria-label="${MKN[l.mark]}, ${hhmm(minsOf(l.t))}. Write what caused it" transform="translate(${(x - sz/2).toFixed(1)} ${(y - sz/2).toFixed(1)}) scale(${(sz/24).toFixed(3)})"><rect x="-9" y="-9" width="42" height="42" fill="transparent"/><path fill-rule="evenodd" d="${MK[l.mark]}" fill="${l.mark === 'crown' ? '#FFD23C' : 'currentColor'}"/></g>`;
+const mkIcon = (l, x, y, sz) => `<g class="mk" data-mk="${l.id}" aria-label="${MKN[l.mark]}, ${hhmm(minsOf(l.t))}" transform="translate(${(x - sz/2).toFixed(1)} ${(y - sz/2).toFixed(1)}) scale(${(sz/24).toFixed(3)})"><rect x="-9" y="-9" width="42" height="42" fill="transparent"/><path fill-rule="evenodd" d="${MK[l.mark]}" fill="${l.mark === 'crown' ? '#FFD23C' : 'currentColor'}"/></g>`;
 const labelOf = l => l.word || l.core || LV[l.v].name;
 /* example week: fills any empty day in the last 7 so the curve has something to show (once) */
 const WK_WORK = [
@@ -2403,7 +2428,7 @@ function paint(){
       $('steps').querySelectorAll('div').forEach((el, i) => { el.classList.toggle('done', st >= 0 && i < st); el.classList.toggle('cur', i === st); }); }
     $('eKnob').style.top = ((4 - Math.max(0, Math.min(4, D.e)))/4*100).toFixed(2) + '%';
     /* a tick for every new choice while the finger moves */
-    const k = st === 0 ? 'p' + Math.round(P.p) : st === 1 ? 'm' + lvOf(D.v) : st === 4 ? 'e' + Math.round(D.e) : '';
+    const k = st === 1 ? 'p' + Math.round(P.p) : st === 0 ? 'm' + lvOf(D.v) : st === 4 ? 'e' + Math.round(D.e) : '';
     if(k && k !== ui.tickK){ if(ui.tickK && ui.tickK[0] === k[0] && ui.drag) buzz('tick'); ui.tickK = k; } }
   $('hint').style.opacity = ui.hint && !(ui.fine || ui.en || ui.pres ? ui.fineT : D.touched) ? .8 : 0;
   $('actions').classList.toggle('show', !!ui.noticed && !ui.drag);
@@ -2507,7 +2532,7 @@ function noteFx(){
 const CHEERS = ['You showed up for yourself. Legend.', 'Feeling named, power claimed!', 'That’s emotional fitness, right there.', 'Look at you, knowing yourself!', 'Another rep for your inner muscle.', 'Autopilot: 0. You: 1.', 'Noticing is a superpower. You have it.'];
 function ending(){
   const R = noticedRec(); if(!R) return;
-  ui.noticed = null; ui.adjust = null; D.touched = false; D.h = 0; D.w = 0; D.c = false; D.when = ''; D.cz = ''; D.czs = 0; P.p = 0; setFine(false); setCz(false); setEn(false); setPres(true); paintDraft(); paint();
+  ui.noticed = null; ui.adjust = null; D.touched = false; D.h = 0; D.w = 0; D.c = false; D.when = ''; D.cz = ''; D.czs = 0; P.p = 0; setFine(false); setCz(false); setEn(false); setPres(false, true); setNext(false); paintDraft(); paint();
   const st = checkState(), el = $('noted'), done4 = st.done >= 4;
   endRec = R; endPop = st.done <= 4 ? st.done - 1 : -1; buzz('success');
   $('ndHero').innerHTML = `<svg viewBox="-60 -60 120 120"><g class="ia-tw"><path d="M-48 -40Q-48 -32 -40 -32Q-48 -32 -48 -24Q-48 -32 -56 -32Q-48 -32 -48 -40Z" fill="#FFE066"/><path d="M48 -48Q48 -42 54 -42Q48 -42 48 -36Q48 -42 42 -42Q48 -42 48 -48Z" fill="#fff"/></g>${miniFace('Ecstatic', 6, 2).replace('<svg ', '<svg x="-46" y="-46" width="92" height="92" ')}</svg>`;
@@ -2556,7 +2581,7 @@ let GD = null;
 function openGold(l, after){
   if(!l || !l.id) l = noticedRec(); if(!l) return; const el = $('gold'), fromLog = !!after;
   GD = {log:l, after:after || ending};
-  $('gdTa').value = l.note || ''; $('gdP').textContent = fromLog && l.note ? 'Edit what happened?' : 'Add what happened?';
+  $('gdTa').value = l.note || '';
   $('gdSkip').textContent = fromLog ? 'Cancel' : 'Not now'; gdBtn(); buzz('light');
   el.hidden = false; el.classList.remove('go', 'bye'); void el.offsetWidth; el.classList.add('go');
 }
@@ -2629,8 +2654,8 @@ let drag = null, anim = null, wheelT = null, goal = null, hGoal = null, wGoal = 
 const facePop = () => { if(!reduced()) document.querySelector('.facewrap').animate([{transform:'translateY(-50%) scale(1)'}, {transform:'translateY(-50%) scale(1.09)'}, {transform:'translateY(-50%) scale(1)'}], {duration:360, easing:'ease-out'}); };
 /* step two: the fine-tuning pad. Sideways is the core feeling, up and down its exact word. */
 function setFine(on, quiet){
-  on = !!on; if(!!ui.fine === on) return; ui.fine = on; ui.fineT = false; app.classList.toggle('fine', on);
-  if(on){ drawMx(); ui.mxSel = {c:D.c, h:D.h, w:D.w}; facePop(); }
+  on = !!on; if(!!ui.fine === on) return; ui.fine = on; ui.fineT = false; app.classList.toggle('fine', on); setNext(false);
+  if(on){ drawMx(); ui.mxSel = {c:D.c, h:D.h, w:D.w}; drawMxSel(); if(D.c) setNext(true); facePop(); }
   paint(); if(on && !quiet) startIntro();
 }
 /* step three: the feelings that belong to this mood, one column per core feeling */
@@ -2649,7 +2674,9 @@ function mxPreview(b){
   const k = b.dataset.h + '/' + b.dataset.w; if(k === mxKey) return; mxKey = k;
   D.c = true; D.h = +b.dataset.h; D.w = +b.dataset.w; ui.fineT = true; buzz('tick'); paint();
 }
-function mxPick(){ if(!D.c) return; ui.mxSel = {c:D.c, h:D.h, w:D.w};
+function mxSel(){ if(!D.c) return; ui.mxSel = {c:D.c, h:D.h, w:D.w}; buzz('medium'); setNext(true); drawMxSel(); }
+function drawMxSel(){ const m = ui.mxSel || {}; $('mx').querySelectorAll('[data-h]').forEach(b => b.classList.toggle('sel', !!m.c && +b.dataset.h === m.h && +b.dataset.w === m.w)); }
+function mxGo(){ const m = ui.mxSel; if(!m || !m.c) return; D.c = true; D.h = m.h; D.w = m.w;
   const lv = lvOf(D.v), name = wordAt(lv, D.h, D.w) || coreAt(lv, D.h);
   if(!spotted().has(name)){ buzz('success'); setTimeout(() => showSpotted(name, lv), reduced() ? 0 : 300); } else { buzz('medium'); setTimeout(() => cheer(pick(CH.spot), toEn), reduced() ? 0 : 300); } }
 /* dictation: the browser's speech recognition where there is one; otherwise the keyboard's own microphone does it */
@@ -2692,14 +2719,14 @@ function drawPins(){
   mx.addEventListener('pointermove', e => { if(!mxDrag) return; const b = at(e); if(b) mxPreview(b); });
   mx.addEventListener('pointerup', e => { e.stopPropagation(); if(!mxDrag) return; mxDrag = false; const b = at(e);
     /* lifting the thumb on a feeling picks it; lifting it anywhere else puts back what was there */
-    if(b){ mxPreview(b); mxPick(); } else { const m = ui.mxSel || {c:false, h:0, w:0}; D.c = m.c; D.h = m.h; D.w = m.w; mxKey = ''; paint(); } });
+    if(b){ mxPreview(b); mxSel(); } else { const m = ui.mxSel || {c:false, h:0, w:0}; D.c = m.c; D.h = m.h; D.w = m.w; mxKey = ''; paint(); } });
   mx.addEventListener('pointercancel', () => { mxDrag = false; });
   mx.addEventListener('click', e => { if(e.target.closest('[data-skip]')){ D.c = false; buzz('medium'); toEn(); return; }
-    if(e.detail !== 0) return; const b = e.target.closest('[data-h]'); if(b){ mxPreview(b); mxPick(); } });   /* keyboard */
+    if(e.detail !== 0) return; const b = e.target.closest('[data-h]'); if(b){ mxPreview(b); mxSel(); } });   /* keyboard */
 }
 /* step three: energy. The blob steps aside for a battery, and up/down fills it. */
 function setEn(on, quiet){
-  on = !!on; if(!!ui.en === on) return; ui.en = on; ui.fineT = false; app.classList.toggle('energy', on);
+  on = !!on; if(!!ui.en === on) return; ui.en = on; ui.fineT = false; app.classList.toggle('energy', on); setNext(false);
   if(on){ facePop(); drawBatt(performance.now()); }
   paint(); if(on && !quiet) startIntro();
 }
@@ -2713,7 +2740,7 @@ function buzz(kind){
   try{ if(window.webkit && webkit.messageHandlers && webkit.messageHandlers.native) webkit.messageHandlers.native.postMessage({type:'haptic', kind});
     else if(navigator.vibrate) navigator.vibrate(kind === 'tick' ? 8 : kind === 'success' ? [14, 60, 22] : 16); }catch(_){}
 }
-const curStep = () => ui.noticed ? -1 : ui.pres ? 0 : ui.en ? 4 : ui.fine ? 3 : ui.cz ? 2 : 1;
+const curStep = () => ui.noticed ? -1 : ui.en ? 4 : ui.fine ? 3 : ui.cz ? 2 : ui.pres ? 1 : 0;   /* mood first, then where the mind is */
 /* each step opens with its question for a second, then the question gives way to the selector */
 const IL = (d, w) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w || 5}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const IFACE = (n, lv, sd, w) => miniFace(n, lv, sd).replace('<svg ', `<svg x="${-w/2}" y="${-w/2}" width="${w}" height="${w}" `);
@@ -2725,14 +2752,14 @@ const FING = '<g class="ib-fing"><circle r="10" fill="#fff" fill-opacity=".22"/>
 const VPILL = (x, cls) => `<path d="M${x} -36V36" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/><g class="${cls}"><circle cx="${x}" r="5.5" fill="#fff"/><g transform="translate(${x} 0)">${FING}</g></g>`;
 const ISVG = inner => `<svg viewBox="-60 -60 120 120">${IDEF}<circle r="58" fill="url(#iaHalo)"/>${inner}</svg>`;
 const INTRO = [
-  /* where is your mind: three points on a line, a dot gliding between them */
-  ['Where is your mind now?', () => ISVG(`<g transform="translate(0 -14)"><circle class="ib-ring" r="16" fill="none" stroke="#fff" stroke-width="2.4"/><circle class="ib-ring2" r="25" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="2 4"/><circle r="4" fill="#fff"/></g>
-    <path d="M-34 30H34" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>${[[-34, 'ib-p0'], [0, 'ib-p1'], [34, 'ib-p2']].map(([x, c]) => `<circle class="${c}" cx="${x}" cy="30" r="2.6" fill="#fff"/>`).join('')}
-    <g class="ib-hx"><circle cy="30" r="5.5" fill="#fff"/><g transform="translate(0 30)">${FING}</g></g>`)],
   /* how do you feel: a single line bends from a frown into a smile as the dot climbs */
   ['How do you feel?', () => ISVG(`<g transform="translate(-14 0)"><circle r="28" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.2"/>
     <path fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" d="M-12 12Q0 2 12 12"><animate attributeName="d" dur="2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.12;.5;.85;1" keySplines=".5 0 .3 1;.5 0 .3 1;.5 0 .3 1;.5 0 .3 1" values="M-12 12Q0 2 12 12;M-12 12Q0 2 12 12;M-12 8Q0 8 12 8;M-12 5Q0 17 12 5;M-12 5Q0 17 12 5"/></path></g>
     ${VPILL(36, 'ib-vy')}`)],
+  /* where is your mind: three points on a line, a dot gliding between them */
+  ['Where is your mind now?', () => ISVG(`<g transform="translate(0 -14)"><circle class="ib-ring" r="16" fill="none" stroke="#fff" stroke-width="2.4"/><circle class="ib-ring2" r="25" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="2 4"/><circle r="4" fill="#fff"/></g>
+    <path d="M-34 30H34" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>${[[-34, 'ib-p0'], [0, 'ib-p1'], [34, 'ib-p2']].map(([x, c]) => `<circle class="${c}" cx="${x}" cy="30" r="2.6" fill="#fff"/>`).join('')}
+    <g class="ib-hx"><circle cy="30" r="5.5" fill="#fff"/><g transform="translate(0 30)">${FING}</g></g>`)],
   /* what caused it: a ring of six points turns under a marker */
   ['What caused it?', () => ISVG(`<circle r="40" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/><path d="M-4.5 -52h9l-4.5 6z" fill="#fff"/>
     <g class="ib-wh">${CZORD.map((k, i) => { const g = (i*60 - 90)*Math.PI/180; return `<circle cx="${(40*Math.cos(g)).toFixed(1)}" cy="${(40*Math.sin(g)).toFixed(1)}" r="${i ? 3.4 : 5}" fill="#fff" fill-opacity="${i ? .7 : 1}"/>`; }).join('')}<g transform="translate(${(40*Math.cos(-.5)).toFixed(1)} ${(40*Math.sin(-.5)).toFixed(1)})">${FING}</g></g>
@@ -2830,27 +2857,28 @@ function whAnim(to, then){
   const st = now => { const q = Math.min(1, (now - t0)/280), k = 1 - Math.pow(1 - q, 3); ui.whRot = from + (to - from)*k; whLayout(); if(q < 1) whA = requestAnimationFrame(st); else if(then) then(); };
   whA = requestAnimationFrame(st);
 }
-function whStep(d){ $('czs').classList.add('used'); whAnim(Math.round(ui.whRot/60)*60 - d*60); }
-function whPick(){ cancelAnimationFrame(whA); ui.whRot = Math.round(ui.whRot/60)*60; whLayout(true); D.cz = CZORD[ui.czI]; D.czs = lvOf(D.v) >= 3 ? 1 : -1; buzz('medium'); $('whHub').classList.add('press'); setTimeout(() => { $('whHub').classList.remove('press'); cheer(pick(CH.cz), () => { setCz(false, true); toFine(); }); }, reduced() ? 0 : 260); }
+function whStep(d){ $('czs').classList.add('used'); whAnim(Math.round(ui.whRot/60)*60 - d*60, whSel); }
+function whSel(){ cancelAnimationFrame(whA); ui.whRot = Math.round(ui.whRot/60)*60; whLayout(true); D.cz = CZORD[ui.czI]; D.czs = lvOf(D.v) >= 3 ? 1 : -1; buzz('medium'); const h = $('whHub'); h.classList.remove('press'); void h.offsetWidth; h.classList.add('press'); setTimeout(() => h.classList.remove('press'), 260); setNext(true); }
+function whGo(){ cancelAnimationFrame(whA); ui.whRot = Math.round(ui.whRot/60)*60; whLayout(true); D.cz = CZORD[ui.czI]; D.czs = lvOf(D.v) >= 3 ? 1 : -1; cheer(pick(CH.cz), () => { setCz(false, true); toFine(); }); }
 { const wh = $('wheel'), ang = e => { const r = wh.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height/2, e.clientX - r.left - r.width/2)*180/Math.PI; };
   let wd = null;
   wh.addEventListener('pointerdown', e => { e.stopPropagation(); endIntro(); $('czs').classList.add('used'); if(e.target.closest('#whHub')) return; cancelAnimationFrame(whA); wd = {a:ang(e), moved:0, it:e.target.closest('.wh-it')}; try{ wh.setPointerCapture(e.pointerId); }catch(_){} });
   wh.addEventListener('pointermove', e => { if(!wd) return; const a = ang(e); let d = a - wd.a; if(d > 180) d -= 360; if(d < -180) d += 360; wd.a = a; wd.moved += Math.abs(d); ui.whRot += d; whLayout(); });
   const up = () => { if(!wd) return; const w = wd; wd = null;
     /* lifting the finger chooses: the wheel settles, then the choice is made */
-    if(w.moved < 6 && w.it){ const i = +w.it.dataset.wi; whAnim(ui.whRot - angDist(i*60 + ui.whRot), () => setTimeout(whPick, 220)); }
-    else if(w.moved >= 6) whAnim(Math.round(ui.whRot/60)*60, () => setTimeout(whPick, 260)); };
+    if(w.moved < 6 && w.it){ const i = +w.it.dataset.wi; whAnim(ui.whRot - angDist(i*60 + ui.whRot), whSel); }
+    else if(w.moved >= 6) whAnim(Math.round(ui.whRot/60)*60, whSel); };
   wh.addEventListener('pointerup', up); wh.addEventListener('pointercancel', up);
-  $('whHub').addEventListener('click', () => { endIntro(); whPick(); });
+  $('whHub').addEventListener('click', () => { endIntro(); whSel(); });
 }
-function setCz(on, quiet){ on = !!on; if(!!ui.cz === on) return; ui.cz = on; app.classList.toggle('czstep', on); if(on) drawCz(); paint(); if(on && !quiet) startIntro(); }
-const toCz = () => { if(ui.noticed || drag || cheering() || ui.cz) return; const A = ui.adjust ? logById(ui.adjust) : null; if(A && A.cause && !D.cz){ D.cz = A.cause; D.czs = A.cs || 0; } cheer(CH.mood[lvOf(D.v)], () => setCz(true)); };
+function setCz(on, quiet){ on = !!on; if(!!ui.cz === on) return; ui.cz = on; setNext(false); app.classList.toggle('czstep', on); if(on) drawCz(); paint(); if(on && !quiet) startIntro(); }
+const toCz = () => toPres();
 $('czSkip').addEventListener('click', () => { D.cz = ''; D.czs = 0; buzz('light'); setCz(false, true); toFine(); });
 $('czs').addEventListener('pointerdown', e => { e.stopPropagation(); endIntro(); });
 /* after each choice, one warm line before the next question */
 const CH = {
   pres:{past:'Noticing where your mind went is already a step back into now.', now:'Lovely. Here is where life actually happens.', future:'Good catch. The future can wait a minute.'},
-  mood:['Thank you for being honest. That takes courage.', 'Thank you for being honest. That takes courage.', 'Noticed. Low moments pass too.', 'Okay is a perfectly good place to be.', 'Nice. Let’s see what’s behind it.', 'Love that. Let’s find out why.', 'Wonderful! Let’s remember what did this.'],
+  mood:['Thank you for being honest. That takes courage.', 'Thank you for being honest. That takes courage.', 'Noticed. Low moments pass too.', 'Okay is a perfectly good place to be.', 'Nice. Glad to hear it.', 'Love that.', 'Wonderful! Let’s hold on to this.'],
   cz:['Knowing the why is half the work.', 'Good detective work.', 'Now you know where it came from.'],
   spot:['Naming it tames it.', 'That’s precise. Nice.', 'Exactly the right word.']};
 let cheerT = null;
@@ -2863,7 +2891,17 @@ function cheer(text, then){
 const pick = arr => arr[(store.logs.length + Math.floor(Date.now()/60000)) % arr.length];
 /* step one on and off */
 let presT = null;
-function setPres(on, quiet){ on = !!on; clearTimeout(presT); if(!!ui.pres === on) return; ui.pres = on; ui.fineT = false; app.classList.toggle('pres', on); temp.setAttribute('aria-orientation', on ? 'horizontal' : 'vertical'); if(on) drawPres(performance.now()); else facePop(); paint(); if(!quiet) startIntro(); }
+/* a choice made on any step shows Next; only Next moves on */
+function setNext(on){ ui.next = !!on; app.classList.toggle('canNext', !!on); }
+function goNext(){
+  if(!ui.next || cheering() || drag || ui.noticed) return; setNext(false); buzz('medium'); endIntro();
+  if(ui.pres) toMood();
+  else if(ui.cz) whGo();
+  else if(ui.fine) mxGo();
+  else if(ui.en) settleE(D.e, commit);
+  else settle(D.v, toPres);
+}
+function setPres(on, quiet){ on = !!on; clearTimeout(presT); if(!!ui.pres === on) return; setNext(false); ui.pres = on; ui.fineT = false; app.classList.toggle('pres', on); temp.setAttribute('aria-orientation', on ? 'horizontal' : 'vertical'); if(on) drawPres(performance.now()); else facePop(); paint(); if(!quiet) startIntro(); }
 function settleP(to, then){
   cancelAnimationFrame(anim); to = Math.max(-1, Math.min(1, Math.round(to))); pGoal = to;
   const done = () => { pGoal = null; P.p = to; paint(); if(then) then(); };
@@ -2873,7 +2911,8 @@ function settleP(to, then){
   anim = requestAnimationFrame(step);
 }
 /* the answer is kept for the check-in, and the mood comes next */
-const toMood = () => { if(!ui.pres || drag || cheering()) return; D.when = PKEY[Math.round(Math.max(-1, Math.min(1, P.p))) + 1]; cheer(CH.pres[D.when], () => setPres(false)); };
+const toMood = () => { if(!ui.pres || drag || cheering()) return; D.when = PKEY[Math.round(Math.max(-1, Math.min(1, P.p))) + 1]; cheer(CH.pres[D.when], () => { setPres(false, true); setCz(true); }); };
+const toPres = () => { if(ui.noticed || drag || cheering() || ui.pres) return; cheer(CH.mood[lvOf(D.v)], () => { P.p = D.when ? PKEY.indexOf(D.when) - 1 : 0; setPres(true); }); };
 const lastEn = () => { const l = store.logs.filter(x => !x.ex && x.en != null).sort((a, b) => b.t - a.t)[0]; return l ? l.en : 2; };
 /* opens the pad again on a check-in that is still showing */
 function reopen(){ if(!ui.noticed) return; const R = noticedRec(); unNotice(); if(R){ D.v = R.v*100; D.h = hOf(R.v, R.core); D.w = wOf(R.v, R.core, R.word); D.e = R.en != null ? R.en : 2; D.c = false; } }   /* a correction starts again from the mood */
@@ -2917,15 +2956,15 @@ $('presBtn').addEventListener('pointerdown', e => e.stopPropagation());
 $('stepBack').addEventListener('pointerdown', e => e.stopPropagation());
 $('stepBack').addEventListener('click', () => { cancelAnimationFrame(anim); clearTimeout(keyT); clearTimeout(presT); endIntro(); buzz('light');
   /* from the summary: back to the battery, and the answer is corrected rather than logged twice */
-  if(ui.noticed){ const R = noticedRec(); if(R){ unNotice(); D.v = R.v*100; D.h = hOf(R.v, R.core); D.w = wOf(R.v, R.core, R.word); D.c = !!R.core; D.cz = R.cause || ''; D.czs = R.cs || 0; D.when = R.when || ''; D.e = R.en != null ? R.en : 2; D.touched = true; setEn(true, true); paintDraft(); } paint(); return; }
+  if(ui.noticed){ const R = noticedRec(); if(R){ unNotice(); D.v = R.v*100; D.h = hOf(R.v, R.core); D.w = wOf(R.v, R.core, R.word); D.c = !!R.core; D.cz = R.cause || ''; D.czs = R.cs || 0; D.when = R.when || ''; D.e = R.en != null ? R.en : 2; D.touched = true; setEn(true, true); setNext(true); paintDraft(); } paint(); return; }
   if(ui.en){ setEn(false); setFine(true, true); }
   else if(ui.fine){ D.c = false; setFine(false); setCz(true, true); }
-  else if(ui.cz){ setCz(false); }
-  else if(!ui.pres){ P.p = D.when ? PKEY.indexOf(D.when) - 1 : 0; setPres(true, true); }
-  paint(); temp.focus({preventScroll:true}); });
+  else if(ui.cz){ setCz(false, true); P.p = D.when ? PKEY.indexOf(D.when) - 1 : 0; setPres(true, true); }
+  else if(ui.pres){ setPres(false, true); }
+  setNext(!ui.fine || D.c); paint(); temp.focus({preventScroll:true}); });
 $('presBtn').addEventListener('click', () => { cancelAnimationFrame(anim); P.p = D.when ? PKEY.indexOf(D.when) - 1 : 0; setPres(true); temp.focus({preventScroll:true}); });
 $('pScale').addEventListener('pointerdown', e => { if(e.target.closest('button')) e.stopPropagation(); });
-$('pScale').addEventListener('click', e => { const b = e.target.closest('button'); if(b && ui.pres){ ui.fineT = true; settleP(+b.dataset.pt, () => { presT = setTimeout(toMood, 700); }); } });
+$('pScale').addEventListener('click', e => { const b = e.target.closest('button'); if(b && ui.pres){ ui.fineT = true; settleP(+b.dataset.pt, () => setNext(true)); } });
 $('backBtn').addEventListener('click', () => { cancelAnimationFrame(anim); D.h = 0; D.w = 0; D.c = false; setEn(false); setFine(false); showHint(); paint(); temp.focus({preventScroll:true}); });
 temp.addEventListener('pointerdown', e => { if(cheering()){ drag = null; return; } endIntro(); if(ui.fine || ui.cz){ drag = null; return; } cancelAnimationFrame(anim); goal = hGoal = wGoal = eGoal = null; clearTimeout(keyT); clearTimeout(presT); drag = {x:e.clientX, y:e.clientY, v:D.v, h:D.h, w:D.w, e:D.e, pp:P.p, moved:false}; try{ temp.setPointerCapture(e.pointerId); }catch(_){} });
 temp.addEventListener('pointermove', e => {
@@ -2944,41 +2983,42 @@ temp.addEventListener('pointermove', e => {
   D.touched = true; paint();
 });
 const endDrag = () => { if(!drag) return; const d = drag; drag = null; ui.drag = false;
-  if(ui.pres){ settleP(P.p, () => { buzz('medium'); presT = setTimeout(toMood, d.moved ? 700 : 0); }); return; }   /* letting go picks it; after a beat the mood step follows. A plain tap keeps what is showing. */
+  if(ui.pres){ settleP(P.p, () => { buzz('medium'); setNext(true); }); return; }   /* letting go picks it; Next moves on */
   if(!d.moved && ui.noticed) return;      /* a tap while a check-in is open does nothing */
-  D.touched = true; if(ui.en) settleE(D.e, () => { buzz('success'); commit(); }); else if(ui.fine){} else settle(D.v, () => { buzz('medium'); toCz(); }); };
+  D.touched = true; if(ui.en) settleE(D.e, () => { buzz('light'); setNext(true); }); else if(ui.fine){} else settle(D.v, () => { buzz('medium'); setNext(true); }); };
 temp.addEventListener('pointerup', endDrag); temp.addEventListener('pointercancel', endDrag);
 temp.addEventListener('wheel', e => { e.preventDefault(); if(ui.fine || ui.cz) return; endIntro(); cancelAnimationFrame(anim); goal = hGoal = wGoal = eGoal = null; ui.drag = true; reopen();
-  if(ui.pres){ ui.drag = false; clearTimeout(presT); const dd = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; P.p = Math.max(-1, Math.min(1, P.p + dd*.004)); ui.fineT = true; paint(); clearTimeout(wheelT); wheelT = setTimeout(() => settleP(P.p, () => { presT = setTimeout(toMood, 700); }), 300); return; }
+  if(ui.pres){ ui.drag = false; clearTimeout(presT); const dd = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; P.p = Math.max(-1, Math.min(1, P.p + dd*.004)); ui.fineT = true; paint(); clearTimeout(wheelT); wheelT = setTimeout(() => settleP(P.p, () => setNext(true)), 300); return; }
   if(ui.en){ ui.fineT = true; D.e = Math.max(0, Math.min(4, D.e - e.deltaY*0.01)); }
   else if(!ui.fine) D.v = Math.max(0, Math.min(600, D.v - e.deltaY*0.5));
   else { const lv = lvOf(D.v), [a, b] = hRange(lv); ui.fineT = true; D.h = Math.max(a, Math.min(b, D.h + e.deltaX*0.012)); D.w = coreAt(lv, D.h) ? Math.max(-2, Math.min(2, D.w - e.deltaY*0.012)) : 0; }
   D.touched = true; paint();
-  clearTimeout(wheelT); wheelT = setTimeout(() => { ui.drag = false; if(ui.en) settleE(D.e); else settle(D.v, ui.fine ? null : toCz); }, 420); }, {passive:false});
+  clearTimeout(wheelT); wheelT = setTimeout(() => { ui.drag = false; if(ui.en) settleE(D.e, () => setNext(true)); else if(!ui.fine) settle(D.v, () => setNext(true)); }, 420); }, {passive:false});
 temp.addEventListener('keydown', e => {
   if(e.target !== temp) return;
   const up = {ArrowUp:1, ArrowDown:-1, PageUp:2, PageDown:-2}[e.key], side = {ArrowRight:1, ArrowLeft:-1}[e.key];
   if(!up && !side && !['Home','End','Enter','Escape'].includes(e.key)) return;
   e.preventDefault(); clearTimeout(keyT); clearTimeout(presT);
-  if(ui.cz){ endIntro(); const d = side || (up ? -Math.sign(up) : 0); if(d) whStep(d); else if(e.key === 'Enter') whPick(); else if(e.key === 'Escape') $('stepBack').click(); return; }
+  if(ui.cz){ endIntro(); const d = side || (up ? -Math.sign(up) : 0); if(d) whStep(d); else if(e.key === 'Enter'){ if(ui.next) goNext(); else whSel(); } else if(e.key === 'Escape') $('stepBack').click(); return; }
   if(ui.pres){ ui.fineT = true; const cur = pGoal != null ? pGoal : Math.round(P.p);
-    if(side) settleP(cur + side, () => { presT = setTimeout(toMood, 1100); }); else if(e.key === 'Enter' || up) settleP(cur, toMood); else if(e.key === 'Home') settleP(-1); else if(e.key === 'End') settleP(1);
+    const nx = () => setNext(true);
+    if(side) settleP(cur + side, nx); else if(e.key === 'Enter') settleP(cur, () => { setNext(true); goNext(); }); else if(up) settleP(cur, nx); else if(e.key === 'Home') settleP(-1, nx); else if(e.key === 'End') settleP(1, nx);
     return; }
   D.touched = true; reopen();
   if(ui.en){ ui.fineT = true; const cur = eGoal != null ? eGoal : Math.round(D.e);
-    if(up || side) settleE(cur + Math.sign(up || side)); else if(e.key === 'Enter') settleE(cur, commit); else if(e.key === 'Escape') $('backBtn').click();
+    if(up || side) settleE(cur + Math.sign(up || side), () => setNext(true)); else if(e.key === 'Enter') settleE(cur, commit); else if(e.key === 'Escape') $('backBtn').click();
     return; }
   endIntro();
   if(ui.fine){ ui.fineT = true; D.c = true; const lv = goal != null ? goal : D.v, h = hGoal != null ? hGoal : Math.round(D.h), w = wGoal != null ? wGoal : Math.round(D.w);
     if(side) settle(lv, null, h + side, w); else if(up) settle(lv, null, h, w + Math.sign(up));
-    else if(e.key === 'Enter') settle(lv, toEn, h, w);
+    else if(e.key === 'Enter') settle(lv, () => { mxSel(); goNext(); }, h, w);
     else if(e.key === 'Escape') $('backBtn').click();
     return; }
-  /* step one: the mood. A short pause, or Enter, moves on to the pad. */
+  /* the mood: arrows pick, Enter (or Next) moves on */
   const base = goal != null ? goal : Math.round(D.v/100)*100;
-  if(e.key === 'Enter'){ settle(base, toCz); return; }
+  if(e.key === 'Enter'){ settle(base, () => { setNext(true); goNext(); }); return; }
   if(e.key === 'Escape') return;
-  settle(e.key === 'Home' ? 0 : e.key === 'End' ? 600 : base + (up || side)*100); keyT = setTimeout(toCz, 900);
+  settle(e.key === 'Home' ? 0 : e.key === 'End' ? 600 : base + (up || side)*100, () => setNext(true));
 });
 /* leaving the app mid-way still keeps what was picked so far */
 document.addEventListener('visibilitychange', () => { if(document.hidden && (ui.fine || ui.en) && !ui.noticed && !drag) commit(); });
@@ -3104,11 +3144,11 @@ const chart = $('chart');
 let swiped = false, sw = null;
 chart.addEventListener('click', e => {
   if(swiped) return;
-  const mk = e.target.closest('.mk'); if(mk){ const l = logById(mk.dataset.mk); if(l) openSheet('cause', l); return; }
-  const g = e.target.closest('.pt'); if(g){ const l = logById(g.dataset.id); if(l) openSheet('entry', l); return; }
+  const g = e.target.closest('.pt'); if(g){ showTip(g); return; }
+  hideTip();
   const w = e.target.closest('.wkd'); if(w){ ui.day = w.dataset.k; ui.scope = 'day'; renderChart(); }
 });
-chart.addEventListener('keydown', e => { if(e.key !== 'Enter' && e.key !== ' ') return; const t = e.target.closest('.mk, .pt, .wkd'); if(t){ e.preventDefault(); t.dispatchEvent(new MouseEvent('click', {bubbles:true})); } });
+chart.addEventListener('keydown', e => { if(e.key !== 'Enter' && e.key !== ' ') return; const t = e.target.closest('.pt, .wkd'); if(t){ e.preventDefault(); t.dispatchEvent(new MouseEvent('click', {bubbles:true})); } });
 chart.addEventListener('touchstart', e => { const t = e.touches[0]; sw = {x:t.clientX, y:t.clientY}; }, {passive:true});
 chart.addEventListener('touchend', e => { if(!sw) return; const t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y; sw = null;
   if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)*1.6){ swiped = true; setTimeout(() => swiped = false, 350); go(dx < 0 ? 1 : -1); } }, {passive:true});
@@ -3191,14 +3231,6 @@ function openSheet(kind, T, back, flow){
   } else if(kind === 'place'){
     body = `<div class="sh-top">${X}</div><h2>where was this?</h2><p class="sub">pick a place. paste its coordinates for the exact spot.</p><div id="shPlaces"></div>`;
     actions = `<div class="sh-actions"><button type="button" class="btn w" data-a="close">Done</button></div>`;
-  } else if(kind === 'entry'){
-    const det = (T.core ? (T.word ? T.core + ' › ' + T.word : T.core).toLowerCase() : 'no exact word yet') + (T.cause ? ' · ' + czOf(T.cause).name.toLowerCase() : '') + (T.when && WHEN[T.when] ? ' · ' + WHEN[T.when] : '');
-    body = `<div class="sh-top">${X}<label class="when">${esc(dayTitle(dk(T.t)))} at<input type="time" id="shTime" value="${hhmm(minsOf(T.t))}" aria-label="Time"></label><span style="width:38px"></span></div>
-      <div class="eface">${miniFace(T.word || T.core || '', lv, 1)}</div><h2 class="big">${esc(LV[lv].name.toLowerCase())}</h2><p class="sub">${esc(det)}</p>
-      ${T.note ? `<p class="equote">“${esc(noteLine(T.note))}”</p>` : ''}
-      <div class="icons static"><button type="button" class="ib${T.core ? ' set' : ''}" data-a="towheel" aria-label="Name the exact feeling">${ICON_PAL}</button><button type="button" class="ib${T.cause || T.note ? ' set' : ''}" data-a="tochat" aria-label="What caused it">${ICON_SAY}</button>${['skull','crown'].filter(m => canMark(T, m)).map(m => `<button type="button" class="ib${T.mark === m ? ' set' : ''}" data-a="mark" data-m="${m}" aria-pressed="${T.mark === m}" aria-label="${m === 'crown' ? 'Highlight' : 'Low point'} of the day"><svg class="mki" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${MK[m]}"/></svg></button>`).join('')}</div>
-      <p class="sec-h">where</p><div id="shPlaces"></div>`;
-    actions = `<div class="sh-actions"><button type="button" class="btn g" data-a="del">Delete</button><button type="button" class="btn w" data-a="close">Done</button></div>`;
   } else if(kind === 'cause'){
     body = `<div class="sh-top">${X}<span style="width:38px"></span></div><div class="czwrap" id="shCz"></div>`;
   } else if(kind === 'pins'){
@@ -3598,7 +3630,7 @@ function drawMap(){
     const ll = [g.lat + rr*Math.sin(ang), g.lng + rr*Math.cos(ang)/Math.cos(g.lat*Math.PI/180)], c = l.core && CORE_C[l.core] ? CORE_C[l.core][1] : LV[l.v].color;
     const html = `<span class="lmk${l.mark ? ' mk-' + l.mark : ''}" style="background:${c}">${miniFace(l.word || l.core || '', l.v, n)}${l.mark ? `<svg class="lmk-m" viewBox="0 0 24 24"><path fill-rule="evenodd" d="${MK[l.mark]}" fill="${l.mark === 'crown' ? '#FFD23C' : '#fff'}"/></svg>` : ''}</span>`;
     const mk = L.marker(ll, {icon:L.divIcon({className:'lmk-w', html, iconSize:[34, 34], iconAnchor:[17, 17]}), keyboard:true, title:`${labelOf(l)}, ${hhmm(minsOf(l.t))}`}).addTo(m);
-    if(!l.id.startsWith('demo')) mk.on('click', () => openSheet('entry', l, 'map')); });
+  });
   const b = L.latLngBounds(pts.map(x => [x[1].lat, x[1].lng]));
   if(pts.length === 1 || b.getNorthEast().distanceTo(b.getSouthWest()) < 150) m.setView(b.getCenter(), 16); else m.fitBounds(b, {padding:[36, 36], maxZoom:16});
   setTimeout(() => { try{ m.invalidateSize(); }catch(_){} }, 380);
@@ -3668,20 +3700,13 @@ sheet.addEventListener('click', e => {
   const pb = e.target.closest('[data-place]'); if(pb){ setPlace(pb.dataset.place); return; }
   const spb = e.target.closest('[data-spot]'); if(spb){ ui.spotEdit = ui.spotEdit === spb.dataset.spot ? null : spb.dataset.spot; drawSpots(false); return; }
   const ms = e.target.closest('[data-ms]'); if(ms){ ui.mapScope = ms.dataset.ms; drawMap(); return; }
-  const pt = e.target.closest('.pt'); if(pt){ const l = logById(pt.dataset.id); if(l) openSheet('entry', l); return; }
   const b = e.target.closest('[data-a]'); if(!b) return; const a = b.dataset.a;
   if(a === 'close') closeSheet();
   else if(a === 'accept') accept(200);
-  else if(a === 'mark'){ mine(); setMark(SH.T, b.dataset.m); openSheet('entry', SH.T); }
-  else if(a === 'towheel') openSheet('wheel', SH.T, 'entry');
-  else if(a === 'tochat') openSheet('cause', SH.T, 'entry');
   else if(a === 'czdone') closeSheet();
   else if(a === 'czback'){ SH.step = 'pick'; drawCause(); }
   else if(a === 'clearword'){ mine(); SH.T.core = ''; SH.T.word = ''; drawWheel(); }
-  else if(a === 'del'){
-    if(!b.dataset.armed){ b.dataset.armed = '1'; b.textContent = 'Tap again'; setTimeout(() => { if(b.isConnected){ delete b.dataset.armed; b.textContent = 'Delete'; } }, 3000); return; }
-    store.logs = store.logs.filter(l => l.id !== SH.T.id); save(); SH = null; sheet.hidden = true; sheet.innerHTML = ''; paintDraft(); renderChart(); toast('deleted');
-  }
+
 });
 sheet.addEventListener('change', e => { if(e.target.id === 'tmR'){ tmPaint(true); return; } if(e.target.id === 'wrGreet' && WR){ store.carryOff = !e.target.checked; if(e.target.checked) store.carry = {from:WR.k, text:WR.q}; else delete store.carry; save(); } });
 sheet.addEventListener('input', e => {
@@ -3689,7 +3714,6 @@ sheet.addEventListener('input', e => {
   if(e.target.classList.contains('gold-ta')){ const l = logById(e.target.dataset.id); if(l){ l.note = e.target.value.slice(0, 280); save(); } return; }
   if(e.target.id === 'tmR'){ tmPaint(false); return; }
   if(e.target.id === 'czSay'){ mine(); SH.T.note = e.target.value.trim(); $('czNudge').hidden = e.target.value.trim().length < 6; return; }
-  if(e.target.id === 'shTime' && e.target.value){ const [h,m] = e.target.value.split(':').map(Number), cm = h*60+m, t = at(dk(SH.T.t), cm < DS ? cm + 1440 : cm); if(t <= Date.now() + 60000){ mine(); SH.T.t = t; } else toast('that time is still in the future'); }
 });
 sheet.addEventListener('submit', e => {
   e.preventDefault();
@@ -3737,6 +3761,8 @@ $('amText').addEventListener('click', e => { e.stopPropagation(); const b = e.ta
   setMark(R, m); paintDraft(); renderChart(); if(R.mark === m){ buzz('success'); markFly(b, m); if(!reduced()){ b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } } else buzz('light'); });
 $('amText').addEventListener('pointerdown', e => e.stopPropagation());
 $('helpBtn').addEventListener('click', () => { const R = noticedRec(); if(R) openSheet('calm', R); });
+$('nextBtn').addEventListener('pointerdown', e => e.stopPropagation());
+$('nextBtn').addEventListener('click', goNext);
 $('notif').addEventListener('click', () => { const R = logById($('notif').dataset.id); notifOn(false); if(R) openSheet('place', R); });
 $('pinBtn').addEventListener('click', () => openSheet('map', null));
 $('layers').addEventListener('click', e => { const b = e.target.closest('[data-ly]'); if(!b) return; const L2 = store.layers = store.layers || {mood:true}; L2[b.dataset.ly] = !L2[b.dataset.ly]; buzz('tick'); save(); renderChart(); });
@@ -3760,7 +3786,7 @@ setInterval(() => { if($('sheet').hidden) renderChart(); }, 60000);
     $('piL').innerHTML = `<svg viewBox="0 0 24 24"><path d="${d}Z" fill="#fff"/></svg>`; }
   $('piC').innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="2.4" fill="#fff"/></svg>';
   $('piR').innerHTML = '<svg viewBox="0 0 24 24"><defs><filter id="piBl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1"/></filter></defs><circle cx="12" cy="12" r="10" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.2" filter="url(#piBl)"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#fff" stroke-width="2.8" filter="url(#piBl)"/></svg>';
-  const icons = [SV('<path d="M7 3h10M7 21h10M8 3c0 6 4 6 4 9s-4 3-4 9M16 3c0 6-4 6-4 9s4 3 4 9"/>'), SV('<circle cx="12" cy="12" r="9"/><path d="M8.5 14q3.5 3 7 0"/><circle cx="9" cy="10" r=".6" fill="#fff"/><circle cx="15" cy="10" r=".6" fill="#fff"/>'), SV('<circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="1.6"/><circle cx="19.5" cy="5" r="1.6"/><circle cx="4.5" cy="19" r="1.6"/><circle cx="19.5" cy="19" r="1.6"/><path d="M6 6.4 9.8 10M18 6.4 14.2 10M6 17.6 9.8 14M18 17.6 14.2 14"/>'), SV('<path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.800-6.500 11-6.500 11z"/><circle cx="12" cy="10.5" r="2.3"/>'.replace(/\.(\d)00/g, '.$1')), SV('<path d="M10 2.5h4"/><rect x="6.5" y="4.5" width="11" height="17" rx="3"/><path d="M12.5 8 10 13h3l-1.5 4"/>')];
+  const icons = [SV('<circle cx="12" cy="12" r="9"/><path d="M8.5 14q3.5 3 7 0"/><circle cx="9" cy="10" r=".6" fill="#fff"/><circle cx="15" cy="10" r=".6" fill="#fff"/>'), SV('<path d="M7 3h10M7 21h10M8 3c0 6 4 6 4 9s-4 3-4 9M16 3c0 6-4 6-4 9s4 3 4 9"/>'), SV('<circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="1.6"/><circle cx="19.5" cy="5" r="1.6"/><circle cx="4.5" cy="19" r="1.6"/><circle cx="19.5" cy="19" r="1.6"/><path d="M6 6.4 9.8 10M18 6.4 14.2 10M6 17.6 9.8 14M18 17.6 14.2 14"/>'), SV('<path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.800-6.500 11-6.500 11z"/><circle cx="12" cy="10.5" r="2.3"/>'.replace(/\.(\d)00/g, '.$1')), SV('<path d="M10 2.5h4"/><rect x="6.5" y="4.5" width="11" height="17" rx="3"/><path d="M12.5 8 10 13h3l-1.5 4"/>')];
   $('steps').innerHTML = icons.map(ic => `<div><i></i>${ic}</div>`).join(''); }
 /* the first time, three lines say what this is for */
 /* version 2 of the welcome: shown once more to everyone who saw the first one */
@@ -3810,7 +3836,7 @@ else {
   $('onbGo').addEventListener('click', e => { if(obI < 2){ e.stopImmediatePropagation(); obGo(obI + 1); } });
   $('onbGo').addEventListener('click', () => { store.onb = 2; save(); const el = $('onb'); el.classList.add('bye'); setTimeout(() => el.remove(), 480); if(!showWait()) startIntro(); paint(); temp.focus({preventScroll:true}); });
 }
-setPres(true); paintDraft(); renderChart(); drawFace(0);
+setPres(false, true); paintDraft(); renderChart(); drawFace(0);
 { const sp = $('splash'), bye = () => { if(sp.classList.contains('bye')) return; if(!$('onb') && !showWait()) startIntro(); paint(); sp.classList.add('bye'); setTimeout(() => sp.remove(), 540); }, cy = store.carry && store.carry.from === addDays(TODAY(), -1) ? store.carry.text.replace(/^Tomorrow, /, 'Today, ') : '';
   if(cy){ const n = document.createElement('small'); n.textContent = cy; sp.querySelector('.lg').appendChild(n); }
   sp.addEventListener('click', bye); setTimeout(bye, cy ? 4800 : reduced() ? 1400 : 3000); }
