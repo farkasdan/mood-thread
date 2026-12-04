@@ -1404,27 +1404,16 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 .app.waitOn .temp > :not(.wait),.app.waitOn .temp > :not(.wait) *{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 .app.waitOn .actions{display:none}
 .wt-k{margin:0;font-family:var(--font-mood);font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 0;font-size:clamp(23px,6.6vw,29px);line-height:1.18;text-wrap:balance}
-.wt-dial{position:relative;width:min(72vw,270px,36vh);aspect-ratio:1;margin-top:4px}
-.wt-dial svg{width:100%;height:100%;overflow:visible}
-.wt-ticks{}
-#wtArc{transition:stroke-dasharray 1s linear;filter:drop-shadow(0 0 6px rgba(255,255,255,.5))}
-#wtHead{transition:transform 1s linear}
-.wt-glow{transform-box:fill-box;transform-origin:center;animation:wtGlow 3.2s ease-in-out infinite}
-@keyframes wtGlow{50%{transform:scale(1.3);opacity:.5}}
-.wt-orb{}
-.wt-sp{transform-box:fill-box;transform-origin:center;animation:wtTw 4.5s ease-in-out calc(var(--d) * 2) infinite}
-@keyframes wtTw{0%,100%{opacity:.2}50%{opacity:.9}}
-.wt-in{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px}
-#wtT{display:flex;align-items:baseline;font-family:var(--font-mood);font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 0;font-size:clamp(28px,8.4vw,37px);line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 4px 0 rgba(0,0,0,.12)}
-/* every digit gets the width of the widest one, so the time never shifts or clips as it counts */
-.wt-d{display:inline-block;width:.71em;text-align:center}
-.wt-d em{font-style:normal}
-.wt-d em.roll{animation:wtRoll .6s ease}
-@keyframes wtRoll{from{opacity:.35}}
-.wt-c{display:inline-block;padding:0 .04em;text-align:center}
-.wt-c em{font-style:normal;opacity:.75}
-.wt-u{display:flex;gap:16px;font-weight:300;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
-.wt-u i{font-style:normal}
+.wt-nap{width:min(46vw,180px,24vh);aspect-ratio:1;margin-top:clamp(4px,2vh,18px)}
+.wt-nap svg{width:100%;height:100%;overflow:visible}
+.wt-face{transform-box:fill-box;transform-origin:50% 60%;animation:wtBreathe 4.2s ease-in-out infinite}
+@keyframes wtBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045) translateY(-1px)}}
+.wt-z{opacity:0;animation:wtZ 3.3s ease-out infinite}
+@keyframes wtZ{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.9}100%{opacity:0;transform:translate(18px,-34px) scale(1.25)}}
+.wt-t{display:block;font-family:var(--font-mood);font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 0;font-size:clamp(54px,17vw,76px);line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wt-t small{font-size:.42em;font-weight:600;opacity:.8;margin:0 .22em 0 .08em}.wt-t small:last-child{margin-right:0}
+.wt-t.hop{animation:wtHop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes wtHop{0%{transform:scale(1)}35%{transform:scale(1.08) translateY(-4px)}100%{transform:scale(1)}}
 .wt-new{display:grid;justify-items:center;gap:8px;margin-top:4px}
 .wt-new span{font-weight:400;font-size:14px;letter-spacing:.02em;opacity:.92}
 .wt-plus{position:relative;display:grid;place-items:center;width:64px;height:64px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--g1);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.2)}
@@ -1440,7 +1429,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 @keyframes wtClap{0%,80%,100%{transform:none}86%{transform:translateX(-1px)}92%{transform:translateX(1px)}}
 .wt-bell.set{opacity:1;font-weight:600}.wt-bell.set .wt-swing,.wt-bell.set .wt-clap{animation:none}.wt-bell.set .wt-bic path:first-child{fill:currentColor}
 @media (max-height:700px){.wait{padding-top:34px;gap:8px}.wt-plus{width:54px;height:54px}}
-@media (prefers-reduced-motion:reduce){.wt-ticks,.wt-glow,.wt-orb,.wt-sp,.wt-plus::before,.wt-swing,.wt-clap,.wt-c em,.wt-d em.roll{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.wt-face,.wt-z,.wt-t.hop,.wt-plus::before,.wt-swing,.wt-clap,.wt-c em,.wt-d em.roll{animation:none!important}}
 /* ---- seven suggestions in the cause cloud: a loose, tilted cluster that never overlaps ---- */
 .wh-tags{display:flex!important;flex-wrap:wrap;justify-content:center;align-content:center;gap:9px 6px;padding:0 4px;box-sizing:border-box}
 .wh-tags span{position:relative!important;left:auto!important;top:auto!important;transform:rotate(var(--r)) scale(var(--s))!important}
@@ -1764,7 +1753,6 @@ input,textarea{-webkit-user-select:text;user-select:text}
         <div class="tg" id="scopeTg" role="group" aria-label="Range"><button type="button" data-scope="day" aria-pressed="true">day</button><button type="button" data-scope="week" aria-pressed="false">week</button></div>
         <button type="button" class="pinbtn" id="colBtn" aria-label="Your emotion collection"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path fill="currentColor" d="M12 2.5 14.5 5l3.4-.4.6 3.4 3 1.7-1.5 3.1 1.5 3.1-3 1.7-.6 3.4-3.4-.4L12 21.5 9.5 19l-3.4.4-.6-3.4-3-1.7L4 12 2.5 8.9l3-1.7.6-3.4 3.4.4z"/><circle cx="12" cy="12" r="4.2" fill="#000" fill-opacity=".28"/></svg></button>
         <button type="button" class="pinbtn" id="mkBtn" aria-label="Your highlights and low points"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px"><path fill="currentColor" fill-rule="evenodd" d="M2.6 8.2 7.2 11.8 12 4.6l4.8 7.2 4.6-3.6-1.7 9.3H4.3zM4.6 19h14.8v2H4.6z"/></svg></button>
-        <button type="button" class="pinbtn" id="pinBtn" aria-label="Places: where you felt what"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.5a4.6 4.6 0 0 0-4.6 4.6C3.4 9.6 8 14.5 8 14.5s4.6-4.9 4.6-8.4A4.6 4.6 0 0 0 8 1.5zm0 6.3a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z"/></svg></button>
       </div>
     </div>
     <div class="chart" id="chart"></div>
@@ -1856,16 +1844,16 @@ input,textarea{-webkit-user-select:text;user-select:text}
     <span class="wlab" id="wU" aria-hidden="true"></span><span class="wlab" id="wD" aria-hidden="true"></span>
     <div class="hscale" id="hscale" aria-hidden="true"><span id="hL"></span><div class="hs-line" id="hsLine"></div><span id="hR"></span></div>
     <div class="wait" id="wait" hidden aria-live="off">
-      <p class="wt-k">Now go, live a little<br>and say howdy in</p>
-      <div class="wt-dial"><svg viewBox="-115 -115 230 230" aria-hidden="true">
-        <g class="wt-ticks" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"><path d="M0 -104v6" transform="rotate(0)"/><path d="M0 -104v3" transform="rotate(6)"/><path d="M0 -104v3" transform="rotate(12)"/><path d="M0 -104v3" transform="rotate(18)"/><path d="M0 -104v3" transform="rotate(24)"/><path d="M0 -104v6" transform="rotate(30)"/><path d="M0 -104v3" transform="rotate(36)"/><path d="M0 -104v3" transform="rotate(42)"/><path d="M0 -104v3" transform="rotate(48)"/><path d="M0 -104v3" transform="rotate(54)"/><path d="M0 -104v6" transform="rotate(60)"/><path d="M0 -104v3" transform="rotate(66)"/><path d="M0 -104v3" transform="rotate(72)"/><path d="M0 -104v3" transform="rotate(78)"/><path d="M0 -104v3" transform="rotate(84)"/><path d="M0 -104v6" transform="rotate(90)"/><path d="M0 -104v3" transform="rotate(96)"/><path d="M0 -104v3" transform="rotate(102)"/><path d="M0 -104v3" transform="rotate(108)"/><path d="M0 -104v3" transform="rotate(114)"/><path d="M0 -104v6" transform="rotate(120)"/><path d="M0 -104v3" transform="rotate(126)"/><path d="M0 -104v3" transform="rotate(132)"/><path d="M0 -104v3" transform="rotate(138)"/><path d="M0 -104v3" transform="rotate(144)"/><path d="M0 -104v6" transform="rotate(150)"/><path d="M0 -104v3" transform="rotate(156)"/><path d="M0 -104v3" transform="rotate(162)"/><path d="M0 -104v3" transform="rotate(168)"/><path d="M0 -104v3" transform="rotate(174)"/><path d="M0 -104v6" transform="rotate(180)"/><path d="M0 -104v3" transform="rotate(186)"/><path d="M0 -104v3" transform="rotate(192)"/><path d="M0 -104v3" transform="rotate(198)"/><path d="M0 -104v3" transform="rotate(204)"/><path d="M0 -104v6" transform="rotate(210)"/><path d="M0 -104v3" transform="rotate(216)"/><path d="M0 -104v3" transform="rotate(222)"/><path d="M0 -104v3" transform="rotate(228)"/><path d="M0 -104v3" transform="rotate(234)"/><path d="M0 -104v6" transform="rotate(240)"/><path d="M0 -104v3" transform="rotate(246)"/><path d="M0 -104v3" transform="rotate(252)"/><path d="M0 -104v3" transform="rotate(258)"/><path d="M0 -104v3" transform="rotate(264)"/><path d="M0 -104v6" transform="rotate(270)"/><path d="M0 -104v3" transform="rotate(276)"/><path d="M0 -104v3" transform="rotate(282)"/><path d="M0 -104v3" transform="rotate(288)"/><path d="M0 -104v3" transform="rotate(294)"/><path d="M0 -104v6" transform="rotate(300)"/><path d="M0 -104v3" transform="rotate(306)"/><path d="M0 -104v3" transform="rotate(312)"/><path d="M0 -104v3" transform="rotate(318)"/><path d="M0 -104v3" transform="rotate(324)"/><path d="M0 -104v6" transform="rotate(330)"/><path d="M0 -104v3" transform="rotate(336)"/><path d="M0 -104v3" transform="rotate(342)"/><path d="M0 -104v3" transform="rotate(348)"/><path d="M0 -104v3" transform="rotate(354)"/></g>
-        <circle r="90" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".18" stroke-width="12"/>
-        <circle id="wtArc" r="90" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" transform="rotate(-90)" pathLength="1000" stroke-dasharray="0 1000"/>
-        <g id="wtHead"><circle class="wt-glow" r="15" fill="#fff" fill-opacity=".35"/><circle r="9" fill="#fff"/></g>
-        <g class="wt-orb" fill="#fff"><path class="wt-sp" style="--d:0s" transform="translate(0 -70) scale(.7)" d="M0 -9Q0 0 9 0Q0 0 0 9Q0 0 -9 0Q0 0 0 -9Z"/><path class="wt-sp" style="--d:.7s" transform="translate(62 34) scale(.5)" d="M0 -9Q0 0 9 0Q0 0 0 9Q0 0 -9 0Q0 0 0 -9Z"/><path class="wt-sp" style="--d:1.4s" transform="translate(-60 36) scale(.6)" d="M0 -9Q0 0 9 0Q0 0 0 9Q0 0 -9 0Q0 0 0 -9Z"/></g>
-      </svg>
-        <div class="wt-in"><b id="wtT" role="timer"></b></div></div>
-      <div class="wt-new"><button type="button" class="wt-plus" id="wtGo" aria-label="Log a new one anyway"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><span>log a new one</span></div>
+      <p class="wt-k">See you next time,<br>in about:</p>
+      <div class="wt-nap"><svg viewBox="-70 -70 140 140" aria-hidden="true">
+        <g class="wt-face"><circle r="44" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-width="3.5"/>
+          <path d="M-24 -4q8 8 16 0M8 -4q8 8 16 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="-26" cy="12" r="6" fill="#fff" fill-opacity=".22"/><circle cx="26" cy="12" r="6" fill="#fff" fill-opacity=".22"/>
+          <path d="M-9 18q9 8 18 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>
+        <g fill="#fff" font-family="inherit" font-weight="800"><text class="wt-z" x="40" y="-38" font-size="16">z</text><text class="wt-z" x="40" y="-38" font-size="16" style="animation-delay:1.1s">z</text><text class="wt-z" x="40" y="-38" font-size="16" style="animation-delay:2.2s">z</text></g>
+      </svg></div>
+      <b class="wt-t" id="wtT" role="timer"></b>
+      <div class="wt-new"><button type="button" class="wt-plus" id="wtGo" aria-label="Log another one now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><span>log another one now</span></div>
       <button type="button" class="wt-bell" id="wtRem"></button></div>
     <div class="hint" id="hint" aria-hidden="true"><svg viewBox="-22 -22 44 44"><g class="hv"><path d="M-6 -12 0 -18 6 -12"/><path d="M-6 12 0 18 6 12"/></g><g class="hh"><path d="M-12 -6-18 0-12 6"/><path d="M12 -6 18 0 12 6"/></g><circle class="hd" r="3.4"/></svg></div>
   </main>
@@ -2173,26 +2161,10 @@ function dayTitle(k){ return k === TODAY() ? 'today' : k === addDays(TODAY(),-1)
 const KEY = 'mood-thread-v1';
 let store; try{ store = JSON.parse(localStorage.getItem(KEY)); }catch(e){}
 if(!store || !Array.isArray(store.logs)) store = {logs:[], places:[]};
-store.places = store.places || [];
+delete store.places; store.logs.forEach(l => { delete l.place; delete l.geo; });
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
 const logsFor = k => store.logs.filter(l => dk(l.t) === k).sort((a,b) => a.t - b.t);
-const DEMO_PLACES = [{id:'demo_home',name:'Home',lat:47.5175,lng:19.052},{id:'demo_work',name:'Work',lat:47.4857,lng:19.0712},{id:'demo_gym',name:'Gym',lat:47.5075,lng:19.027},{id:'demo_cafe',name:'Café',lat:47.4975,lng:19.0628}];
-const DEMO_LOGS = [['demo_home',2],['demo_home',4],['demo_work',1,'skull'],['demo_work',3],['demo_work',2],['demo_cafe',5],['demo_gym',6,'crown'],['demo_gym',5],['demo_home',5],['demo_home',4]].map(([place,v,mark],i) => ({id:'demo'+i, t:0, v, place, mark, core:'', word:'', note:''}));
-const SUGGEST = ['Home','Work','Gym','Café','Commute','Outdoors','School','A friend’s place'];
-const realPlace = id => store.places.find(p => p.id === id);
-const placeOf = id => realPlace(id) || DEMO_PLACES.find(p => p.id === id);
-/* exact spots: coordinates are shown wherever a place is, and can be pasted in as "47.4979, 19.0402" or as a maps link */
-const EX_GEO = {p_home:[47.5175,19.052], p_office:[47.4857,19.0712], p_cafe:[47.4975,19.0628], p_train:[47.5003,19.084]};
-const geoOf = l => { if(l.geo) return l.geo; const pl = placeOf(l.place); return pl && pl.lat != null ? {lat:pl.lat, lng:pl.lng} : null; };
-const fmtGeo = g => `${Math.abs(g.lat).toFixed(5)}° ${g.lat >= 0 ? 'N' : 'S'}, ${Math.abs(g.lng).toFixed(5)}° ${g.lng >= 0 ? 'E' : 'W'}`;
 const osmLink = g => `https://www.openstreetmap.org/?mlat=${g.lat.toFixed(5)}&mlon=${g.lng.toFixed(5)}#map=17/${g.lat.toFixed(5)}/${g.lng.toFixed(5)}`;
-function parseGeo(t){
-  t = String(t || '').trim(); let m, lat, lng;
-  if((m = t.match(/mlat=(-?[\d.]+)&mlon=(-?[\d.]+)/)) || (m = t.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)) || (m = t.match(/#map=\d+\/(-?[\d.]+)\/(-?[\d.]+)/)) || (m = t.match(/[?&](?:q|ll|query|center|destination)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/i))){ lat = +m[1]; lng = +m[2]; }
-  else { const u = t.replace(/^\s*(-?\d{1,2}),(\d+)\s*[;\s]\s*(-?\d{1,3}),(\d+)\s*$/, '$1.$2, $3.$4');   /* decimal commas: 47,4979; 19,0402 */
-    if((m = u.match(/(?:^|[^\d.\-])(-?\d{1,2}(?:\.\d+)?)\s*°?\s*([NSns])?\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*°?\s*([EWew])?(?![\d.])/))){ lat = +m[1]*(/s/i.test(m[2] || '') ? -1 : 1); lng = +m[3]*(/w/i.test(m[4] || '') ? -1 : 1); } }
-  return isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && !(lat === 0 && lng === 0) ? {lat, lng} : null;
-}
 const MK = {crown:'M2.6 8.2 7.2 11.8 12 4.6l4.8 7.2 4.6-3.6-1.7 9.3H4.3zM4.6 19h14.8v2H4.6z', skull:'M12 2.5C7.3 2.5 3.5 6 3.5 10.6c0 2.6 1.2 4.7 3 6.1v2.8c0 .8.7 1.5 1.5 1.5h8c.8 0 1.5-.7 1.5-1.5v-2.8c1.8-1.4 3-3.5 3-6.1C20.5 6 16.7 2.5 12 2.5zM8.8 9a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2zM15.2 9a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2zM12 14l-1.3 2.3h2.6zM9.6 18.4v2.6h1v-2.6zM13.4 18.4v2.6h1v-2.6z'}, MKN = {crown:'highlight of the day', skull:'low point of the day'};
 /* one crown and one skull per day: marking a feeling moves the sign there */
 const canMark = (l, m) => m === 'crown' ? l.v >= 3 : l.v <= 3;
@@ -2211,12 +2183,11 @@ const WK_END = [
 ];
 (function seedWeek(){
   if(store.seedV >= 2) return;
-  [['p_home','Home'],['p_office','Office'],['p_cafe','Café'],['p_train','On the train']].forEach(([id,name]) => { if(!store.places.some(p => p.id === id)) store.places.push({id, name, ex:true}); });
   const nowM = minsOf(Date.now());
   for(let d = 0; d < 7; d++){
     const k = addDays(TODAY(), -d); if(logsFor(k).length) continue;
     const wd = parseKey(k).getDay(), tpl = wd === 0 || wd === 6 ? WK_END[wd ? 0 : 1] : WK_WORK[wd % 3];
-    tpl.forEach(([m,v,core,word,note,place], i) => { if(d === 0 && m > nowM) return; store.logs.push({id:'x'+k+i, t:at(k,m), v, core, word, note, place, ex:true}); });
+    tpl.forEach(([m,v,core,word,note,place], i) => { if(d === 0 && m > nowM) return; store.logs.push({id:'x'+k+i, t:at(k,m), v, core, word, note, ex:true}); });
   }
   store.seedV = 2; save();
 })();
@@ -2228,12 +2199,10 @@ store.logs.forEach(l => { if(l.mark && !canMark(l, l.mark)) delete l.mark; });
 { const EXC = [['people',/friend|family|colleague|dinner|lunch|games|quiet afternoon|note/i],['energy',/slept|run|hike|breakfast|bike/i],['time',/deadline|ran over|missed|scaries|inbox/i],['knowledge',/deep work|workshop|review|shipped|fixed|movie/i]];
   store.logs.forEach(l => { if(l.ex && l.note && !l.cause){ const c = EXC.find(x => x[1].test(l.note)); if(c) l.cause = c[0]; } }); }
 store.logs.forEach(l => { if(l.ex && l.en == null){ const m = dm(l.t), body = /run|hike|bike|breakfast|rested/i.test((l.note || '') + l.word) ? 1 : /slept badly|sleepy|drained|tired/i.test((l.note || '') + l.word + l.core) ? -1.5 : 0; l.en = Math.max(0, Math.min(4, Math.round(1.1 + l.v*.33 + body + (m < 240 ? .4 : m > 900 ? -.7 : 0)))); } });
-store.places.forEach(p => { if(p.ex && p.lat == null && EX_GEO[p.id]){ p.lat = EX_GEO[p.id][0]; p.lng = EX_GEO[p.id][1]; } });
 
 /* the feeling being captured right now */
-const D = {v:300, h:0, w:0, c:false, e:2, touched:false, core:'', word:'', note:'', place:'', geo:null, geoTried:false};
-(function(){ const last = store.logs.filter(l => !l.ex).sort((a,b) => b.t - a.t)[0]; if(last && realPlace(last.place)) D.place = last.place; })();
-const ui = {day:TODAY(), scope:'day', drag:false, mapScope:'day', noticed:null, adjust:null, spotEdit:null};
+const D = {v:300, h:0, w:0, c:false, e:2, touched:false, core:'', word:'', note:''};
+const ui = {day:TODAY(), scope:'day', drag:false, noticed:null, adjust:null};
 const app = $('app');
 /* the dashboard behind the tab: closed until it is pulled down (or the tab is tapped); it remembers how you left it */
 const dash = $('dash'), pull = $('pull');
@@ -2612,14 +2581,10 @@ function showWait(){
 function waitTick(){
   const el = $('wait'), left = +el.dataset.due - Date.now();
   if(left <= 0){ hideWait(); startIntro(); paint(); return; }
-  const s = Math.ceil(left/1000), g = 1 - left/WAITMS, a = (g*360 - 90)*Math.PI/180;
-  const t = `${Math.floor(s/3600)}:${String(Math.floor(s/60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`, T = $('wtT');
-  /* each digit that changes rolls in from above, like a departures board */
-  if(T.children.length !== t.length) T.innerHTML = [...t].map(c => `<span class="${c === ':' ? 'wt-c' : 'wt-d'}"><em>${c}</em></span>`).join('');
-  [...t].forEach((c, i) => { if(c !== wtPrev[i] && wtPrev){ const sp = T.children[i]; sp.innerHTML = `<em class="roll">${c}</em>`; } });
-  wtPrev = t; T.setAttribute('aria-label', `${Math.floor(s/3600)} hours ${Math.floor(s/60) % 60} minutes until your next check-in`);
-  $('wtArc').setAttribute('stroke-dasharray', `${(g*1000).toFixed(1)} 1000`);
-  $('wtHead').setAttribute('transform', `translate(${(90*Math.cos(a)).toFixed(1)} ${(90*Math.sin(a)).toFixed(1)})`);
+  const m = Math.ceil(left/60000), h = Math.floor(m/60), mm = m % 60, T = $('wtT');
+  const t = h ? `${h}<small>h</small> ${String(mm).padStart(2, '0')}<small>m</small>` : `${mm}<small>m</small>`;
+  if(t !== wtPrev){ T.innerHTML = t; if(wtPrev){ T.classList.remove('hop'); void T.offsetWidth; T.classList.add('hop'); } wtPrev = t;
+    T.setAttribute('aria-label', `about ${h ? h + ' hours ' : ''}${mm} minutes until your next check-in`); }
 }
 function hideWait(){ clearInterval(waitI); const el = $('wait'); el.hidden = true; el.classList.remove('go'); app.classList.remove('waitOn'); }
 $('wait').addEventListener('pointerdown', e => e.stopPropagation());
@@ -2637,17 +2602,10 @@ document.addEventListener('visibilitychange', () => { if(!document.hidden && !$(
 function endDone(skipAware){
   const el = $('noted'); clearTimeout(endT); if(el.hidden || el.classList.contains('bye')) return;
   el.classList.add('bye');
-  setTimeout(() => { el.hidden = true; if(!showWait()) startIntro(); paint(); el.classList.remove('go', 'bye'); cancelAnimationFrame(fxRaf); drawChecks(endPop); if(endRec) notify(endRec);
+  setTimeout(() => { el.hidden = true; if(!showWait()) startIntro(); paint(); el.classList.remove('go', 'bye'); cancelAnimationFrame(fxRaf); drawChecks(endPop);
     if(!dashOpen && !reduced()){ const tb = $('dashTab'); tb.classList.remove('bump'); void tb.offsetWidth; tb.classList.add('bump'); } }, reduced() ? 0 : 520);
 }
 function notifOn(on){ $('notif').classList.toggle('show', on); app.classList.toggle('notifOn', on); }
-function notify(R){
-  const pl = realPlace(R.place), n = $('notif');
-  const g = geoOf(R);
-  n.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="${PIN}"/></svg><span class="nfx"><span>${hhmm(minsOf(R.t))} · ${pl ? esc(pl.name.toLowerCase()) : g ? 'new spot · name it?' : 'add a place?'}</span>${g ? `<small>${fmtGeo(g)}</small>` : ''}</span>`;
-  n.dataset.id = R.id; n.style.top = Math.round($('temp').getBoundingClientRect().top - app.getBoundingClientRect().top + 5) + 'px'; notifOn(true);
-  clearTimeout(notifT); notifT = setTimeout(() => notifOn(false), 7000);
-}
 /* swipe vertically: up is better. It glides while you drag and settles on a level when you let go. */
 const RH = 96, RW = 76, RG = 64, RE = 62;
 let drag = null, anim = null, wheelT = null, goal = null, hGoal = null, wGoal = null, eGoal = null, pGoal = null;   /* goals: where a running glide is heading, so quick key presses add up */
@@ -2678,7 +2636,7 @@ function mxSel(){ if(!D.c) return; ui.mxSel = {c:D.c, h:D.h, w:D.w}; buzz('mediu
 function drawMxSel(){ const m = ui.mxSel || {}; $('mx').querySelectorAll('[data-h]').forEach(b => b.classList.toggle('sel', !!m.c && +b.dataset.h === m.h && +b.dataset.w === m.w)); }
 function mxGo(){ const m = ui.mxSel; if(!m || !m.c) return; D.c = true; D.h = m.h; D.w = m.w;
   const lv = lvOf(D.v), name = wordAt(lv, D.h, D.w) || coreAt(lv, D.h);
-  if(!spotted().has(name)){ buzz('success'); setTimeout(() => showSpotted(name, lv), reduced() ? 0 : 300); } else { buzz('medium'); setTimeout(() => cheer(pick(CH.spot), toEn), reduced() ? 0 : 300); } }
+  buzz('medium'); cheer(pick(CH.spot), () => { setFine(false, true); setCz(true); }); }
 /* dictation: the browser's speech recognition where there is one; otherwise the keyboard's own microphone does it */
 function dictate(btn){
   const ta = btn.parentElement.querySelector('textarea'), SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -2740,7 +2698,7 @@ function buzz(kind){
   try{ if(window.webkit && webkit.messageHandlers && webkit.messageHandlers.native) webkit.messageHandlers.native.postMessage({type:'haptic', kind});
     else if(navigator.vibrate) navigator.vibrate(kind === 'tick' ? 8 : kind === 'success' ? [14, 60, 22] : 16); }catch(_){}
 }
-const curStep = () => ui.noticed ? -1 : ui.en ? 4 : ui.fine ? 3 : ui.cz ? 2 : ui.pres ? 1 : 0;   /* mood first, then where the mind is */
+const curStep = () => ui.noticed ? -1 : ui.en ? 4 : ui.cz ? 3 : ui.fine ? 2 : ui.pres ? 1 : 0;   /* mood, where the mind is, the feeling, its cause, energy */
 /* each step opens with its question for a second, then the question gives way to the selector */
 const IL = (d, w) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w || 5}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const IFACE = (n, lv, sd, w) => miniFace(n, lv, sd).replace('<svg ', `<svg x="${-w/2}" y="${-w/2}" width="${w}" height="${w}" `);
@@ -2760,14 +2718,14 @@ const INTRO = [
   ['Where is your mind now?', () => ISVG(`<g transform="translate(0 -14)"><circle class="ib-ring" r="16" fill="none" stroke="#fff" stroke-width="2.4"/><circle class="ib-ring2" r="25" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="2 4"/><circle r="4" fill="#fff"/></g>
     <path d="M-34 30H34" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>${[[-34, 'ib-p0'], [0, 'ib-p1'], [34, 'ib-p2']].map(([x, c]) => `<circle class="${c}" cx="${x}" cy="30" r="2.6" fill="#fff"/>`).join('')}
     <g class="ib-hx"><circle cy="30" r="5.5" fill="#fff"/><g transform="translate(0 30)">${FING}</g></g>`)],
-  /* what caused it: a ring of six points turns under a marker */
-  ['What caused it?', () => ISVG(`<circle r="40" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/><path d="M-4.5 -52h9l-4.5 6z" fill="#fff"/>
-    <g class="ib-wh">${CZORD.map((k, i) => { const g = (i*60 - 90)*Math.PI/180; return `<circle cx="${(40*Math.cos(g)).toFixed(1)}" cy="${(40*Math.sin(g)).toFixed(1)}" r="${i ? 3.4 : 5}" fill="#fff" fill-opacity="${i ? .7 : 1}"/>`; }).join('')}<g transform="translate(${(40*Math.cos(-.5)).toFixed(1)} ${(40*Math.sin(-.5)).toFixed(1)})">${FING}</g></g>
-    <circle class="ib-hub" r="6" fill="#fff"/>`)],
   /* spot the feeling: a grid of points, one of them tapped and lit */
   ['Spot the feeling', () => { let d = ''; for(let i = 0; i < 9; i++){ const x = (i % 3 - 1)*26, y = (Math.floor(i/3) - 1)*26;
       d += i === 5 ? `<g transform="translate(${x} ${y})"><g class="ib-pick"><circle r="12" fill="none" stroke="#fff" stroke-width="2" class="ib-sel"/><circle r="6" fill="#fff"/></g></g>` : `<circle class="ib-rest" cx="${x}" cy="${y}" r="6" fill="#fff" fill-opacity=".7"/>`; }
     return ISVG(d + `<g class="ib-tap">${FING}</g>`); }],
+  /* what caused it: a ring of six points turns under a marker */
+  ['What caused it?', () => ISVG(`<circle r="40" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/><path d="M-4.5 -52h9l-4.5 6z" fill="#fff"/>
+    <g class="ib-wh">${CZORD.map((k, i) => { const g = (i*60 - 90)*Math.PI/180; return `<circle cx="${(40*Math.cos(g)).toFixed(1)}" cy="${(40*Math.sin(g)).toFixed(1)}" r="${i ? 3.4 : 5}" fill="#fff" fill-opacity="${i ? .7 : 1}"/>`; }).join('')}<g transform="translate(${(40*Math.cos(-.5)).toFixed(1)} ${(40*Math.sin(-.5)).toFixed(1)})">${FING}</g></g>
+    <circle class="ib-hub" r="6" fill="#fff"/>`)],
   /* how is your energy: a level rising inside an outline as the dot climbs */
   ['How is your energy?', () => ISVG(`<g transform="translate(-12 0)"><path d="M-6 -41h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-opacity=".7"/><rect x="-19" y="-35" width="38" height="70" rx="10" fill="none" stroke="#fff" stroke-width="2.2"/>
       <clipPath id="ibBc"><rect x="-14" y="-30" width="28" height="60" rx="6"/></clipPath><g clip-path="url(#ibBc)"><rect class="ib-liq" x="-14" y="-30" width="28" height="60" fill="#fff" fill-opacity=".85"/></g></g>
@@ -2859,7 +2817,7 @@ function whAnim(to, then){
 }
 function whStep(d){ $('czs').classList.add('used'); whAnim(Math.round(ui.whRot/60)*60 - d*60, whSel); }
 function whSel(){ cancelAnimationFrame(whA); ui.whRot = Math.round(ui.whRot/60)*60; whLayout(true); D.cz = CZORD[ui.czI]; D.czs = lvOf(D.v) >= 3 ? 1 : -1; buzz('medium'); const h = $('whHub'); h.classList.remove('press'); void h.offsetWidth; h.classList.add('press'); setTimeout(() => h.classList.remove('press'), 260); setNext(true); }
-function whGo(){ cancelAnimationFrame(whA); ui.whRot = Math.round(ui.whRot/60)*60; whLayout(true); D.cz = CZORD[ui.czI]; D.czs = lvOf(D.v) >= 3 ? 1 : -1; cheer(pick(CH.cz), () => { setCz(false, true); toFine(); }); }
+function whGo(){ cancelAnimationFrame(whA); ui.whRot = Math.round(ui.whRot/60)*60; whLayout(true); D.cz = CZORD[ui.czI]; D.czs = lvOf(D.v) >= 3 ? 1 : -1; cheer(pick(CH.cz), () => { setCz(false, true); toEn(); }); }
 { const wh = $('wheel'), ang = e => { const r = wh.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height/2, e.clientX - r.left - r.width/2)*180/Math.PI; };
   let wd = null;
   wh.addEventListener('pointerdown', e => { e.stopPropagation(); endIntro(); $('czs').classList.add('used'); if(e.target.closest('#whHub')) return; cancelAnimationFrame(whA); wd = {a:ang(e), moved:0, it:e.target.closest('.wh-it')}; try{ wh.setPointerCapture(e.pointerId); }catch(_){} });
@@ -2871,9 +2829,9 @@ function whGo(){ cancelAnimationFrame(whA); ui.whRot = Math.round(ui.whRot/60)*6
   wh.addEventListener('pointerup', up); wh.addEventListener('pointercancel', up);
   $('whHub').addEventListener('click', () => { endIntro(); whSel(); });
 }
-function setCz(on, quiet){ on = !!on; if(!!ui.cz === on) return; ui.cz = on; setNext(false); app.classList.toggle('czstep', on); if(on) drawCz(); paint(); if(on && !quiet) startIntro(); }
+function setCz(on, quiet){ on = !!on; if(!!ui.cz === on) return; ui.cz = on; setNext(false); app.classList.toggle('czstep', on); if(on){ drawCz(); if(D.cz) setNext(true); } paint(); if(on && !quiet) startIntro(); }
 const toCz = () => toPres();
-$('czSkip').addEventListener('click', () => { D.cz = ''; D.czs = 0; buzz('light'); setCz(false, true); toFine(); });
+$('czSkip').addEventListener('click', () => { D.cz = ''; D.czs = 0; buzz('light'); setCz(false, true); toEn(); });
 $('czs').addEventListener('pointerdown', e => { e.stopPropagation(); endIntro(); });
 /* after each choice, one warm line before the next question */
 const CH = {
@@ -2911,7 +2869,7 @@ function settleP(to, then){
   anim = requestAnimationFrame(step);
 }
 /* the answer is kept for the check-in, and the mood comes next */
-const toMood = () => { if(!ui.pres || drag || cheering()) return; D.when = PKEY[Math.round(Math.max(-1, Math.min(1, P.p))) + 1]; cheer(CH.pres[D.when], () => { setPres(false, true); setCz(true); }); };
+const toMood = () => { if(!ui.pres || drag || cheering()) return; D.when = PKEY[Math.round(Math.max(-1, Math.min(1, P.p))) + 1]; cheer(CH.pres[D.when], () => { setPres(false, true); toFine(); }); };
 const toPres = () => { if(ui.noticed || drag || cheering() || ui.pres) return; cheer(CH.mood[lvOf(D.v)], () => { P.p = D.when ? PKEY.indexOf(D.when) - 1 : 0; setPres(true); }); };
 const lastEn = () => { const l = store.logs.filter(x => !x.ex && x.en != null).sort((a, b) => b.t - a.t)[0]; return l ? l.en : 2; };
 /* opens the pad again on a check-in that is still showing */
@@ -2957,9 +2915,9 @@ $('stepBack').addEventListener('pointerdown', e => e.stopPropagation());
 $('stepBack').addEventListener('click', () => { cancelAnimationFrame(anim); clearTimeout(keyT); clearTimeout(presT); endIntro(); buzz('light');
   /* from the summary: back to the battery, and the answer is corrected rather than logged twice */
   if(ui.noticed){ const R = noticedRec(); if(R){ unNotice(); D.v = R.v*100; D.h = hOf(R.v, R.core); D.w = wOf(R.v, R.core, R.word); D.c = !!R.core; D.cz = R.cause || ''; D.czs = R.cs || 0; D.when = R.when || ''; D.e = R.en != null ? R.en : 2; D.touched = true; setEn(true, true); setNext(true); paintDraft(); } paint(); return; }
-  if(ui.en){ setEn(false); setFine(true, true); }
-  else if(ui.fine){ D.c = false; setFine(false); setCz(true, true); }
-  else if(ui.cz){ setCz(false, true); P.p = D.when ? PKEY.indexOf(D.when) - 1 : 0; setPres(true, true); }
+  if(ui.en){ setEn(false); setCz(true, true); }
+  else if(ui.cz){ setCz(false, true); setFine(true, true); }
+  else if(ui.fine){ D.c = false; setFine(false); P.p = D.when ? PKEY.indexOf(D.when) - 1 : 0; setPres(true, true); }
   else if(ui.pres){ setPres(false, true); }
   setNext(!ui.fine || D.c); paint(); temp.focus({preventScroll:true}); });
 $('presBtn').addEventListener('click', () => { cancelAnimationFrame(anim); P.p = D.when ? PKEY.indexOf(D.when) - 1 : 0; setPres(true); temp.focus({preventScroll:true}); });
@@ -3126,7 +3084,7 @@ function renderChart(){
     if(LY.pres){ const n = ls.filter(l => l.when).length, c2 = ls.filter(l => l.when === 'now').length; notes.push(n ? `◎ present in ${c2} of ${n} moments` : 'presence shows once you answer the first step'); }
     en.hidden = !notes.length; en.innerHTML = notes.join('<br>'); }
   /* the three doors under the curve */
-  { const got = spotted(), n = ALLFEEL.filter(f => got.has(f.name)).length, real = store.logs.filter(l => !l.ex), places = new Set(store.logs.map(l => l.place).filter(Boolean)).size, cr = store.logs.filter(l => l.mark === 'crown').length, sk = store.logs.filter(l => l.mark === 'skull').length;
+  { const got = spotted(), n = ALLFEEL.filter(f => got.has(f.name)).length, real = store.logs.filter(l => !l.ex), cr = store.logs.filter(l => l.mark === 'crown').length, sk = store.logs.filter(l => l.mark === 'skull').length;
     $('tColN').textContent = n; $('tMkN').textContent = cr + sk; }
   { const wb = $('wrapBtn'), st = checkState(), isT = ui.day === TODAY(), seen = (store.seen || {})[TODAY()];
     wb.hidden = wk || !logsFor(ui.day).length;
@@ -3155,8 +3113,8 @@ chart.addEventListener('touchend', e => { if(!sw) return; const t = e.changedTou
 function hideTip(){ $('infobox').hidden = true; }
 function showTip(g){
   const l = logById(g.dataset.id); if(!l) return;
-  const box = $('infobox'), detail = l.word ? `${l.core} › ${l.word}` : l.core, pl = realPlace(l.place);
-  box.innerHTML = `<b>${hhmm(minsOf(l.t))} · ${esc(LV[l.v].name)}</b>${l.mark ? `<small>${MKN[l.mark]}</small>` : ''}${detail ? `<span>${esc(detail)}</span>` : ''}${l.note ? `<q>${esc(noteLine(l.note))}</q>` : ''}${l.when && WHEN[l.when] ? `<small>${WHEN[l.when]}</small>` : ''}${pl || geoOf(l) ? `<small>📍 ${[pl ? esc(pl.name) : '', geoOf(l) ? fmtGeo(geoOf(l)) : ''].filter(Boolean).join(' · ')}</small>` : ''}${!detail && !l.note ? '<small>Tap to add the exact feeling or a comment.</small>' : ''}`;
+  const box = $('infobox'), detail = l.word ? `${l.core} › ${l.word}` : l.core;
+  box.innerHTML = `<b>${hhmm(minsOf(l.t))} · ${esc(LV[l.v].name)}</b>${l.mark ? `<small>${MKN[l.mark]}</small>` : ''}${detail ? `<span>${esc(detail)}</span>` : ''}${l.note ? `<q>${esc(noteLine(l.note))}</q>` : ''}${l.when && WHEN[l.when] ? `<small>${WHEN[l.when]}</small>` : ''}${!detail && !l.note ? '<small>Tap to add the exact feeling or a comment.</small>' : ''}`;
   box.hidden = false;
   const r = (g.querySelector('.d') || g.querySelector('.dot') || g).getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
   let x = r.left + r.width/2 - w/2; x = Math.max(8, Math.min(innerWidth - w - 8, x));
@@ -3167,25 +3125,12 @@ document.addEventListener('pointerover', e => { if(e.pointerType !== 'mouse') re
 document.addEventListener('focusin', e => { const g = e.target.closest && e.target.closest('.pt'); if(g) showTip(g); else hideTip(); });
 
 /* ---------- "Feeling realized": log it ---------- */
-function locate(){
-  return new Promise(res => {
-    if(!navigator.geolocation) return res(null);
-    let done = false; const t = setTimeout(() => { done = true; res(null); }, 12000);
-    try{ navigator.geolocation.getCurrentPosition(p => { if(done) return; done = true; clearTimeout(t); res({lat:p.coords.latitude, lng:p.coords.longitude}); },
-      () => { if(done) return; done = true; clearTimeout(t); res(null); }, {timeout:12000, maximumAge:120000}); }catch(e){ clearTimeout(t); res(null); }
-  });
-}
-const dist = (a,b) => { const k = Math.cos(a.lat*Math.PI/180), dx = (a.lng-b.lng)*k, dy = a.lat-b.lat; return Math.hypot(dx,dy)*111320; };
 function realize(){
   if(ui.noticed) return; buzz('success');
   const lv = lvOf(D.v);
-  const rec = {id:'l' + Date.now().toString(36) + Math.random().toString(36).slice(2,5), t:Date.now(), v:lv, core:D.c ? coreAt(lv, D.h) : '', word:D.c ? wordAt(lv, D.h, D.w) : '', when:D.when || '', cause:D.cz || '', cs:D.czs || 0, en:Math.max(0, Math.min(4, Math.round(D.e))), note:'', place:'', geo:null, af:store.logs.filter(l => !l.ex).length % AFFIRM.length};
+  const rec = {id:'l' + Date.now().toString(36) + Math.random().toString(36).slice(2,5), t:Date.now(), v:lv, core:D.c ? coreAt(lv, D.h) : '', word:D.c ? wordAt(lv, D.h, D.w) : '', when:D.when || '', cause:D.cz || '', cs:D.czs || 0, en:Math.max(0, Math.min(4, Math.round(D.e))), note:'', af:store.logs.filter(l => !l.ex).length % AFFIRM.length};
   store.logs.push(rec); save();
   notifOn(false);
-  /* the place is added by itself when the device shares its location: a named spot within 200 m is recognised */
-  locate().then(g => { if(!g || !logById(rec.id)) return; rec.geo = g;
-    const near = store.places.filter(p => p.lat != null).map(p => [dist(g,p), p]).sort((a,b) => a[0]-b[0])[0];
-    if(near && near[0] < 200 && !rec.place) rec.place = near[1].id; save(); });
   const from = $('face').getBoundingClientRect();
   if(reduced()) toast('Noticed!');
   ui.day = TODAY(); ui.noticed = rec.id;      /* the palette and the speech bubble pop out now, for this feeling */
@@ -3228,29 +3173,20 @@ function openSheet(kind, T, back, flow){
     actions = `<div class="sh-actions"><button type="button" class="btn w" data-a="close">I’m back</button></div>`;
   } else if(kind === 'wrap'){
     body = `<div class="wr" id="wr"></div>`;
-  } else if(kind === 'place'){
-    body = `<div class="sh-top">${X}</div><h2>where was this?</h2><p class="sub">pick a place. paste its coordinates for the exact spot.</p><div id="shPlaces"></div>`;
-    actions = `<div class="sh-actions"><button type="button" class="btn w" data-a="close">Done</button></div>`;
   } else if(kind === 'cause'){
     body = `<div class="sh-top">${X}<span style="width:38px"></span></div><div class="czwrap" id="shCz"></div>`;
   } else if(kind === 'pins'){
     body = `<div class="sh-top">${X}<span style="width:38px"></span></div><div id="shPins" style="display:grid;gap:4px"></div>`;
   } else if(kind === 'marks'){
     body = `<div class="sh-top">${X}<div class="mkseg" role="group" aria-label="Which collection">${['crown','skull'].map(m => `<button type="button" data-mk="${m}" aria-pressed="${(ui.mkTab === 'skull' ? 'skull' : 'crown') === m}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${MK[m]}"/></svg>${m === 'crown' ? 'Highlights' : 'Low points'}</button>`).join('')}</div><span style="width:38px"></span></div><div id="shMk" style="display:grid;gap:14px"></div>`;
-  } else {   /* places map */
-    body = `<div class="sh-top">${X}<div class="seg" id="mapSeg" role="group" aria-label="Range"><button type="button" data-ms="day">${esc(dayTitle(ui.day))}</button><button type="button" data-ms="all">All days</button></div><span style="width:38px"></span></div>
-      <h2>where you felt what</h2><div class="mapcard"><div class="map" id="shMap"></div></div><p class="sec-h" style="opacity:1;color:var(--muted);font-family:var(--font-display)">exact spots</p><div class="spots" id="shSpots"></div>`;
-    actions = `<div class="sh-actions"><button type="button" class="btn w" data-a="close">Done</button></div>`;
   }
-  sh.innerHTML = `<div class="sh${kind === 'pins' ? ' pinsh' : ''}${kind === 'map' ? ' plain' : ''}${kind === 'chat' ? ' chat' : ''}${kind === 'wrap' ? ' wrapsh' : ''}" id="shBox" role="dialog" aria-modal="true" style="--g1:${g[0]};--g2:${g[1]};${shInk.css()}">${body}${actions}</div>`;
+  sh.innerHTML = `<div class="sh${kind === 'pins' ? ' pinsh' : ''}${kind === 'chat' ? ' chat' : ''}${kind === 'wrap' ? ' wrapsh' : ''}" id="shBox" role="dialog" aria-modal="true" style="--g1:${g[0]};--g2:${g[1]};${shInk.css()}">${body}${actions}</div>`;
   sh.hidden = false;
   if(kind === 'wheel') drawWheel();
   if(kind === 'chat') drawChat(false);
   if(kind === 'cause'){ SH.step = T.cause ? 'say' : 'pick'; drawCause(); }
   if(kind === 'marks') drawMarks();
   if(kind === 'pins') drawPins();
-  if($('shPlaces')) drawPlaces();
-  if($('shMap')) drawMap();
 }
 function closeSheet(){
   if(!SH) return; clearTimeout(chatTimer);
@@ -3380,15 +3316,15 @@ function drawMarks(){
   const m = ui.mkTab === 'skull' ? 'skull' : 'crown', all = store.logs.filter(l => l.mark === m), real = all.filter(l => !l.ex), L = (real.length ? real : all).slice().sort((a, b) => b.t - a.t), n = L.length, many = m === 'crown' ? 'highlights' : 'low points';
   const top = (arr, min) => { const c = {}; arr.forEach(x => { if(x != null && x !== '') c[x] = (c[x] || 0) + 1; }); const e = Object.entries(c).sort((a, b) => b[1] - a[1]); return e.length && e[0][1] >= (min || 1) && (e.length < 2 || e[0][1] > e[1][1]) ? e[0] : null; };
   const cz = CZ.map(c => ({c, n:L.filter(l => l.cause === c.k).length})), mx = Math.max(1, ...cz.map(x => x.n)), withC = L.filter(l => l.cause).length;
-  const tc = top(L.map(l => l.cause), 2), tb = n >= 3 ? top(L.map(l => Math.min(3, Math.floor(dm(l.t)/360))), 2) : null, tp = top(L.map(l => (placeOf(l.place) || {}).name), 2), tw = top(L.map(l => l.word || l.core), 2);
-  const parts = [tc ? `from <b>${czOf(tc[0]).name.toLowerCase()}</b>` : '', tb ? `in the <b>${BINS[tb[0]]}</b>` : '', tp ? `at <b>${esc(tp[0])}</b>` : ''].filter(Boolean);
+  const tc = top(L.map(l => l.cause), 2), tb = n >= 3 ? top(L.map(l => Math.min(3, Math.floor(dm(l.t)/360))), 2) : null, tw = top(L.map(l => l.word || l.core), 2);
+  const parts = [tc ? `from <b>${czOf(tc[0]).name.toLowerCase()}</b>` : '', tb ? `in the <b>${BINS[tb[0]]}</b>` : ''].filter(Boolean);
   const line = !n ? '' : parts.length ? `Your ${many} mostly come ${parts.join(', ')}.` : withC < 2 ? `Add what caused your ${many}, and what they have in common shows up here.` : `No single pattern yet. Your ${many} come from all over.`;
   const fmt = l => parseKey(dk(l.t)).toLocaleDateString(undefined, {weekday:'short', day:'numeric', month:'short'}) + ' · ' + tOf(l);
   el.innerHTML = `<div class="wr-mkbig" style="justify-self:center"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${MK[m]}"/></svg></div><h2>your ${many}</h2>
     ${n ? `<div class="mkpat"><p>${line}</p><div class="mkbars">${cz.map(x => `<div class="mkbar${x.n ? '' : ' nil'}">${czIcon(x.c)}<span>${x.c.name}</span><i style="--w:${(x.n/mx).toFixed(2)}"></i><span>${x.n}</span></div>`).join('')}</div>
       ${tw || tb ? `<div class="mkchips">${tw ? `<span>most felt: ${esc(tw[0].toLowerCase())}</span>` : ''}${tb ? `<span>${BINS[tb[0]]}</span>` : ''}<span>${n} collected</span></div>` : ''}</div>
       ${L.some(l => l.ex) ? '<p class="wr-ex" style="text-align:center">based on example feelings</p>' : ''}
-      <div class="mklist">${L.map((l, i) => { const pl = placeOf(l.place), c = czOf(l.cause); return `<button type="button" class="mkit" data-mkopen="${l.id}">${miniFace(l.word || l.core || '', l.v, i)}<b>${esc(labelOf(l).toLowerCase())}</b><small>${fmt(l)}${pl ? ' · ' + esc(pl.name) : ''}</small>${c || l.note ? `<span>${c ? `<em>${czIcon(c)}${c.name}</em> ` : ''}${l.note ? `<q>${esc(noteLine(l.note))}</q>` : ''}</span>` : ''}</button>`; }).join('')}</div>`
+      <div class="mklist">${L.map((l, i) => { const c = czOf(l.cause); return `<button type="button" class="mkit" data-mkopen="${l.id}">${miniFace(l.word || l.core || '', l.v, i)}<b>${esc(labelOf(l).toLowerCase())}</b><small>${fmt(l)}</small>${c || l.note ? `<span>${c ? `<em>${czIcon(c)}${c.name}</em> ` : ''}${l.note ? `<q>${esc(noteLine(l.note))}</q>` : ''}</span>` : ''}</button>`; }).join('')}</div>`
     : `<p class="mkempty">Nothing here yet.<br>Tap the ${m === 'crown' ? 'crown' : 'skull'} on a check-in to mark it as ${m === 'crown' ? 'the highlight' : 'the low point'} of the day, and it is kept here.</p>`}`;
 }
 const CAUSES = ['someone I was with','work','my body','something I read','being alone','no idea, honestly'];
@@ -3560,12 +3496,12 @@ function buildWrap(k, keepI){
   /* 4. one thing for tomorrow, taken from what your highlights have in common */
   const hAll = [], lAll = []; for(let d = 0; d < 30; d++) logsFor(addDays(k, -d)).forEach(l => { if(l.mark === 'crown') hAll.push(l); else if(l.mark === 'skull') lAll.push(l); });
   const Hs = hAll.some(l => !l.ex) ? hAll.filter(l => !l.ex) : hAll, Ls = lAll.some(l => !l.ex) ? lAll.filter(l => !l.ex) : lAll, binOf = l => Math.min(3, Math.floor(dm(l.t)/360));
-  const hc = topOf(Hs.map(l => l.cause), 2), hb = Hs.length >= 3 ? topOf(Hs.map(binOf), 2) : null, hp = topOf(Hs.map(l => (placeOf(l.place) || {}).name), 2), lc = topOf(Ls.map(l => l.cause), 2), lb = Ls.length >= 3 ? topOf(Ls.map(binOf), 2) : null;
+  const hc = topOf(Hs.map(l => l.cause), 2), hb = Hs.length >= 3 ? topOf(Hs.map(binOf), 2) : null, lc = topOf(Ls.map(l => l.cause), 2), lb = Ls.length >= 3 ? topOf(Ls.map(binOf), 2) : null;
   const DO = {energy:'move your body or protect your sleep', people:'make room for someone you like', money:'spend a little on something that matters to you', context:'spend time somewhere that inspires you', time:'give yourself one unhurried hour', knowledge:'learn or figure out one small thing'};
   const WATCH = {energy:'your energy', people:'the people around you', money:'money worries', time:'where your mind wanders', knowledge:'the things you don’t know yet', context:'your surroundings'};
   const qv = hc ? DO[hc[0]] + (hb ? ` in the ${BINS[hb[0]].slice(0, -1)}` : '') : Hs.length ? 'notice what your next highlight has in common with the last' : 'crown one moment as it happens';
   const q = `${isT ? 'Tomorrow' : 'Next time'}, ${qv}.`;
-  const why = hc ? `${hc[1]} of your last ${Hs.length} highlights came from ${czOf(hc[0]).name.toLowerCase()}${hp ? `, often at ${esc(hp[0])}` : ''}.` : Hs.length ? 'Your highlights don’t share a cause yet. Add what caused them and this gets sharper.' : 'No highlights marked yet. The crown on a check-in starts the collection.';
+  const why = hc ? `${hc[1]} of your last ${Hs.length} highlights came from ${czOf(hc[0]).name.toLowerCase()}.` : Hs.length ? 'Your highlights don’t share a cause yet. Add what caused them and this gets sharper.' : 'No highlights marked yet. The crown on a check-in starts the collection.';
   const watch = lc || lb ? ` Keep an eye on ${[lc ? WATCH[lc[0]] : '', lb ? `the ${BINS[lb[0]]}` : ''].filter(Boolean).join(' in ')}: that’s where your low points gather.` : '';
 
   /* the send-off: what the practice gives, and a reason to come back */
@@ -3594,84 +3530,6 @@ function drawWrap(){
 }
 function wrapGo(d){ if(!WR || !WR.to) return; const n = WR.i + d; if(n < 0 || n >= WR.cards.length) return; WR.to(n); }
 function openWrap(k){ const w = buildWrap(k); if(!w){ toast('nothing logged that day yet'); return; } WR = w; openSheet('wrap', null); drawWrap(); }
-function drawPlaces(){
-  const T = SH.T;
-  const g = geoOf(T);
-  $('shPlaces').innerHTML = `<p class="geoline"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="${PIN}"/></svg>${g ? `<span>${fmtGeo(g)}</span><a href="${osmLink(g)}" target="_blank" rel="noopener">open map ↗</a>` : '<span>no exact spot yet</span>'}</p><div class="opts">${store.places.map(p => `<button type="button" data-place="${p.id}" aria-pressed="${p.id === T.place}">${esc(p.name)}</button>`).join('')}${SUGGEST.filter(n => !store.places.some(p => p.name.toLowerCase() === n.toLowerCase())).slice(0, 6).map(n => `<button type="button" class="sug" data-suggest="${esc(n)}">+ ${esc(n)}</button>`).join('')}${T.place ? '<button type="button" data-place="">No place</button>' : ''}</div>
-    <form class="newplace" id="shNewPlace" style="margin-top:12px"><input id="shPlaceName" maxlength="24" placeholder="Or name your own, e.g. Mum’s kitchen" aria-label="New place name"><button type="submit">Add</button></form>
-    <form class="newplace" id="shGeo" style="margin-top:8px"><input id="shGeoIn" maxlength="300" placeholder="Exact spot: 47.4979, 19.0402 or a maps link" aria-label="Coordinates of this spot"><button type="submit">Set</button></form>`;
-}
-function drawSpots(demo){
-  const el = $('shSpots'); if(!el) return;
-  const list = demo ? DEMO_PLACES : store.places;
-  el.innerHTML = list.map(p => { const g = p.lat != null ? {lat:p.lat, lng:p.lng} : null, edit = !demo && ui.spotEdit === p.id;
-    return `<div class="spot"><b>${esc(p.name)}${demo || p.ex ? ' <i>example</i>' : ''}</b><span class="co">${g ? fmtGeo(g) : 'no exact spot yet'}</span>${g ? `<a href="${osmLink(g)}" target="_blank" rel="noopener">open map ↗</a>` : demo ? '' : `<button type="button" data-spot="${p.id}">set spot</button>`}${g && !demo && !edit ? `<button type="button" class="lnk" data-spot="${p.id}">change</button>` : ''}${edit ? `<form class="spotform" id="spotForm" data-pid="${p.id}"><input maxlength="300" placeholder="47.4979, 19.0402 or a maps link" aria-label="Coordinates for ${esc(p.name)}"><button type="submit">Save</button></form>` : ''}</div>`; }).join('') || '<p class="map-note">No places yet.</p>';
-  const inp = el.querySelector('.spotform input'); if(inp) inp.focus();
-}
-function setPlace(id){ mine(); SH.T.place = id; const pp = realPlace(id); if(pp && SH.T.geo && pp.lat == null){ pp.lat = SH.T.geo.lat; pp.lng = SH.T.geo.lng; save(); } if(SH.kind === 'place'){ closeSheet(); } else drawPlaces(); }
-/* places: each place is a pin with its feelings around it, coloured by mood */
-/* the map: real OpenStreetMap tiles with Leaflet; if Leaflet or the tiles are unavailable, the sketch below is drawn instead */
-let LMAP = null;
-function drawMap(){
-  if(!window.L) return drawSketch();
-  const el = $('shMap'); document.querySelectorAll('#mapSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ms === ui.mapScope));
-  let logs = ui.mapScope === 'day' ? logsFor(ui.day) : store.logs.slice().sort((a,b) => a.t - b.t);
-  const demo = !logs.some(l => realPlace(l.place) || l.geo); if(demo) logs = DEMO_LOGS;
-  const pts = logs.map(l => [l, geoOf(l)]).filter(x => x[1]);
-  if(!pts.length) return drawSketch();
-  if(LMAP){ try{ LMAP.remove(); }catch(_){} LMAP = null; }
-  el.innerHTML = `<div class="lmap" id="lmap"></div><p class="lmap-off" id="lmapOff" hidden>The map tiles can’t load here. They load in the Howdy app and on the home-screen version.</p><p class="map-note">${demo ? '<b>Example.</b> Your own check-ins appear here once your phone shares where you are.' : 'Each dot is a check-in, coloured by how you felt. Tap one to open it.'}</p>`;
-  const m = LMAP = L.map('lmap', {zoomControl:false, attributionControl:true});
-  let ok = 0, bad = 0;
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap contributors'}).on('tileload', () => { ok++; }).on('tileerror', () => { bad++; if(bad > 3 && !ok){ const o = $('lmapOff'); if(o) o.hidden = false; } }).addTo(m);
-  /* check-ins at the same spot fan out a little so each stays tappable */
-  const seen = {};
-  pts.forEach(([l, g]) => { const key = g.lat.toFixed(4) + ',' + g.lng.toFixed(4), n = seen[key] = (seen[key] || 0) + 1, ang = n*2.4, rr = n > 1 ? .00012*Math.sqrt(n) : 0;
-    const ll = [g.lat + rr*Math.sin(ang), g.lng + rr*Math.cos(ang)/Math.cos(g.lat*Math.PI/180)], c = l.core && CORE_C[l.core] ? CORE_C[l.core][1] : LV[l.v].color;
-    const html = `<span class="lmk${l.mark ? ' mk-' + l.mark : ''}" style="background:${c}">${miniFace(l.word || l.core || '', l.v, n)}${l.mark ? `<svg class="lmk-m" viewBox="0 0 24 24"><path fill-rule="evenodd" d="${MK[l.mark]}" fill="${l.mark === 'crown' ? '#FFD23C' : '#fff'}"/></svg>` : ''}</span>`;
-    const mk = L.marker(ll, {icon:L.divIcon({className:'lmk-w', html, iconSize:[34, 34], iconAnchor:[17, 17]}), keyboard:true, title:`${labelOf(l)}, ${hhmm(minsOf(l.t))}`}).addTo(m);
-  });
-  const b = L.latLngBounds(pts.map(x => [x[1].lat, x[1].lng]));
-  if(pts.length === 1 || b.getNorthEast().distanceTo(b.getSouthWest()) < 150) m.setView(b.getCenter(), 16); else m.fitBounds(b, {padding:[36, 36], maxZoom:16});
-  setTimeout(() => { try{ m.invalidateSize(); }catch(_){} }, 380);
-  drawSpots(demo);
-}
-function drawSketch(){
-  const el = $('shMap'), W = el.clientWidth || 346, H = 336;
-  document.querySelectorAll('#mapSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ms === ui.mapScope));
-  let logs = ui.mapScope === 'day' ? logsFor(ui.day) : store.logs.slice().sort((a,b) => a.t - b.t);
-  const demo = !logs.some(l => realPlace(l.place)); if(demo) logs = DEMO_LOGS;
-  const groups = new Map();
-  logs.forEach(l => { const k = placeOf(l.place) ? l.place : ''; if(!groups.has(k)) groups.set(k, []); groups.get(k).push(l); });
-  const ids = [...groups.keys()], n = ids.length;
-  const withG = ids.filter(id => { const p = placeOf(id); return p && p.lat != null; }), noG = ids.filter(id => !withG.includes(id)), geo = withG.length > 1, Hg = noG.length ? H - 92 : H;
-  const P = {};
-  if(geo){ const ps = withG.map(placeOf), la = ps.map(p => p.lat), lo = ps.map(p => p.lng), k = Math.cos(la[0]*Math.PI/180);
-    const minX = Math.min(...lo)*k, maxX = Math.max(...lo)*k, minY = Math.min(...la), maxY = Math.max(...la), sp = Math.max(maxX-minX, maxY-minY, 1e-6);
-    ps.forEach(p => { P[p.id] = [70 + (p.lng*k-minX)/sp*(W-140) + (sp - (maxX-minX))/sp*(W-140)/2, Hg-78 - (p.lat-minY)/sp*(Hg-150) - (sp - (maxY-minY))/sp*(Hg-150)/2]; });
-    /* pins that would sit on top of each other are eased apart, keeping their directions */
-    for(let it = 0; it < 80; it++){ for(let a = 0; a < withG.length; a++) for(let b = a + 1; b < withG.length; b++){ const A = P[withG[a]], B = P[withG[b]]; let dx = B[0]-A[0], dy = B[1]-A[1], d = Math.hypot(dx, dy) || .01;
-        if(d < 96){ const m = (96 - d)/2/d; A[0] -= dx*m; A[1] -= dy*m; B[0] += dx*m; B[1] += dy*m; } }
-      withG.forEach(id => { const q = P[id]; q[0] = Math.max(52, Math.min(W-52, q[0])); q[1] = Math.max(52, Math.min(Hg-92, q[1])); }); }
-    noG.forEach((id,i) => { P[id] = [W*(i+1)/(noG.length+1), H-74]; });
-  } else ids.forEach((id,i) => { if(n === 1) P[id] = [W/2, H/2-8]; else if(n === 2) P[id] = [W*(i ? .72 : .28), H/2-8];
-      else { const a = -Math.PI/2 + i/n*2*Math.PI; P[id] = [W/2 + Math.cos(a)*(W/2-78), H/2-10 + Math.sin(a)*(H/2-74)]; } });
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${demo ? 'Example of the places map' : 'Places where feelings were captured'}" ${demo ? 'class="demo"' : ''}>`;
-  if((ui.mapScope === 'day' || demo) && n > 1){ let d = '', last = null; logs.forEach(l => { const k = placeOf(l.place) ? l.place : ''; if(k !== last){ d += (d ? 'L' : 'M') + P[k][0].toFixed(1) + ' ' + P[k][1].toFixed(1); last = k; } }); s += `<path class="trail" d="${d}"/>`; }
-  let dots = '';
-  ids.forEach(id => { const [x,y] = P[id], ls = groups.get(id), p = placeOf(id);
-    ls.forEach((l,i) => { let ring = 0, idx = i, cap = 8; while(idx >= cap){ idx -= cap; ring++; cap = 8 + ring*6; }
-      const r = 30 + ring*17, a = -Math.PI/2 + (idx + (ring%2)*.5)/cap*2*Math.PI, dx = x + r*Math.cos(a), dy = y + r*Math.sin(a);
-      s += `<line class="link" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${dx.toFixed(1)}" y2="${dy.toFixed(1)}"/>`;
-      dots += `<g class="pt" data-id="${l.id}" tabindex="0" role="button" aria-label="${esc(labelOf(l))} at ${hhmm(minsOf(l.t))}"><circle class="dot mdot" cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="${l.mark ? 11 : 8}" fill="${LV[l.v].color}"/>${l.mark ? `<path class="mki" fill-rule="evenodd" transform="translate(${(dx - 6.6).toFixed(1)} ${(dy - 6.8).toFixed(1)}) scale(.55)" d="${MK[l.mark]}"/>` : ''}</g>`; });
-    const rings = ls.length > 8 ? (ls.length > 22 ? 3 : 2) : 1, avg = ls.reduce((a,l) => a+l.v, 0)/ls.length;
-    dots += `<circle class="hub" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15"/><path class="pin" transform="translate(${(x-8).toFixed(1)} ${(y-8).toFixed(1)})" d="${PIN}"/>
-      <text class="pn" x="${x.toFixed(1)}" y="${(y + 30 + rings*17 + 6).toFixed(1)}" text-anchor="middle">${esc(p ? p.name : 'No place')}</text>
-      <text class="pc" x="${x.toFixed(1)}" y="${(y + 30 + rings*17 + 21).toFixed(1)}" text-anchor="middle">${ls.length} · mostly ${esc(LV[Math.round(avg)].name.toLowerCase())}</text>`; });
-  el.innerHTML = s + dots + '</svg>' + `<p class="map-note">${demo ? '<b>Example.</b> Add a place when you capture a feeling and your own map appears here.' : (geo ? 'Pins are arranged by their coordinates, eased apart where they are close.' + (noG.length ? ' Anything without coordinates is along the bottom.' : '') : 'A sketch, not to scale: add coordinates below to place the pins.') + ' Each dot is a feeling, coloured by mood.'}${logs.some(l => l.mark) ? ' A crown is a day’s highlight, a skull its low point.' : ''}</p>`;
-  drawSpots(demo);
-}
-
 const sheet = $('sheet');
 sheet.addEventListener('click', e => {
   { const mic = e.target.closest('[data-mic]'); if(mic){ dictate(mic); return; } if(e.target.closest('.gold-ta')) return; }
@@ -3696,10 +3554,6 @@ sheet.addEventListener('click', e => {
   const mko = e.target.closest('[data-mkopen]'); if(mko){ const l = logById(mko.dataset.mkopen); if(l) openGold(l, () => { if(SH && SH.kind === 'marks') openSheet('marks', null); }); return; }
   const q = e.target.closest('[data-q]'); if(q){ userSay(q.dataset.q); return; }
   const wn = e.target.closest('[data-when]'); if(wn){ sayWhen(wn.dataset.when); return; }
-  const sg = e.target.closest('[data-suggest]'); if(sg){ const p = {id:'p' + Date.now().toString(36), name:sg.dataset.suggest}; store.places.push(p); save(); setPlace(p.id); return; }
-  const pb = e.target.closest('[data-place]'); if(pb){ setPlace(pb.dataset.place); return; }
-  const spb = e.target.closest('[data-spot]'); if(spb){ ui.spotEdit = ui.spotEdit === spb.dataset.spot ? null : spb.dataset.spot; drawSpots(false); return; }
-  const ms = e.target.closest('[data-ms]'); if(ms){ ui.mapScope = ms.dataset.ms; drawMap(); return; }
   const b = e.target.closest('[data-a]'); if(!b) return; const a = b.dataset.a;
   if(a === 'close') closeSheet();
   else if(a === 'accept') accept(200);
@@ -3719,17 +3573,6 @@ sheet.addEventListener('submit', e => {
   e.preventDefault();
   if(e.target.id === 'shChat'){ userSay($('shSay').value); return; }
   if(e.target.id === 'czForm'){ closeSheet(); return; }
-  if(e.target.id === 'shGeo' || e.target.id === 'spotForm'){
-    const inp = e.target.querySelector('input'), g = parseGeo(inp.value);
-    if(!g){ toast('could not read that · try 47.4979, 19.0402'); return; }
-    if(e.target.id === 'spotForm'){ const pp = realPlace(e.target.dataset.pid); if(pp){ pp.lat = g.lat; pp.lng = g.lng; delete pp.ex; } ui.spotEdit = null; save(); drawMap(); }
-    else { mine(); SH.T.geo = g; const pp = realPlace(SH.T.place); if(pp && pp.lat == null){ pp.lat = g.lat; pp.lng = g.lng; } save(); drawPlaces(); }
-    toast('exact spot saved'); return; }
-  if(e.target.id !== 'shNewPlace') return;
-  const name = $('shPlaceName').value.trim(); if(!name) return;
-  let p = store.places.find(x => x.name.toLowerCase() === name.toLowerCase());
-  if(!p){ p = {id:'p' + Date.now().toString(36), name}; store.places.push(p); save(); }
-  setPlace(p.id);
 });
 sheet.addEventListener('keydown', e => { if(!SH) return; if(e.target.matches && e.target.matches('textarea, input') && e.key !== 'Escape') return; if(e.key === 'Escape') closeSheet(); else if(SH.kind === 'wrap' && (e.key === 'ArrowRight' || e.key === ' ')){ e.preventDefault(); wrapGo(1); } else if(SH.kind === 'wrap' && e.key === 'ArrowLeft') wrapGo(-1); });
 
@@ -3763,8 +3606,6 @@ $('amText').addEventListener('pointerdown', e => e.stopPropagation());
 $('helpBtn').addEventListener('click', () => { const R = noticedRec(); if(R) openSheet('calm', R); });
 $('nextBtn').addEventListener('pointerdown', e => e.stopPropagation());
 $('nextBtn').addEventListener('click', goNext);
-$('notif').addEventListener('click', () => { const R = logById($('notif').dataset.id); notifOn(false); if(R) openSheet('place', R); });
-$('pinBtn').addEventListener('click', () => openSheet('map', null));
 $('layers').addEventListener('click', e => { const b = e.target.closest('[data-ly]'); if(!b) return; const L2 = store.layers = store.layers || {mood:true}; L2[b.dataset.ly] = !L2[b.dataset.ly]; buzz('tick'); save(); renderChart(); });
 $('tCol').addEventListener('click', () => openSheet('pins', null)); $('tMk').addEventListener('click', () => openSheet('marks', null));
 if(!store.layers){ store.layers = {mood:true, energy:!!store.showEn}; }
@@ -3772,7 +3613,7 @@ $('scopeTg').addEventListener('click', e => { const b = e.target.closest('button
 $('prev').addEventListener('click', () => go(-1));
 $('next').addEventListener('click', () => go(1));
 $('dayLabel').addEventListener('click', () => { ui.day = TODAY(); ui.scope = 'day'; renderChart(); });
-$('exNote').addEventListener('click', () => { store.logs = store.logs.filter(l => !l.ex); const used = new Set(store.logs.map(l => l.place)); store.places = store.places.filter(p => !p.ex || used.has(p.id)); if(!realPlace(D.place)) D.place = ''; save(); paintDraft(); renderChart(); toast('examples cleared · the thread is yours'); });
+$('exNote').addEventListener('click', () => { store.logs = store.logs.filter(l => !l.ex); save(); paintDraft(); renderChart(); toast('examples cleared · the thread is yours'); });
 let rs; window.addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { renderChart(); if(ui.fine) sizeMx(); }, 120); });
 setInterval(() => { if($('sheet').hidden) renderChart(); }, 60000);
 
@@ -3786,7 +3627,7 @@ setInterval(() => { if($('sheet').hidden) renderChart(); }, 60000);
     $('piL').innerHTML = `<svg viewBox="0 0 24 24"><path d="${d}Z" fill="#fff"/></svg>`; }
   $('piC').innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="2.4" fill="#fff"/></svg>';
   $('piR').innerHTML = '<svg viewBox="0 0 24 24"><defs><filter id="piBl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1"/></filter></defs><circle cx="12" cy="12" r="10" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.2" filter="url(#piBl)"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#fff" stroke-width="2.8" filter="url(#piBl)"/></svg>';
-  const icons = [SV('<circle cx="12" cy="12" r="9"/><path d="M8.5 14q3.5 3 7 0"/><circle cx="9" cy="10" r=".6" fill="#fff"/><circle cx="15" cy="10" r=".6" fill="#fff"/>'), SV('<path d="M7 3h10M7 21h10M8 3c0 6 4 6 4 9s-4 3-4 9M16 3c0 6-4 6-4 9s4 3 4 9"/>'), SV('<circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="1.6"/><circle cx="19.5" cy="5" r="1.6"/><circle cx="4.5" cy="19" r="1.6"/><circle cx="19.5" cy="19" r="1.6"/><path d="M6 6.4 9.8 10M18 6.4 14.2 10M6 17.6 9.8 14M18 17.6 14.2 14"/>'), SV('<path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.800-6.500 11-6.500 11z"/><circle cx="12" cy="10.5" r="2.3"/>'.replace(/\.(\d)00/g, '.$1')), SV('<path d="M10 2.5h4"/><rect x="6.5" y="4.5" width="11" height="17" rx="3"/><path d="M12.5 8 10 13h3l-1.5 4"/>')];
+  const icons = [SV('<circle cx="12" cy="12" r="9"/><path d="M8.5 14q3.5 3 7 0"/><circle cx="9" cy="10" r=".6" fill="#fff"/><circle cx="15" cy="10" r=".6" fill="#fff"/>'), SV('<path d="M7 3h10M7 21h10M8 3c0 6 4 6 4 9s-4 3-4 9M16 3c0 6-4 6-4 9s4 3 4 9"/>'), SV([4,10,16].flatMap(y => [4,10,16].map(x => x === 10 && y === 10 ? '<rect x="8.6" y="8.6" width="6.8" height="6.8" rx="2" fill="#fff"/>' : `<rect x="${x + .8}" y="${y + .8}" width="2.4" height="2.4" rx=".8" fill="#fff" stroke="none" opacity=".75"/>`)).join('')), SV('<circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="1.6"/><circle cx="19.5" cy="5" r="1.6"/><circle cx="4.5" cy="19" r="1.6"/><circle cx="19.5" cy="19" r="1.6"/><path d="M6 6.4 9.8 10M18 6.4 14.2 10M6 17.6 9.8 14M18 17.6 14.2 14"/>'), SV('<path d="M10 2.5h4"/><rect x="6.5" y="4.5" width="11" height="17" rx="3"/><path d="M12.5 8 10 13h3l-1.5 4"/>')];
   $('steps').innerHTML = icons.map(ic => `<div><i></i>${ic}</div>`).join(''); }
 /* the first time, three lines say what this is for */
 /* version 2 of the welcome: shown once more to everyone who saw the first one */
